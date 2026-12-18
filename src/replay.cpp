@@ -18,6 +18,13 @@ static Units price(const Json &v) {
         throw std::invalid_argument("price exceeds payout");
     return value;
 }
+static Time exchange_us(const std::string &ms) {
+    // Bound the wire timestamp before converting to microseconds. A wrapped time could
+    // incorrectly qualify an old trade for a simulated fill.
+    if (ms.empty() || ms.size() > 15 || ms.find_first_not_of("0123456789") != std::string::npos)
+        throw std::invalid_argument("invalid millisecond timestamp");
+    return std::stoll(ms) * 1000;
+}
 static bool buy(const std::string &side) {
     if (side == "BUY" || side == "bid")
         return true;
@@ -98,7 +105,7 @@ void Replay::poly(Time t, const Json &e) {
         } else {
             trade(t, m,
                   {buy(e.at("side")), price(e.at("price")), fixed(e.at("size")),
-                   std::stoll(e.at("timestamp").get<std::string>()) * 1000});
+                   exchange_us(e.at("timestamp"))});
         }
     }
 }

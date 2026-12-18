@@ -36,6 +36,12 @@ int main() {
     CHECK(p.book.valid());
     r.apply(9, Json::parse(R"(["gap","P","","timeout"])"));
     CHECK(!p.book.valid() && k.book.valid());
+    rejects([&] {
+        r.apply(
+            10,
+            Json::parse(
+                R"(["P",{"event_type":"last_trade_price","side":"BUY","price":"0.2","size":"5","asset_id":"123","timestamp":"9223372036854775807"}])"));
+    });
     rejects([] { fixed("-1"); });
     rejects([] { fixed("0.0000001"); });
 }

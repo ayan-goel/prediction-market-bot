@@ -47,6 +47,17 @@ int main() {
     CHECK(loss.state().killed);
     loss.step(400, m, hit(400, 10 * scale), join);
     CHECK(loss.state().position == 2 * scale);
+    Paper news({2 * scale, 1, 0, 0});
+    news.step(100, m, {}, join);
+    news.step(200, m, {}, join, true);
+    news.step(300, m, Print{false, 5000, 3 * scale, 300}, join, true);
+    CHECK(news.state().position == 0);
+    Paper stale({2 * scale, 1, 0, 0});
+    stale.step(100, m, {}, join);
+    stale.step(16000000, m, Print{false, 5000, 3 * scale, 16000000}, join);
+    CHECK(stale.state().position == 0);
+    m.name = "K:B";
+    rejects([&] { stale.step(16000001, m, {}, join); });
     Paper manual({});
     manual.kill();
     manual.step(100, m, {}, join);

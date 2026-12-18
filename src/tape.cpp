@@ -47,7 +47,7 @@ Time read(const std::string &path, const Visitor &visit) {
         auto row = Json::parse(line);
         line.clear();
         if (end || row.size() != 3 || row.at(0) != 1 || !row.at(1).is_number_integer() ||
-            row.at(1) < previous)
+            row.at(1) < previous || row.at(1) <= 0 || row.at(1) > INT64_MAX / 2)
             throw std::runtime_error("invalid tape header or clock");
         previous = row.at(1);
         end = row.at(2).is_null();
