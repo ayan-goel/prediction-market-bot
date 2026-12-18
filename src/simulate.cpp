@@ -3,8 +3,15 @@
 #include <iostream>
 using namespace pm;
 int main(int argc, char **argv) try {
+    std::string ref;
+    if ((argc == 5 || argc == 8) && std::string_view(argv[argc - 2]) == "--references" &&
+        *argv[argc - 1]) {
+        ref = argv[argc - 1];
+        argc -= 2;
+    }
     if (argc != 3 && argc != 6)
-        throw std::invalid_argument("simulate CAPTURE NEW_DIR [LATENCY_MS EDGE_CENTS SKEW_CENTS]");
+        throw std::invalid_argument(
+            "simulate CAPTURE NEW_DIR [LATENCY_MS EDGE_CENTS SKEW_CENTS] [--references FILE]");
     Controls c;
     if (argc == 6) {
         auto ms = std::stoi(argv[3]);
@@ -19,7 +26,8 @@ int main(int argc, char **argv) try {
         throw std::runtime_error("new output directory required");
     std::ofstream fills(out / "fills.tsv");
     fills.exceptions(std::ios::failbit | std::ios::badbit);
-    Pilot pilot(c, fills);
+    ReferenceTape refs(ref);
+    Pilot pilot(c, fills, microprice, refs.provider());
     std::ifstream specs(root / "markets.jsonl");
     for (std::string line; std::getline(specs, line);)
         pilot.add(parse_spec(Json::parse(line)));

@@ -1,4 +1,5 @@
 #pragma once
+#include "reference.hpp"
 #include "wire.hpp"
 #include <array>
 #include <deque>
@@ -68,6 +69,7 @@ class Pilot {
     };
     Controls cfg;
     FairValue fair;
+    PriceSource reference;
     std::ostream &ledger;
     std::deque<State> states;
     std::array<std::deque<Follow>, 3> pending;
@@ -85,7 +87,7 @@ class Pilot {
     void reprice(Time, State &);
 
   public:
-    Pilot(Controls, std::ostream &, FairValue = microprice);
+    Pilot(Controls, std::ostream &, FairValue = microprice, PriceSource = {});
     void add(Spec);
     void advance(Time);
     void on(Time, size_t, const Event &);

@@ -27,10 +27,13 @@ double maker_fee(double rate, double p, double q, bool k, bool buy) {
     return std::max(0., revenue - std::floor((revenue - fee) * 10000 + 1e-8) / 10000);
 }
 double microprice(const Signal &v) {
+    if (v.reference)
+        return *v.reference;
     double b = v.book.bids.rbegin()->second, a = v.book.asks.begin()->second;
     return (units(v.book.bid()) * a + units(v.book.ask()) * b) / (a + b);
 }
-Pilot::Pilot(Controls c, std::ostream &out, FairValue f) : cfg(c), fair(std::move(f)), ledger(out) {
+Pilot::Pilot(Controls c, std::ostream &out, FairValue f, PriceSource ref)
+    : cfg(c), fair(std::move(f)), reference(std::move(ref)), ledger(out) {
     if (!(c.order > 0 && c.order <= c.per_market && c.per_market <= c.total && c.total <= 1e6 &&
           c.loss > 0 && c.interval > 0 && c.latency >= 0 && c.slots > 0 && c.shock > 0 &&
           c.min_edge >= 0 && c.skew >= 0))
@@ -65,6 +68,8 @@ void Pilot::rank(Time t) {
         s.selected = false;
         auto &a = s.stats;
         if (!eligible(s, t) || a.eligible < cfg.min_samples || a.trades < cfg.min_prints)
+            continue;
+        if (reference && !reference(s.spec.id, t))
             continue;
         // Use completed observations only. Penalize queues that dwarf actual print flow and
         // shrink short histories toward zero by adding five neutral observations.
@@ -112,7 +117,10 @@ void Pilot::quote(Time t, size_t i) {
     reprice(t, s);
     bool ok = !halted && eligible(s, t) && t >= s.paused;
     auto position = s.stats.position;
-    double value = ok ? fair({s.book, position}) - cfg.skew * position : 0;
+    auto ref = reference ? reference(s.spec.id, t) : std::optional<double>{};
+    // External mode must never silently substitute a midpoint when a reference goes stale.
+    ok = ok && (!reference || ref.has_value());
+    double value = ok ? fair({s.book, position, ref}) - cfg.skew * position : 0;
     for (size_t side = 0; side < 2; ++side) {
         auto &o = s.orders[side];
         Units px = side ? s.book.ask() : s.book.bid();
@@ -179,6 +187,8 @@ void Pilot::match(Time t, size_t i, const Event &event) {
                   cfg.order,
               false);
     auto &o = s.orders[buy ? 0 : 1];
+    if (reference && o.active && !reference(s.spec.id, t))
+        return;
     if (halted || !o.active || event.exchange < o.arrive || (buy ? px > o.price : px < o.price))
         return;
     // Book cancellations never improve FIFO rank. A trade through the quote clears the queue.

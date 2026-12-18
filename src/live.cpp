@@ -18,6 +18,7 @@ struct Capture {
     fs::path path;
     std::ofstream fills, status, specs;
     Archive tape;
+    ReferenceTape references;
     Pilot engine;
     std::mutex lock;
     std::atomic_bool failed = false;
@@ -26,9 +27,10 @@ struct Capture {
     size_t count = 0, events = 0, restarts = 0;
     std::array<size_t, 2> seen{}, trades{};
     std::vector<std::jthread> workers;
-    explicit Capture(const fs::path &dir)
+    Capture(const fs::path &dir, const std::string &ref)
         : path(dir), fills(dir / "fills.tsv"), status(dir / "health.tsv"),
-          specs(dir / "markets.jsonl"), tape(dir), engine({}, fills) {
+          specs(dir / "markets.jsonl"), tape(dir), references(ref),
+          engine({}, fills, microprice, references.provider()) {
         for (auto f : {&fills, &status, &specs})
             f->exceptions(std::ios::badbit | std::ios::failbit);
         status << "seconds\tmarkets\tk_books\tp_books\tk_trades\tp_trades\tevents\trestarts\tfree_"
@@ -170,6 +172,10 @@ struct Capture {
         auto check = Clock::now();
         while (!stopping && !failed && Clock::now() < deadline) {
             if (Clock::now() >= check) {
+                {
+                    std::lock_guard guard(lock);
+                    references.refresh();
+                }
                 if (!health()) {
                     std::cerr << "disk reserve reached\n";
                     break;
@@ -210,8 +216,8 @@ struct Capture {
 };
 } // namespace
 int main(int argc, char **argv) try {
-    if (argc != 4)
-        throw std::invalid_argument("record MANIFEST NEW_DIR SECONDS");
+    if (argc != 4 && !(argc == 6 && std::string_view(argv[4]) == "--references" && *argv[5]))
+        throw std::invalid_argument("record MANIFEST NEW_DIR SECONDS [--references FILE]");
     auto n = std::string(argv[3]);
     if (n.empty() || n.find_first_not_of("0123456789") != std::string::npos || std::stoi(n) < 1 ||
         std::stoi(n) > 86400)
@@ -223,7 +229,7 @@ int main(int argc, char **argv) try {
     std::signal(SIGINT, interrupt);
     if (!fs::create_directory(argv[2]))
         throw std::runtime_error("new directory required");
-    Capture(argv[2]).run(argv[1], std::stoi(n));
+    Capture(argv[2], argc == 6 ? argv[5] : "").run(argv[1], std::stoi(n));
     curl_global_cleanup();
 } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';
