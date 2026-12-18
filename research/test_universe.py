@@ -22,3 +22,10 @@ def test_fixed(tmp_path):
     import json
     rows=[json.loads(line) for line in path.read_text().splitlines()]
     assert rows[0]["expiry"]==5 and rows[0]["main"] and not rows[1]["main"]
+
+
+def test_cohort_filter():
+    from universe import selected
+    rows=[dict(id="K:1",volume=0),dict(id="P:1",volume=0),dict(id="K:2",volume=.1)]
+    assert [r["id"] for r in selected(rows,False)]==["P:1","K:2"]
+    assert len(selected(rows,True))==3

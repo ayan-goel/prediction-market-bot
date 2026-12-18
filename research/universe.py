@@ -109,14 +109,25 @@ def freeze(path, rows):
     print("universe", len(seen), flush=True)
 
 
+def selected(rows, recent):
+    # The initial feed follows every active Polymarket pair and every Kalshi single with
+    # 24-hour prints. Watch new listings before their first print in the separate cohort.
+    return [r for r in rows if recent or r["id"].startswith("P:") or r["volume"]>0]
+
+
+def refresh(path, recent=False):
+    with ThreadPoolExecutor(2) as pool:
+        halves = list(pool.map(lambda v: discover(v, recent), "KP"))
+    for group in halves:
+        group.sort(key=lambda m: (-m["volume"], m["id"]))
+        if not group:
+            raise ValueError("venue returned no markets")
+    freeze(path, selected(halves[0]+halves[1], recent))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
     parser.add_argument("--recent", action="store_true")
     args = parser.parse_args()
-    with ThreadPoolExecutor(2) as pool:
-        halves = list(pool.map(lambda v: discover(v, args.recent), "KP"))
-    for group in halves:
-        group.sort(key=lambda m: (-m["volume"], m["id"]))
-        print(group[0]["id"][:12], len(group))
-    freeze(args.path, halves[0]+halves[1])
+    refresh(args.path, args.recent)
