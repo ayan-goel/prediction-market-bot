@@ -1,7 +1,7 @@
 #include "archive.hpp"
 #include <charconv>
 namespace pm {
-Archive::Archive(const fs::path &dir) : file(gzopen((dir / "events.tsv.gz").c_str(), "wbx1")) {
+Archive::Archive(const fs::path &dir) : file(gzopen((dir / "events.tsv.gz").c_str(), "wbx4")) {
     if (!file)
         throw std::runtime_error("new archive required");
     gzbuffer(file, 256 * 1024);
@@ -81,7 +81,7 @@ Time play(const fs::path &dir, const std::function<void(Time, size_t, const Even
                 throw std::runtime_error("invalid level");
             event.levels.emplace_back(p, q);
         }
-        if (std::string_view("SDUTGE").find(event.kind) == std::string_view::npos)
+        if (std::string_view("SDUTGEX").find(event.kind) == std::string_view::npos)
             throw std::runtime_error("unknown event");
         if (event.kind == 'E')
             done = true;

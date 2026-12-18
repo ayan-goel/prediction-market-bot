@@ -256,7 +256,21 @@ void Pilot::advance(Time t) {
 }
 void Pilot::on(Time t, size_t i, const Event &e) {
     advance(t);
+    if (e.kind == 'X') {
+        kill();
+        return;
+    }
     auto &s = states.at(i);
+    // A delta below zero means our snapshot is incomplete. Reject it before any paper
+    // transition so reconnecting and replaying the ensuing gap yield the same state.
+    if (e.kind == 'D' && s.synced) {
+        auto [p, q] = e.levels.at(0);
+        const auto &levels = p > 0 ? s.book.bids : s.book.asks;
+        auto it = levels.find(std::abs(p));
+        auto prior = it == levels.end() ? 0 : it->second;
+        if (q < -prior || q > INT64_MAX - prior)
+            throw DepthError("inconsistent depth");
+    }
     auto before = s.risk();
     reprice(t, s);
     if (e.kind == 'G') {

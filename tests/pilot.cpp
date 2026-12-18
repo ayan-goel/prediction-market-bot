@@ -54,4 +54,17 @@ int main() {
     gap.on(2300000, 0, {'G'});
     gap.on(2500000, 0, hit(2500000, 9));
     CHECK(gap.stats(0).fills == 0 && gap.stats(0).gaps == 1);
+    Pilot bad(c, log);
+    bad.add(a);
+    bad.on(1000000, 0, book);
+    rejects([&] { bad.on(1100000, 0, {'D', {{470000, -2 * scale}}}); });
+    bad.on(1200000, 0, {'G'});
+    bad.on(1300000, 0, book);
+    bad.advance(2000000);
+    CHECK(bad.reserved() > 0);
+    bad.on(2300000, 0, {'U', {{470000, 0}, {300000, scale}}});
+    bad.on(2600000, 0, hit(2600000, 9));
+    CHECK(bad.stats(0).fills == 0 && bad.reserved() == 0);
+    bad.on(2700000, 0, {'X'});
+    CHECK(bad.killed());
 }

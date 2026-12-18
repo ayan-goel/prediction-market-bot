@@ -53,6 +53,8 @@ struct Capture {
             engine.on(t, i, e);
             tape.append(t, i, e);
             ++events;
+        } catch (const DepthError &) {
+            throw;
         } catch (...) {
             failed = true;
             throw;
@@ -117,6 +119,17 @@ struct Capture {
             specs << line << '\n';
             ++count;
         }
+        // Spread high-volume markets across connections. Adjacent manifest rows are
+        // volume sorted, which can otherwise overwhelm the first socket during a burst.
+        for (auto &groups : chunks)
+            if (groups.size() > 1) {
+                std::vector<Index> balanced(groups.size());
+                size_t n = 0;
+                for (auto &group : groups)
+                    for (auto &[id, index] : group)
+                        balanced[n++ % balanced.size()].emplace(id, index);
+                groups.swap(balanced);
+            }
         specs.flush();
         if (!count || lines < count)
             throw std::runtime_error("missing or shortened manifest");
@@ -128,11 +141,19 @@ struct Capture {
                     std::this_thread::sleep_for(100ms);
                 }
     }
+    void emergency() {
+        if (!engine.killed()) {
+            // A manual halt must also halt a later replay at the identical receipt time.
+            auto t = now();
+            engine.on(t, 0, {'X'});
+            tape.append(t, 0, {'X'});
+        }
+    }
     bool health() {
         auto mb = fs::space(path).available / 1048576;
         std::lock_guard guard(lock);
         if (fs::exists(path / "KILL") && !engine.killed())
-            engine.kill();
+            emergency();
         tape.flush();
         fills.flush();
         status << (now() - epoch) / 1000000 << '\t' << count << '\t' << seen[0] << '\t' << seen[1]
@@ -163,7 +184,7 @@ struct Capture {
             if (fs::exists(path / "KILL")) {
                 std::lock_guard guard(lock);
                 if (!engine.killed())
-                    engine.kill();
+                    emergency();
             }
             std::this_thread::sleep_for(250ms);
         }

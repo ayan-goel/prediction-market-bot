@@ -5,6 +5,9 @@
 #include <ostream>
 #include <set>
 namespace pm {
+struct DepthError : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
 struct Spec {
     std::string id;
     Time expiry;
