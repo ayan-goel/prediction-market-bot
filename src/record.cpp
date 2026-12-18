@@ -36,6 +36,7 @@ class Client {
     std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> handle{curl_easy_init(), curl_easy_cleanup};
     CURL *c = handle.get();
     Deadline next{};
+    std::chrono::milliseconds spacing = 300ms;
 
   public:
     Client() {
@@ -50,7 +51,9 @@ class Client {
     }
     Json get(const std::string &url) {
         std::this_thread::sleep_until(next);
-        next = Clock::now() + 125ms;
+        // Eight requests per second triggered public throttling in the first capture.
+        // Space out page requests too, then slow this client further after a 429.
+        next = Clock::now() + spacing;
         std::string body;
         check(curl_easy_setopt(c, CURLOPT_URL, url.c_str()));
         check(curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, collect));
@@ -58,6 +61,10 @@ class Client {
         check(curl_easy_perform(c));
         long status = 0;
         check(curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &status));
+        if (status == 429) {
+            spacing = std::min(spacing * 2, 2400ms);
+            next = Clock::now() + spacing * 4;
+        }
         if (status != 200)
             throw TransportError("HTTP " + std::to_string(status));
         return Json::parse(body);
@@ -187,12 +194,18 @@ size_t sample(Tape &out, const std::vector<std::string> &ids, Deadline stop, Tim
     }
     return books;
 }
+int positive(const std::string &arg) {
+    if (arg.empty() || arg.find_first_not_of("0123456789") != std::string::npos)
+        throw std::invalid_argument("expected decimal integer");
+    return std::stoi(arg);
+}
 int run(int argc, char **argv) {
     if (argc < 3 || argc > 4)
         throw std::invalid_argument("usage: record NEW.gz SECONDS [MARKETS_PER_VENUE]");
-    int seconds = std::stoi(argv[2]), n = argc == 4 ? std::stoi(argv[3]) : 6;
-    if (seconds < 1 || seconds > 86400 || n < 1 || n > 50)
-        throw std::invalid_argument("expected 1..86400 seconds and 1..50 markets");
+    int seconds = positive(argv[2]), n = argc == 4 ? positive(argv[3]) : 6;
+    // Larger universes can exceed the 15-second freshness window between full polls.
+    if (seconds < 1 || seconds > 86400 || n < 1 || n > 20)
+        throw std::invalid_argument("expected 1..86400 seconds and 1..20 markets");
     Client http;
     auto ids =
         kalshi_ids(http.get(kalshi + "trades?limit=1000&is_block_trade=false").at("trades"), n);
