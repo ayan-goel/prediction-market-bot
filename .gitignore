@@ -4,3 +4,8 @@
 .env*
 *.pem
 *.key
+.venv/
+__pycache__/
+.pytest_cache/
+captures/
+*.zst
