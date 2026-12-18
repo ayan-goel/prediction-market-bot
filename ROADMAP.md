@@ -18,3 +18,11 @@ Goal: measure whether passive quotes could earn positive returns after fees, adv
 - Calibrate queue and cancellation assumptions, historical fee schedules, tick rules and settlement. Compare markouts and net P&L against a passive baseline on held-out days with conservative latency and stress tests. Reject strategies whose returns disappear under these assumptions.
 
 No launch is planned. Positive simulated P&L alone cannot establish a tradable edge.
+
+## Second milestone · broad feeds and live paper trading
+
+1. Freeze a daily manifest of open, active Kalshi single contracts and Polymarket binary markets. Keep later additions visible in a separate cohort. Collect fee parameters and expiry times from public reference data.
+2. Authenticate only the Kalshi market WebSocket. Verify RSA-PSS and Ed25519 signing offline. Shard public books and trades, recover snapshots after gaps, and bound disk usage. Never send an exchange order.
+3. Use the same C++ engine for live virtual quotes and historical playback. Warm up with observed liquidity, rank on data available at decision time, simulate FIFO depletion and delayed quote changes, charge maker fees and enforce inventory, loss, volatility and expiry controls.
+4. Use Python for daily liquidity and markout rankings, per-market and aggregate P&L, charts and CLI parameter sweeps. Compare simulated fills with trade-based proxies and report missing follow-up observations.
+5. Verify with offline tests and short live captures before the bounded six-hour run. Publish aggregate results, retaining no credentials or account data.
