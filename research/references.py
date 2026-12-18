@@ -4,7 +4,7 @@ import argparse
 import json
 import math
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, date
 from pathlib import Path
 from statistics import stdev
 import time
@@ -57,7 +57,7 @@ def get(url):
     return result
 
 
-def calendar_sources(labels, universe, tick):
+def calendar_sources(labels, universe, tick, slate):
     # These mappings are deliberately dated. Rolling into the next release or delivery
     # month without checking settlement rules would compare different underlyings.
     now = time.time()
@@ -65,13 +65,16 @@ def calendar_sources(labels, universe, tick):
     for league in ("nba", "nhl"):
 
         def sport(league=league):
-            url = f"https://api.actionnetwork.com/web/v2/scoreboard/{league}?periods=event&date=20261218&bookIds={BOOKS}"
+            url = f"https://api.actionnetwork.com/web/v2/scoreboard/{league}?periods=event&date={slate:%Y%m%d}&bookIds={BOOKS}"
             quotes = sports(league, get(url).json()["games"], labels, now)
             return {
                 key: (p, min(start, expiry), n) for key, (p, start, n) in quotes.items()
             }
 
         yield league, sport
+
+    if slate != date(2026, 12, 18):
+        return
 
     def contract(symbol):
         raw = get(CHART + symbol + "?range=1mo&interval=1d").json()
@@ -185,12 +188,13 @@ def collect(manifest, output, until):
             if row["main"]:
                 labels[row["label"]] = row["id"]
     universe = set(labels.values())
+    slate = datetime.now(NY).date()
     counts = Counter()
     tick = 0
     with output.open("x") as tape:
         while True:
             begin = time.time()
-            for source, load in calendar_sources(labels, universe, tick):
+            for source, load in calendar_sources(labels, universe, tick, slate):
                 try:
                     prices = load()
                     # Align to local receipt, never to a source's earlier observation time.

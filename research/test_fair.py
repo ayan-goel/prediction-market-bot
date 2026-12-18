@@ -58,3 +58,26 @@ def test_models():
         )
         == 0.05
     )
+
+
+def test_moneyline_and_total_mapping():
+    g = game()
+    for i, market in g["markets"].items():
+        market["event"]["moneyline"] = [
+            dict(r, value=0) for r in market["event"]["spread"]
+        ]
+        market["event"]["total"] = [
+            dict(r, side=side, value=219.5)
+            for r, side in zip(market["event"]["spread"], ("over", "under"))
+        ]
+    labels = {
+        "nba-hou-mem-2026-12-18-total-219pt5 / Over": "P:total",
+        "nba-hou-mem-2026-12-18 / Rockets": "P:away",
+    }
+    prices = sports("nba", [g], labels, 1797620000)
+    assert prices["K:KXNBATOTAL-26DEC18HOUMEM-220"] == prices["P:total"]
+    assert prices["K:KXNBAGAME-26DEC18HOUMEM-HOU"] == prices["P:away"]
+    for v in g["markets"].values():
+        for line in v["event"]["moneyline"]:
+            line["book_parent_id"] = 1
+    assert "P:away" not in sports("nba", [g], labels, 1797620000)

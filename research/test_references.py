@@ -30,3 +30,11 @@ def test_point_in_time():
     ]
     assert not list(snapshot(prices, "games", 900, set()))
     assert cpi(0.05, 0.0, 0.15) == pytest.approx(0.5)
+
+
+def test_later_slate_avoids_expired_models():
+    from references import calendar_sources
+    from datetime import date
+
+    later = dict(calendar_sources({}, set(), 0, date(2027, 1, 5)))
+    assert set(later) == {"nba", "nhl"}
