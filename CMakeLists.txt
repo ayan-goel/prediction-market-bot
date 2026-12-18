@@ -66,3 +66,6 @@ if(BUILD_TESTING)
   set_tests_properties(simulate_p PROPERTIES PASS_REGULAR_EXPRESSION "fills=1.*fees=0.000410")
   set_tests_properties(refuse_unknown_market PROPERTIES WILL_FAIL TRUE)
 endif()
+
+add_executable(thin research/thin.cpp)
+target_link_libraries(thin PRIVATE ZLIB::ZLIB)
