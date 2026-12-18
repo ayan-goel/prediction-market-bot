@@ -29,9 +29,53 @@ int main(int argc, char **argv) try {
     ReferenceTape refs(ref);
     Pilot pilot(c, fills, microprice, refs.provider());
     std::ifstream specs(root / "markets.jsonl");
-    for (std::string line; std::getline(specs, line);)
-        pilot.add(parse_spec(Json::parse(line)));
-    auto end = play(root, [&](Time t, size_t i, const Event &e) { pilot.on(t, i, e); });
+    std::vector<std::pair<size_t, std::string>> tracked;
+    size_t index = 0;
+    for (std::string line; std::getline(specs, line);) {
+        auto spec = parse_spec(Json::parse(line));
+        if (refs.observations().contains(spec.id))
+            tracked.emplace_back(index, spec.id);
+        pilot.add(std::move(spec));
+        ++index;
+    }
+    std::ofstream samples;
+    if (!ref.empty()) {
+        samples.exceptions(std::ios::failbit | std::ios::badbit);
+        samples.open(out / "midpoints.tsv");
+        samples << "us\tid\tgeneration\tmid\tfair\tsource\n" << std::setprecision(12);
+    }
+    Time next = 0;
+    auto sample = [&](Time now) {
+        if (tracked.empty())
+            return;
+        constexpr Time minute = 60000000;
+        if (!next)
+            next = (now / minute + 1) * minute;
+        if (now - next > 90000000000LL)
+            throw std::runtime_error("invalid time jump");
+        while (next <= now) {
+            // At each boundary, use only the book in force before the incoming event.
+            // Keep future mids even after a forecast expires so the original target is fixed.
+            for (auto &[i, id] : tracked) {
+                auto book = pilot.midpoint(i, next);
+                if (!book)
+                    continue;
+                samples << next << '\t' << id << '\t' << book->second << '\t' << book->first
+                        << '\t';
+                if (auto obs = refs.get(id, next))
+                    samples << obs->probability << '\t' << obs->source;
+                else
+                    samples << '\t';
+                samples << '\n';
+            }
+            next += minute;
+        }
+    };
+    auto end = play(root, [&](Time t, size_t i, const Event &e) {
+        sample(t);
+        pilot.on(t, i, e);
+    });
+    sample(end);
     pilot.advance(end);
     std::ofstream summary(out / "stats.tsv");
     summary.exceptions(std::ios::failbit | std::ios::badbit);

@@ -96,6 +96,12 @@ class Pilot {
     double pnl() const { return equity; }
     bool killed() const { return halted; }
     const Stats &stats(size_t i) const { return states.at(i).stats; }
+    std::optional<std::pair<double, int>> midpoint(size_t i, Time t) const {
+        const auto &s = states.at(i);
+        if (!eligible(s, t))
+            return {};
+        return std::pair{s.mid(), s.generation};
+    }
     void report(Time, std::ostream &) const;
 };
 } // namespace pm
