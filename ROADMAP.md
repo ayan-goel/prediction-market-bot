@@ -1,6 +1,6 @@
 # Prediction market research roadmap
 
-Goal: measure whether passive quotes could earn positive returns after fees, adverse selection and inventory risk. This repository is for data collection and offline experiments only. No account credentials, signing, order routes or live trading.
+Goal: measure whether passive quotes could earn positive returns after fees, adverse selection and inventory risk. The only authenticated operation is the market-data WebSocket handshake. All execution is virtual.
 
 ## First milestone
 

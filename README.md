@@ -1,12 +1,12 @@
 # Prediction market research
 
-C++20 tools to record public Kalshi and Polymarket data, rank observed liquidity and replay a passive strategy offline. No exchange login, API keys, account access or order submission. The only network client is in `record`. The live-order stub always throws.
+C++20 records live Kalshi and Polymarket market data and simulates passive quotes. Python discovers markets and analyzes liquidity, inventory, fees and post-fill moves. **Paper only.** There is no exchange order client, balance query or portfolio access.
 
-See the [sample results](reports/README.md) and [roadmap](ROADMAP.md). The former Coinbase implementation is in git history at `c11348e`.
+See the [initial short scans](reports/README.md) and [roadmap](ROADMAP.md). The former Coinbase implementation is in git history at `c11348e`.
 
 ## Build and test
 
-Use Linux or macOS with a C++20 compiler, CMake 3.22+, nlohmann-json 3.10+, zlib and **libcurl 8.16+ built with WSS**. Check for WSS with `curl-config --protocols`. The Ubuntu 24.04 system curl is too old. This builds an isolated copy using OpenSSL on Ubuntu.
+Use Linux or macOS with a C++20 compiler, CMake 3.22+, nlohmann-json 3.10+, zlib, OpenSSL 3 and **libcurl 8.16+ built with WSS**. Check for WSS with `curl-config --protocols`. The Ubuntu 24.04 system curl is too old. This builds an isolated copy using OpenSSL on Ubuntu.
 
 ```bash
 sudo apt-get install build-essential cmake ninja-build nlohmann-json3-dev zlib1g-dev libssl-dev curl xz-utils
@@ -23,35 +23,64 @@ cmake --build build -j4
 ctest --test-dir build --output-on-failure
 ```
 
-With a suitable libcurl already installed, omit the dependency build and prefix. For offline analysis only, pass `-DBUILD_RECORDER=OFF` to skip curl entirely. All tests are local and use deterministic fixtures.
+With a suitable libcurl already installed, omit the dependency build and prefix. For offline analysis only, pass `-DBUILD_RECORDER=OFF` to skip curl entirely. Tests run offline. The signing test generates temporary keys in memory.
 
-## Record and inspect
+## Run the daily pilot
+
+Use [uv](https://docs.astral.sh/uv/) with Python 3.11+. The commands below run from the repository root. Use a fresh capture folder for each session. Keep the same manifest for comparisons during the day and start a new manifest for a new trading day.
 
 ```bash
-build/record sample.gz 120 8
-build/scan sample.gz spread > sample.tsv
-build/scan sample.gz volume
-build/scan sample.gz depth
-build/backtest sample.gz "$(awk -F '\t' 'NR==2 {print $11}' sample.tsv)"
+uv sync --project research --frozen
+SIMULATE="$PWD/build/simulate" uv run --project research --frozen pytest -q research
+mkdir -p captures
+uv run --project research --frozen research/universe.py captures/day.jsonl
 ```
 
-The output file must be new. Request 1–86,400 seconds and up to 20 markets per venue (default 6). Allow time for discovery and the final HTTP request. The universe stays fixed, so a contract can close during a run. Stderr reports transport gaps. Exit success requires snapshots from both venues. Check coverage per market before relying on a sample.
+Use a secret manager to set `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY` (unencrypted PEM) in the recorder environment. Use a read-only key. Do not pass credentials on the command line or commit them. [Kalshi authentication](https://docs.kalshi.com/getting_started/api_keys) signs only the fixed WebSocket GET handshake. Ed25519 signs the message directly and RSA uses PSS with SHA-256. The private key stays local. The client sends only fixed market subscriptions and heartbeat messages. A signature cannot select a different API path. The discovery subprocess and offline sweep deliberately drop Kalshi environment variables.
 
-- **Kalshi** selects the most frequent tickers from 1,000 recent non-block trades, excluding KXMVE combinations. [WebSockets require authentication](https://docs.kalshi.com/websockets/websocket-connection). The recorder polls [all book levels](https://docs.kalshi.com/api-reference/market/get-market-orderbook) and [public prints](https://docs.kalshi.com/api-reference/market/get-trades) sequentially per ticker. A NO bid becomes a YES ask at the complementary price. HTTP calls are spaced at least 300 ms apart with extra backoff after 429s. Polls overlap by 10 seconds and deduplicate by trade ID. Publication delays, the final partial interval and changes between snapshots can leave events unobserved.
-- **Polymarket** selects two-sided binary contracts accepting orders from the first 100 active Gamma results by descending 24-hour volume. It subscribes to the first outcome of each via the [public market channel](https://docs.polymarket.com/api-reference/wss/market). Snapshots replace the book. Absolute price changes set or delete levels. Replay ignores complementary token updates and invalidates a discontinuous sequence until a fresh snapshot arrives. It counts observed last-trade messages for the selected token only. Reconnects cannot recover missed prints.
+```bash
+umask 077
+ulimit -c 0
+research/.venv/bin/python research/session.py "$PWD/build/record" captures/day.jsonl captures/run 21600
+```
 
-The tape is gzip-compressed newline JSON. Each line contains `[1, receipt_us, payload]`. Receipt time is UTC anchored to a monotonic clock at serialization. The first payload maps tickers and token IDs to labels. K holds a full fixed-point book, T a Kalshi trade, P a raw Polymarket event and gap a transport interruption. A null payload marks clean completion. Replay checks the version, clock ordering, end marker and gzip integrity. Truncated captures fail closed. Inspect raw rows with `gzip -dc sample.gz | head`.
+The wrapper periodically appends new listings. Run `build/record captures/day.jsonl captures/run 21600` directly for a static universe. The recorder accepts 1–86,400 seconds. Startup and subscription time count toward the window. Broad captures can require many gigabytes. Check free space before starting. During capture, inspect `health.tsv` for coverage, reconnects, free MiB, risk reservations, marked P&L and kill state. A 15-second disk check ends capture with roughly 4 GiB left. Send SIGINT for a clean recording stop. Create an empty file named `KILL` in the run folder to stop all virtual quotes while continuing to record.
 
-## Interpret a scan
+### Coverage and recovery
 
-The tab-separated report ranks by median spread in cents, breaking ties by median depth and then volume. Use the last column as the backtest ID. Depth is the smaller displayed quantity at the best bid and ask. Volume sums observed contracts or shares over the capture, including periods with no valid book. It is neither dollar turnover nor a 24-hour figure.
+- Kalshi uses paginated open markets excluding multi-event and RFQ contracts. The daily set includes singles with positive trailing 24-hour volume. The [order book](https://docs.kalshi.com/websockets/orderbook-updates) and [public trade](https://docs.kalshi.com/websockets/public-trades) subscriptions share a socket per 1,000 tickers. A NO bid maps to a complementary YES offer. Sequence checks apply per subscription.
+- Polymarket uses [keyset pagination](https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination) across active, open, order-accepting binary books. The [market channel](https://docs.polymarket.com/api-reference/wss/market) subscribes to one outcome per binary pair to avoid double counting, with up to 500 tokens per socket. Updates replace absolute size, and zero removes the level. Replay tracks publisher epochs and token sequences where available.
+- On a disconnect or detected discontinuity, the entire affected group loses its quotes and book state. A new subscription obtains replacement snapshots. Missing trades are not backfilled. Snapshot counts, affected market gaps and socket restarts are distinct measures.
+- Every 15 minutes the wrapper checks the newest four Kalshi pages and 20 Polymarket pages. Every sixth check revisits the full catalogs. Refresh time adds to this cadence. Appended rows can receive data immediately after subscription but are excluded from daily scoring and quoting. The first census fixes cohort membership, displayed minimum sizes, expiry estimates and fee parameters. Short-lived listings can be missed.
 
-Each second, replay samples the most recent uncrossed, two-sided book updated within 15 seconds. This avoids overweighting rapid updates and drops stale quotes, including quiet markets whose orders might still be resting. The seconds column counts usable samples. NA means none qualified. Snapshots, applied updates, prints and gaps are event counts. A wide spread with little depth, short coverage or no prints deserves skepticism.
+### Strategy and controls
 
-## Paper simulation
+The [same engine](src/pilot.cpp) runs live and in replay. It warms up for three minutes, then re-ranks every five minutes using only observations received so far. It selects up to 20 markets with at least six eligible ten-second samples and five prints. The score discounts half the median spread by peak maker fees and adverse signed 60-second moves. It favors frequent prints and turnover relative to depth. No quotes are opened within an hour of estimated expiry. For Kalshi the earlier of expected expiration and close is used. Polymarket uses the listed end date. These dates can precede actual event resolution.
 
-Implement `pm::Strategy::quote` in [paper.hpp](src/paper.hpp). A decision is one passive order or cancellation. Prices and quantities use millionths, times use microseconds, and cash is in dollars. The view reserves fields for fair value, a matched hedge price and a news blackout. External signals and cross-market execution remain future work.
+The default fair value is the imbalance-weighted microprice, skewed by 0.2¢ per unit of inventory. The pluggable `FairValue` function accepts optional reference and hedge inputs for later research. The strategy joins existing prices only with at least 0.25¢ expected margin beyond maker fees. A 4¢ midpoint shock from the current one-second anchor pauses quotes for 30 seconds. Once holding inventory it seeks a passive exit. Partial inventory below minimum size can remain open.
 
-The example joins the bid for one contract, then offers acquired inventory at the ask. It uses a 100 ms entry and cancel delay, a 10-contract cap, a $5 UTC daily loss cap and **illustrative 10 bp fees on notional**. These are experiment inputs in `Limits`, not venue fee schedules. The simulator checks position again when a quote arrives. A kill clears pending and resting orders until a new run. It marks longs at the bid and shorts at the ask.
+Virtual orders have 250 ms entry and cancellation delay. Displayed size on arrival sits ahead. Opposing prints deplete that queue, cancellations grant no priority, and a print through the limit clears the queue. Trades older than two seconds on receipt or more than a second ahead of the local clock cannot fill. This model can miss executions or overstate them when prints and book changes arrive out of order. It omits hidden size, market impact, settlement, inventory funding and forced liquidation.
 
-Only opposite-side prints after arrival can fill an order. The model puts displayed volume ahead at entry, assigns no priority benefit from cancellations and treats a print through the limit as clearing that queue. It drops orders during stale or invalid books. The simulator processes receipts in order, so batching, clock skew and late prints can bias fills. It omits settlement, market impact, tick validation, portfolio netting and actual fee rounding. A marked open position is unrealized. Use the baseline to test mechanics, not to estimate expected earnings.
+Five-unit quotes reserve up to ten contracts per market and 100 across the portfolio, including pending cancellations. A $10 marked loss halts quoting for the rest of the run. Treat a run as one risk day. Restarting creates a fresh virtual account. Longs mark to bid, shorts to ask. A missing exit side uses the worst binary payout, so an interruption can trigger the kill switch. A halt cancels virtual orders and leaves inventory marked.
+
+### Fees and outcomes
+
+The [Kalshi schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf) and public series metadata determine maker fees. Standard singles have zero maker fees. Series with maker fees apply 0.0175 × multiplier × quantity × price × (1 − price). The engine rounds the fee up to a microdollar and aligns the signed balance change to $0.0001 per [direct-member rules](https://docs.kalshi.com/getting_started/fee_rounding). It conservatively omits partial-fill rounding refunds. Unknown series are excluded. Event-specific overrides and mid-session changes are not modeled. [Polymarket makers](https://docs.polymarket.com/trading/fees) pay zero fees. Taker rates are metadata only. The strategy never crosses, and assumes no rebates or incentives.
+
+## Analyze and replay
+
+```bash
+uv run --project research --frozen research/analysis.py captures/run captures/results
+build/simulate captures/run captures/replay
+uv run --project research --frozen research/sweep.py "$PWD/build/simulate" captures/run captures/grid \
+  --latency-ms 250 500 --edge-c 0.25 0.5 --skew-c 0.2
+```
+
+[Analysis](research/analysis.py) streams the gzip TSV tape and reads native summaries. The tape columns are receipt microseconds, zero-based manifest index, event kind, exchange microseconds for prints, then signed price and size pairs in millionths. Positive prices are bids or taker buys. Negative prices are asks or taker sells. S replaces the book, D changes size, U sets absolute size, T is a trade, G invalidates the book, X halts quoting and E marks completion. The receipt clock is monotonic anchored to UTC. Use `events(path)` for raw events and `fills(path)` for virtual executions with market IDs. Replay requires a clean end marker.
+
+- `stats.tsv` and `fills.tsv` contain native per-market results and virtual fills. Cash includes fees. Marked P&L includes open positions. Do not subtract fees or post-fill moves twice.
+- `scores.tsv` contains every market. `candidates.tsv` shows the highest 50 scores. `inventory.tsv` covers every filled market. `summary.json` and `paper.png` give venue and portfolio results. `results.tsv` compares sweep runs on identical events.
+- Spread is the lower median of eligible ten-second samples. Smaller-side touch depth uses 16 logarithmic bins per doubling. Frequency counts all observed trades per hour. A proxy assumes a touch fill for each qualifying opposing print, ignoring queue position. A separate measure uses only simulated fills. Both report signed midpoint changes and fee-adjusted future midpoint minus fill price, with signs reversed for sells, at 1, 10 and 60 seconds. Missing horizons and intervals crossing gaps are omitted. Means weight each observation equally.
+- The research ranking requires 50% eligible coverage, at least 30 completed 60-second proxy observations and depth of five or more. It takes the smaller 10- and 60-second net proxy markout capped at half the median spread, then weights for frequency, turnover, sample count, coverage and gaps. This screen uses the completed window. It cannot serve as an out-of-sample performance estimate. Test candidates on new days before drawing conclusions.
+
+The original [small public sample workflow](reports/legacy.md) remains available with `record_rest`, `scan` and `backtest`. Those tools use a separate JSON tape and illustrative fees.
