@@ -26,3 +26,11 @@ No launch is planned. Positive simulated P&L alone cannot establish a tradable e
 3. Use the same C++ engine for live virtual quotes and historical playback. Warm up with observed liquidity, rank on data available at decision time, simulate FIFO depletion and delayed quote changes, charge maker fees and enforce inventory, loss, volatility and expiry controls.
 4. Use Python for daily liquidity and markout rankings, per-market and aggregate P&L, charts and CLI parameter sweeps. Compare simulated fills with trade-based proxies and report missing follow-up observations.
 5. Verify with offline tests and short live captures before the bounded six-hour run. Publish aggregate results, retaining no credentials or account data.
+
+## Third milestone · external pricing
+
+1. Check no-cost public feeds and event definitions. Match both the contract and the side. Reject stale, incomplete or ambiguous quotes.
+2. Collect timestamped references separately from the existing pilot. Remove sportsbook margin on paired prices, model economic thresholds from matching instruments and test a weather forecast where location and date match.
+3. Expose optional reference pricing to the same C++ paper engine and simulator. Require a fresh reference while in external mode. Keep the default pilot unchanged.
+4. Test deviations and forward midpoint moves against the reference known at the time, with gaps and coverage reported by source. Keep model assumptions separate from measured returns.
+5. Shorten the README, put methodology in docs and verify both test suites before pushing.
