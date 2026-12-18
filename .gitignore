@@ -1,46 +1,6 @@
-# Build
-build/
-cmake-build-*/
-
-# Compiled objects and executables
-*.o
-*.so
-*.a
-*.exe
-*.dSYM/
-crypto_hft_engine
-
-# Sensitive config
-config.txt
-.env
-*.key
+/build*/
+*.gz
+*.partial
+.env*
 *.pem
-
-# Logs
-logs/
-*.log
-
-# IDE and editor
-.vscode/
-.idea/
-.cursor/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Temp and backup
-*.tmp
-*.bak
-
-# Core dumps
-/core
-
-# Top-level data directory
-/data/
-
-# Config
-config.txt
+*.key
