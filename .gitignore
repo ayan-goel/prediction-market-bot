@@ -9,3 +9,10 @@ __pycache__/
 .pytest_cache/
 captures/
 *.zst
+# Market tapes and pilot ledgers stay local unless reviewed as aggregate report artifacts.
+**/markets.jsonl
+**/fills.tsv
+**/stats.tsv
+**/health.tsv
+core
+core.*

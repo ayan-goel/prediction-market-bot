@@ -1,4 +1,5 @@
 """Run a finite pilot, appending new listings while leaving the scored cohort fixed."""
+
 import argparse
 import os
 import subprocess
@@ -9,7 +10,7 @@ from pathlib import Path
 def run(binary, manifest, output, seconds):
     # Only the native recorder needs signing credentials. Public discovery gets a clean environment.
     child = subprocess.Popen([binary, manifest, output, str(seconds)])
-    public = {k:v for k,v in os.environ.items() if not k.startswith("KALSHI_")}
+    public = {k: v for k, v in os.environ.items() if not k.startswith("KALSHI_")}
     iteration = 0
     try:
         while True:
@@ -18,13 +19,21 @@ def run(binary, manifest, output, seconds):
             except subprocess.TimeoutExpired:
                 iteration += 1
                 # Re-scan all pages periodically to catch activity changes on older listings.
-                cmd = [sys.executable, Path(__file__).with_name("universe.py"), manifest]
+                cmd = [
+                    sys.executable,
+                    Path(__file__).with_name("universe.py"),
+                    manifest,
+                ]
                 if iteration % 6:
                     cmd.append("--recent")
                 try:
                     subprocess.run(cmd, env=public, check=True, timeout=600)
                 except (subprocess.SubprocessError, OSError):
-                    print("Refresh failed, retaining the prior manifest", file=sys.stderr, flush=True)
+                    print(
+                        "Refresh failed, retaining the prior manifest",
+                        file=sys.stderr,
+                        flush=True,
+                    )
     finally:
         if child.poll() is None:
             child.terminate()
