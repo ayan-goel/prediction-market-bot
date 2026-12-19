@@ -134,6 +134,8 @@ def fetch(path, url, **params):
                     "User-Agent": "weather-research/1 (https://github.com/ayan-goel/prediction-market-bot)"
                 },
             )
+            if resp.status_code == 400 and "model run is not available" in resp.text:
+                return
             resp.raise_for_status()
             if path.suffix == ".zip" and not resp.content.startswith(b"PK"):
                 raise ValueError("bad bulletin archive")
@@ -152,12 +154,9 @@ def grid_rows(cache):
     day = START
     while day < END:
         path = cache / f"{day}.json"
-        fetch(
-            path,
-            GRID_URL,
+        params = dict(
             latitude=",".join(str(s.lat) for s in SITES.values()),
             longitude=",".join(str(s.lon) for s in SITES.values()),
-            models="gfs_global,gfs_hrrr",
             run=f"{day}T00:00",
             timeformat="unixtime",
             hourly="temperature_2m",
@@ -165,15 +164,30 @@ def grid_rows(cache):
             forecast_days=2,
             timezone="GMT",
         )
-        if path.exists():
-            data = json.loads(path.read_text())
+        models = ("gfs_global", "gfs_hrrr")
+        fetch(path, GRID_URL, models=",".join(models), **params)
+        # The archive rejects a combined request when either run is unavailable.
+        # Keep the other source on exactly the original cycle and target day.
+        for names in [models] if path.exists() else [(name,) for name in models]:
+            source = path
+            if len(names) == 1:
+                source = cache / f"{day}-{names[0]}.json"
+                fetch(source, GRID_URL, models=names[0], **params)
+                if not source.exists():
+                    continue
+            data = json.loads(source.read_text())
             for (series, site), item in zip(SITES.items(), data, strict=True):
                 if (
                     abs(item["latitude"] - site.lat) > 0.35
                     or abs(item["longitude"] - site.lon) > 0.35
                 ):
                     raise ValueError("unexpected model grid coordinates")
-                for model in ("gfs_global", "gfs_hrrr"):
+                for model in names:
+                    if len(names) == 1:
+                        for block in ("hourly", "hourly_units"):
+                            item[block]["temperature_2m_" + model] = item[block][
+                                "temperature_2m"
+                            ]
                     value = daily_grid(item, model, day, site)
                     if value is not None:
                         yield series, day, model, utc(day), utc(day) + 8 * HOUR, value

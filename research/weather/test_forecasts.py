@@ -60,3 +60,32 @@ def test_mos_only_native_00z_daytime_maximum():
     assert not mav(dict(row, n_x=""), "KNYC")
     assert not mav(dict(row, runtime="2026-05-01 12:00:00"), "KNYC")
     assert not mav(row, "KJFK")
+
+
+def test_missing_hrrr_does_not_discard_gfs(monkeypatch, tmp_path):
+    import json
+    from weather import forecasts
+
+    day = date(2026, 6, 11)
+    monkeypatch.setattr(forecasts, "START", day)
+    monkeypatch.setattr(forecasts, "END", date(2026, 6, 12))
+
+    def fetch(path, url, **params):
+        if params["models"] != "gfs_global":
+            return
+        times = [forecasts.utc(day) + i * 3600 for i in range(48)]
+        data = [
+            dict(
+                latitude=s.lat,
+                longitude=s.lon,
+                utc_offset_seconds=0,
+                hourly_units={"temperature_2m": "°F"},
+                hourly={"time": times, "temperature_2m": [80] * 48},
+            )
+            for s in forecasts.SITES.values()
+        ]
+        path.write_text(json.dumps(data))
+
+    monkeypatch.setattr(forecasts, "fetch", fetch)
+    rows = list(forecasts.grid_rows(tmp_path))
+    assert len(rows) == 7 and {r[2] for r in rows} == {"gfs_global"}
