@@ -46,3 +46,12 @@ done
 ```
 
 The official series, mapping and resolution endpoints may change or archive records. The [mapping checks](../../docs/cross.md) are specific to these dates. Do not apply this sample's dates, category labels or closing assumptions to future sessions without verifying them.
+
+## Limits on interpretation
+
+- Of the original active IDs, public lookups verified 9,126 Kalshi and 13,646 Polymarket binary results by the last query cutoff. Each earlier window still ignores later outcomes. A position without a price at exit can be much larger than the realized gain. The lower bound intentionally treats committed principal on unresolved positions as lost. The closed-only number intentionally does not.
+- The 15-minute candle experiment is short on recorded overlap. The second book census excluded contracts with an estimated expiry inside an hour of launch. A separate forward window is needed for short-lived assets. Matched sports mappings are reused only for unchanged manifest indices.
+- There was no timestamped historical in-play sportsbook consensus. [This reconstruction](../../docs/ingame.md) is not a substitute for proof of availability. The tape has no contemporaneous payrolls consensus, scheduled inflation release, trading holiday, or complete overnight period. The Friday flow calendar subsets have no weekend holdout. Precipitation could not be matched to a verified contract-specific forecast and resolution interval. No paid substitutes were used.
+- Related dates are not always nested. Calendar spreads, bespoke combinations and synthetic replicas were excluded without verified payoff identities, compatible settlement exceptions and every required leg. The public archive did not provide synchronized historical depth for basket trades. The two recordings do.
+- The lead/lag rules require matching time and price history on both sides. They trade one unhedged leg. They do not share the payout assumptions of the multi-leg monitor. They omit settlement credits on a failed exit and therefore retain that exposure in the downside bound.
+- The two secondary filters were selected using development results only. None qualified for the final venue split. Applying further conditions after reading the holdout would turn it into a training set. The search therefore stopped at the prespecified filters. Model selection is not a substitute for a new recording.
