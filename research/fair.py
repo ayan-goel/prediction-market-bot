@@ -59,8 +59,17 @@ def sports(league, games, labels, now):
         teams = {t["id"]: t for t in game["teams"]}
         home, away = [teams[game[side + "_team_id"]] for side in ("home", "away")]
         h, a = home["abbr"], away["abbr"]
-        name = league + "-" + a.lower() + "-" + h.lower() + "-" + day.date().isoformat()
-        prefix = "K:KX" + league.upper()
+        poly_league = {"ncaab": "cbb", "ncaaf": "cfb"}.get(league, league)
+        name = (
+            poly_league
+            + "-"
+            + a.lower()
+            + "-"
+            + h.lower()
+            + "-"
+            + day.date().isoformat()
+        )
+        prefix = "K:KX" + ("NCAAMB" if league == "ncaab" else league.upper())
         suffix = "-" + day.strftime("%y%b%d").upper() + a + h + "-"
 
         def add(key, prob, book):
@@ -78,9 +87,18 @@ def sports(league, games, labels, now):
                     continue
                 book, line_value, p = line
                 if kind == "moneyline":
+                    # NFL moneylines can push on a tie. Do not turn a two-way book into
+                    # a win probability with different settlement terms.
+                    if league == "nfl":
+                        continue
                     for team, prob in ((home, p), (away, 1 - p)):
                         add(prefix + "GAME" + suffix + team["abbr"], prob, book)
-                        add(labels.get(name + " / " + team["display_name"]), prob, book)
+                        if home["display_name"] != away["display_name"]:
+                            for title in {
+                                team["display_name"],
+                                team.get("full_name", team["display_name"]),
+                            }:
+                                add(labels.get(name + " / " + title), prob, book)
                 elif kind == "spread":
                     side, team, prob = (
                         ("home", home, p) if line_value < 0 else ("away", away, 1 - p)
@@ -96,10 +114,12 @@ def sports(league, games, labels, now):
                         prob,
                         book,
                     )
-                    slug = (
-                        f"{name}-spread-{side}-{int(mark)}pt5 / " + team["display_name"]
-                    )
-                    add(labels.get(slug), prob, book)
+                    for title in {
+                        team["display_name"],
+                        team.get("full_name", team["display_name"]),
+                    }:
+                        slug = f"{name}-spread-{side}-{int(mark)}pt5 / " + title
+                        add(labels.get(slug), prob, book)
                 else:
                     add(prefix + "TOTAL" + suffix + str(int(line_value + 0.5)), p, book)
                     add(

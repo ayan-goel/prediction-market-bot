@@ -37,4 +37,4 @@ def test_later_slate_avoids_expired_models():
     from datetime import date
 
     later = dict(calendar_sources({}, set(), 0, date(2027, 1, 5)))
-    assert set(later) == {"nba", "nhl"}
+    assert set(later) == {"nba", "nhl", "ncaab", "ncaaf", "nfl"}

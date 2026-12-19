@@ -4,7 +4,7 @@ import argparse
 import json
 import math
 from collections import Counter
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from pathlib import Path
 from statistics import stdev
 import time
@@ -57,21 +57,32 @@ def get(url):
     return result
 
 
-def calendar_sources(labels, universe, tick, slate):
+def calendar_sources(labels, universe, tick, slate, days=1):
     # These mappings are deliberately dated. Rolling into the next release or delivery
     # month without checking settlement rules would compare different underlyings.
     now = time.time()
     expiry = now + 420
-    for league in ("nba", "nhl"):
+    for offset in range(days):
+        day = slate + timedelta(days=offset)
+        for league in ("nba", "nhl", "ncaab", "ncaaf", "nfl"):
 
-        def sport(league=league):
-            url = f"https://api.actionnetwork.com/web/v2/scoreboard/{league}?periods=event&date={slate:%Y%m%d}&bookIds={BOOKS}"
-            quotes = sports(league, get(url).json()["games"], labels, now)
-            return {
-                key: (p, min(start, expiry), n) for key, (p, start, n) in quotes.items()
-            }
+            def sport(league=league, day=day):
+                url = f"https://api.actionnetwork.com/web/v2/scoreboard/{league}?periods=event&date={day:%Y%m%d}&bookIds={BOOKS}"
+                # Some scoreboards return a whole week. Keep a unique date per game so
+                # a later response cannot refresh an old quote under the wrong slate.
+                games = [
+                    g
+                    for g in get(url).json()["games"]
+                    if datetime.fromisoformat(g["start_time"]).astimezone(NY).date()
+                    == day
+                ]
+                quotes = sports(league, games, labels, now)
+                return {
+                    key: (p, min(start, expiry), n)
+                    for key, (p, start, n) in quotes.items()
+                }
 
-        yield league, sport
+            yield (f"{league}_{day:%Y%m%d}" if days > 1 else league), sport
 
     if slate != date(2026, 12, 18):
         return
@@ -180,7 +191,7 @@ def calendar_sources(labels, universe, tick, slate):
         yield "nyc_nws", weather
 
 
-def collect(manifest, output, until):
+def collect(manifest, output, until, days=1):
     labels = {}
     with manifest.open() as stream:
         for line in stream:
@@ -194,7 +205,7 @@ def collect(manifest, output, until):
     with output.open("x") as tape:
         while True:
             begin = time.time()
-            for source, load in calendar_sources(labels, universe, tick, slate):
+            for source, load in calendar_sources(labels, universe, tick, slate, days):
                 try:
                     prices = load()
                     # Align to local receipt, never to a source's earlier observation time.
@@ -226,4 +237,5 @@ if __name__ == "__main__":
     parser.add_argument(
         "--until", type=int, default=0, help="Unix seconds, default one capture"
     )
+    parser.add_argument("--days", type=int, choices=[1, 2, 3], default=1)
     collect(**vars(parser.parse_args()))
