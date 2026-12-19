@@ -51,3 +51,29 @@ def test_corrected_sign_gate():
     )
     assert screen(data, data, 100)
     assert not screen(data, data, 300)
+
+
+def test_ranking_excludes_unclosed_from_profitable_rows(tmp_path):
+    from edge.catalog import index
+
+    items = []
+    for name, net, closed in [("missing", 0, 0), ("loser", -5, 3), ("winner", 2, 4)]:
+        items.append(
+            dict(
+                strategy=name,
+                period="holdout",
+                round=1,
+                net=net,
+                closed=closed,
+                trades=5,
+                hit=0.25,
+                drawdown=2,
+                peak=10,
+                kind="paper",
+                verdict="Test",
+                fees=0.1,
+            )
+        )
+    index(tmp_path, items)
+    s = (tmp_path / "ranked.md").read_text()
+    assert s.index("ideas/winner") < s.index("ideas/loser") < s.index("ideas/missing")

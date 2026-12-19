@@ -302,6 +302,50 @@ FIELDS = [
 ]
 
 
+def index(root, records):
+    holdout = [r for r in records if r["period"] == "holdout"]
+    lines = [
+        "# Strategy index",
+        "",
+        "Each link opens a rule, both periods, costs, risk and a verdict. Rankings use closed net dollars within each evidence type. The strategies overlap and cannot be added together. Blank returns mean no measurable trade.",
+        "",
+        "[Overview](README.md) · [Trial ledger](ledger.tsv) · [Protocol](protocol.md)",
+    ]
+    for group, label in [
+        ("paper", "Depth-tested paper trades"),
+        ("conditional", "Conditional basket floors"),
+        ("reconstructed", "Reconstructed inputs"),
+        ("history", "Indicative candle scenarios"),
+        ("diagnostic", "Book diagnostics"),
+    ]:
+        group_rows = [r for r in holdout if r["kind"] == group]
+        if not group_rows:
+            continue
+        active = [r for r in group_rows if int(r["closed"] or 0)]
+        active.sort(key=lambda r: (-float(r["net"]), r["strategy"]))
+        lines += ["", f"## {label}", ""]
+        if active:
+            lines += [
+                "| Holdout rule | Closed | Open | Net | Fees | Hit | Drawdown | Peak tied |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+            for r in active:
+                key = r["strategy"]
+                name = key.replace("__", " · ").replace("_", " ")
+                lines.append(
+                    f"| [{name}](ideas/{key}.md) | {int(r['closed']):,} | {int(r['trades']) - int(r['closed']):,} | {money(float(r['net']))} | {money(float(r['fees']))} | {pct(float(r['hit']))} | {money(float(r['drawdown']))} | {money(float(r['peak']))} |"
+                )
+        missing = [r for r in group_rows if not int(r["closed"] or 0)]
+        if missing:
+            lines += ["", "### No closed result", ""]
+            for r in missing:
+                key = r["strategy"]
+                lines.append(
+                    f"- [{key.replace('_', ' ')}](ideas/{key}.md) · {r['verdict']}"
+                )
+    (root / "ranked.md").write_text("\n".join(lines) + "\n")
+
+
 def publish(base, root):
     descriptions, rounds, v, bounds = read_round(base)
     folder = root / "ideas"
@@ -391,6 +435,7 @@ A new depth-checked replay with the same horizons and timestamps could change th
 
 [Catalog](../README.md) · [Historical ledger](../calibration/ledger.tsv)
 """)
+    index(root, records)
     write(root / "ledger.tsv", records)
     for split in ("train", "holdout"):
         write(root / (split + "-episodes.tsv"), list(bounds[split].values()))
