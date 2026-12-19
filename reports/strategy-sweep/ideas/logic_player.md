@@ -1,0 +1,52 @@
+# Logic Player
+
+**Conditional on all legs filling and common settlement. No qualifying holdout fill.**
+
+## Hypothesis and test
+
+One player's thresholds for the same statistic and game may violate price ordering. Buy YES at the lower strike and NO at the next higher strike for less than $1.
+
+Earlier six-hour and later 135-minute order book recordings on December 18, Eastern time. Entries are tested on every relevant change, with a 250 ms delay. Basket results assume the stated payoff floor. Full and partial episodes are counted separately. The floor assumes normal settlement. Fair price rulings and partial fills can lose money.
+
+| Metric | Development | Holdout |
+|---|---:|---:|
+| Attempts | 0 | 0 |
+| Filled entries | 0 | 0 |
+| Closed or matched | 0 | 0 |
+| Still open | 0 | 0 |
+| Event groups | 0 | 0 |
+| Profitable fraction | — | — |
+| Fees | $0.00 | $0.00 |
+| Net on closed or matched positions | $0.00 | $0.00 |
+| After outstanding principal at risk | $0.00 | $0.00 |
+| After another 1¢ per contract | $0.00 | $0.00 |
+| Realized drawdown | $0.00 | $0.00 |
+| Peak committed | $0.00 | $0.00 |
+| Dollar-hours | 0.00 | 0.00 |
+| Return on peak capital | — | — |
+| Annualized on deployed dollar-time | — | — |
+
+The holdout cluster sign check after correction for 125 variants is 1. A value of 1 also covers no evidence. Annualization is mechanical and ignores idle cash.
+
+| Opportunity | Development | Holdout |
+|---|---:|---:|
+| Pairs or baskets mapped | 1682 | 124 |
+| Simultaneously quoted | 1677 | 78 |
+| Gross episodes | 8 | 0 |
+| Positive after fees | 4 | 0 |
+| Also five units deep | 0 | 0 |
+| Survived 250 ms | 0 | 0 |
+| Survived 1 s | 0 | 0 |
+| Partial matches at 250 ms | 0 | 0 |
+| Shared-leg conflicts | 0 | 0 |
+| Mean gross duration, ms | 1473.93 | — |
+| Longest gross duration, ms | 5,677.24 | 0.00 |
+| Maximum gross gap, ¢ | 14.000 | 0.000 |
+| Maximum net gap at size, ¢ | 0.000 | 0.000 |
+| Maximum bottleneck depth at net gap | 0.00 | 0.00 |
+
+## What would change the verdict
+
+Require repeated net gaps across independent events after fees and delayed fills.
+
+[Catalog](../README.md) · [Execution and testing rules](../protocol.md)
