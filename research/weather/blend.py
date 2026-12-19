@@ -1,6 +1,12 @@
 """Extract native NBM daytime highs from archived 06Z NBE station cards."""
 
+import csv
+import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, time, timedelta
+from email.utils import parsedate_to_datetime
+
+import requests
 
 SERIES = {
     "KAUS": "KXHIGHAUS",
@@ -65,3 +71,60 @@ def forecast(text: str, station: str, day: date, modified: datetime):
         SERIES[station], day.isoformat(), "nbm",
         int(issued.timestamp()), int(available.timestamp()), high,
     )
+
+
+# Approximate byte positions from the May 1, May 5 and July 31 bulletins.
+# The May upgrade and June 23 station changes shifted the sorted records.
+# These are download hints only. The card must independently match by ID and date.
+OFFSETS = {
+    "KAUS": (9120872, 8064274, 8014527),
+    "KDEN": (10232500, 9145203, 9095456),
+    "KLAX": (12502080, 11345444, 11293451),
+    "KMDW": (13063740, 11884685, 11832692),
+    "KMIA": (13171854, 11990515, 11938522),
+    "KNYC": (13772438, 12571390, 12517151),
+    "KPHL": (14335356, 13115927, 13061688),
+}
+
+
+def read_station(session, station, day):
+    url = (
+        "https://noaa-nbm-grib2-pds.s3.amazonaws.com/"
+        f"blend.{day:%Y%m%d}/06/text/blend_nbetx.t06z"
+    )
+    index = (day >= date(2026, 5, 5)) + (day >= date(2026, 6, 23))
+    center = OFFSETS[station][index]
+    # Allow a few neighboring cards for daily line-length changes and duplicates.
+    headers = {"Range": f"bytes={center - 12288}-{center + 12287}"}
+    result = session.get(url, headers=headers, timeout=30)
+    result.raise_for_status()
+    if result.status_code != 206:
+        raise ValueError(f"Expected a partial bulletin for {day} {station}")
+    return result.content.decode("ascii"), parsedate_to_datetime(result.headers["Last-Modified"])
+
+
+def collect(day):
+    rows = []
+    with requests.Session() as session:
+        session.mount("https://", requests.adapters.HTTPAdapter(max_retries=3))
+        for station in SERIES:
+            text, modified = read_station(session, station, day)
+            row = forecast(text, station, day, modified)
+            print(day, station, modified.isoformat(), "ok" if row else "skip", file=sys.stderr)
+            if row:
+                rows.append(row)
+    return rows
+
+
+def main():
+    start, end = date(2026, 5, 1), date(2026, 7, 31)
+    days = (start + timedelta(days=i) for i in range((end - start).days + 1))
+    writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    writer.writerow(["series", "day", "source", "issued", "available", "forecast"])
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for rows in pool.map(collect, days):
+            writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

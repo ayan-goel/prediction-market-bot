@@ -48,3 +48,30 @@ def test_archive_timestamp_and_buffer():
 
 def test_truncated_high_is_not_a_smaller_number():
     assert maximum(CARD.split("100")[0] + "10", "KAUS", DAY) is None
+
+
+def test_archive_range_and_metadata():
+    from weather.blend import read_station
+
+    class Response:
+        status_code = 206
+        headers = {"Last-Modified": "Fri, 31 Jul 2026 06:46:52 GMT"}
+        content = CARD.encode("ascii")
+
+        def raise_for_status(self):
+            pass
+
+    class Archive:
+        def get(self, url, headers, timeout):
+            assert url.endswith("/blend.20260731/06/text/blend_nbetx.t06z")
+            start, end = map(int, headers["Range"].split("=")[1].split("-"))
+            assert start < 8014527 < end
+            assert end - start < 32768
+            return Response()
+
+    text, modified = read_station(Archive(), "KAUS", DAY)
+    assert text == CARD
+    assert modified == datetime(2026, 7, 31, 6, 46, 52, tzinfo=UTC)
+    Response.status_code = 200
+    with pytest.raises(ValueError):
+        read_station(Archive(), "KAUS", DAY)
