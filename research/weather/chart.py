@@ -46,7 +46,7 @@ def chart(root):
     fig.text(
         0.04,
         0.85,
-        "Lower scores favor the forecast. Dollar figures assume quote availability and exclude unverified size.",
+        "Positive score differences favor Kalshi midpoints. The P&L estimates assume five contracts were available.",
         fontsize=10,
         color="#475869",
     )
@@ -79,7 +79,19 @@ def chart(root):
         ]:
             row = results[(name, "quote", threshold)]
             if int(row["trades"]):
-                trading.barh(i + offset, float(row["net"]), height=0.25, color=color)
+                net = float(row["net"])
+                trading.barh(i + offset, net, height=0.25, color=color)
+                if abs(net) < 1:
+                    trading.annotate(
+                        f"{net:+.2f}",
+                        (0, i + offset),
+                        xytext=(3, 0),
+                        textcoords="offset points",
+                        va="center",
+                        fontsize=8,
+                        color="#475869",
+                    )
+    trading.margins(x=0.1)
     forecast.set_xlabel(
         "Model minus market  ·  95% date bootstrap", fontsize=9, labelpad=13
     )
@@ -103,7 +115,7 @@ def chart(root):
     fig.text(
         0.04,
         0.045,
-        "Missing bars indicate no qualifying entry.",
+        "Half market had only six days with complete quotes.",
         fontsize=9,
         color="#475869",
     )
