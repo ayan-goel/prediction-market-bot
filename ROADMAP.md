@@ -45,3 +45,10 @@ No launch is planned. Positive simulated P&L alone cannot establish a tradable e
 ## Fifth milestone · strategy sweep
 
 Use the [frozen idea list and validation plan](reports/strategy-sweep/protocol.md). Start with settled calibration, then executable consistency and cross-venue gaps. Reuse the same observations to evaluate direction, flow, passive execution and external prices. Publish failed hypotheses alongside candidates, distinguishing calibration from executable results.
+
+## Sixth milestone · weather forecasts versus daily high markets
+
+1. Freeze the universe, decision time and verification rules. The historical market contract controls settlement. Use only contracts explicitly referencing NWS daily climate reports in the primary study. Keep any later Weather Company markets separate.
+2. Collect archived, timestamped forecasts for the exact weather stations and public settled quotes and outcomes. Retain source, publication or conservative availability bound, decision and settlement clocks. Audit historical depth coverage separately.
+3. Estimate bucket probabilities from forecast errors on training dates only. Compare with quoted prices and a market-only control. Simulate collateralized, fee-inclusive trades and measure how liquidity changes the answer.
+4. Hold the last month out. Count all trials and adjust for selection and date-level dependence. If a candidate passes all gates, freeze it and run independent multi-day paper confirmation. Otherwise stop and report the failure without live orders.
