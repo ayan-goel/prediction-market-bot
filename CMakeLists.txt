@@ -70,3 +70,6 @@ endif()
 
 add_executable(thin research/thin.cpp)
 target_link_libraries(thin PRIVATE ZLIB::ZLIB)
+
+add_executable(split research/split.cpp)
+target_link_libraries(split PRIVATE research)
