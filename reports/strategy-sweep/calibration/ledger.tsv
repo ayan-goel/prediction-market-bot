@@ -1,0 +1,73 @@
+venue	split	variant	side	threshold_pct	window	n	events	days	wins	hit	gross	fees	net	net_plus_cent_cost	net_ex_best_event	net_ex_best_day	stress_ex_best_day	stress_positive_days	deployed	peak	dollar_hours	realized_drawdown	roi_pct	annualized_pct	status
+Kalshi	train	buy_favorite_90_all	buy_favorite	90	all	777	777	12	758	0.97554698	30.595	8.2995	22.2955	-16.5545	21.8318	11.45	-24.0	6	3767.7045	19.571	696.60076628	19.5091	0.59175288	28037.37656564	indicative
+Kalshi	train	buy_favorite_90_last_hour	buy_favorite	90	last_hour	772	772	12	753	0.9753886	29.345	8.2166	21.1284	-17.4716	20.6647	10.4694	-24.7806	6	3743.8716	14.935	283.95145902	20.1166	0.56434628	65181.83940269	indicative
+Kalshi	train	buy_favorite_90_earlier	buy_favorite	90	earlier	5	5	5	5	1.0	1.25	0.0829	1.1671	0.9171	0.7929	0.7929	0.5929	5	23.8329	9.5802	412.64930726	0	4.89701211	2477.59921566	indicative
+Kalshi	train	buy_favorite_95_all	buy_favorite	95	all	629	629	12	623	0.99046105	15.6	3.1352	12.4648	-18.9852	12.2362	8.03	-20.87	7	3102.5352	14.935	304.04800288	10.7934	0.40176176	35912.63450693	indicative
+Kalshi	train	buy_favorite_95_last_hour	buy_favorite	95	last_hour	628	628	12	622	0.99044586	15.45	3.125	12.325	-19.075	12.0964	7.8902	-20.9598	7	3097.675	14.935	211.04399795	10.7934	0.39787905	51158.52668012	indicative
+Kalshi	train	buy_favorite_95_earlier	buy_favorite	95	earlier	1	1	1	1	1.0	0.15	0.0102	0.1398	0.0898	0.0	0.0	0.0	1	4.8602	4.8602	93.00400493	0	2.87642484	1316.76910147	indicative
+Kalshi	train	sell_longshot_10_all	sell_longshot	10	all	1134	968	12	1090	0.96119929	-32.915	12.3975	-45.3125	-102.0125	-47.6929	-51.8217	-102.9217	2	5495.3125	198.2577	15837.58405457	55.7334	-0.82456639	-2506.30082614	indicative
+Kalshi	train	sell_longshot_10_last_hour	sell_longshot	10	last_hour	931	908	12	900	0.96670247	-2.215	10.1033	-12.3183	-58.8683	-13.1123	-26.3088	-68.0588	4	4512.3183	48.446	728.43405104	24.5019	-0.27299271	-14813.73747505	indicative
+Kalshi	train	sell_longshot_10_earlier	sell_longshot	10	earlier	228	78	11	213	0.93421053	-36.5	2.5739	-39.0739	-50.4739	-41.4543	-40.3327	-51.2827	2	1104.0739	188.9358	15366.56211963	41.0361	-3.53906564	-2227.48173167	indicative
+Kalshi	train	sell_longshot_5_all	sell_longshot	5	all	876	791	12	860	0.98173516	-9.195	4.854	-14.049	-57.849	-15.4933	-20.8206	-60.2206	3	4314.049	137.2986	9682.39651857	20.1529	-0.32565694	-1271.06176414	indicative
+Kalshi	train	sell_longshot_5_last_hour	sell_longshot	5	last_hour	748	739	12	736	0.98395722	-1.995	3.9759	-5.9709	-43.3709	-6.297	-11.5779	-45.3783	5	3685.9709	34.3337	441.76552836	18.8026	-0.16198988	-11840.01028641	indicative
+Kalshi	train	sell_longshot_5_earlier	sell_longshot	5	earlier	137	65	11	133	0.97080292	-6.6	0.9197	-7.5197	-14.3697	-8.8242	-10.0348	-15.5848	7	672.5197	127.4849	9326.4088734	10.9016	-1.11813825	-706.30156681	indicative
+Kalshi	train	fade_favorite_90_all	fade_favorite	90	all	777	777	12	19	0.02445302	-37.84	8.7592	-46.5992	-85.4492	-51.5243	-52.8416	-88.8916	2	141.5992	1.8563	48.18926142	58.0536	-32.90922548	-847095.34850537	indicative
+Kalshi	train	fade_favorite_90_last_hour	fade_favorite	90	last_hour	772	772	12	19	0.0246114	-35.89	8.6341	-44.5241	-83.1241	-49.4492	-50.7665	-86.5665	2	139.5241	1.0473	13.00720104	56.51	-31.91140455	-2998578.36187513	indicative
+Kalshi	train	fade_favorite_90_earlier	fade_favorite	90	earlier	5	5	5	0	0.0	-1.95	0.1251	-2.0751	-2.3251	-1.8084	-1.8084	-2.0084	0	2.0751	0.9571	35.18206038	2.0751	-100.0	-51668.0257038	indicative
+Kalshi	train	fade_favorite_95_all	fade_favorite	95	all	629	629	12	6	0.00953895	-20.25	3.4454	-23.6954	-55.1454	-28.6312	-27.4943	-55.9943	2	53.6954	0.6297	10.1184768	31.2856	-44.12929227	-2051412.5595976	indicative
+Kalshi	train	fade_favorite_95_last_hour	fade_favorite	95	last_hour	628	628	12	6	0.00955414	-20.0	3.4287	-23.4287	-54.8287	-28.3645	-27.2276	-55.6776	2	53.4287	0.6297	5.01494853	31.0189	-43.8504025	-4092472.94838494	indicative
+Kalshi	train	fade_favorite_95_earlier	fade_favorite	95	earlier	1	1	1	0	0.0	-0.25	0.0167	-0.2667	-0.3167	0.0	0.0	0.0	0	0.2667	0.2667	5.10352827	0.2667	-100.0	-45777.97701689	indicative
+Kalshi	holdout	buy_favorite_90_all	buy_favorite	90	all	367	367	5	360	0.98092643	30.03	4.2836	25.7464	7.3964	25.2827	12.5463	-1.7537	3	1774.2536	24.3744	712.00963253	14.9771	1.45111161	31676.32201794	indicative
+Kalshi	holdout	buy_favorite_90_last_hour	buy_favorite	90	last_hour	363	363	5	356	0.98071625	29.03	4.2186	24.8114	6.6614	24.3477	11.7978	-2.3522	3	1755.1886	19.4024	297.07457127	14.9771	1.41360307	73162.72916607	indicative
+Kalshi	holdout	buy_favorite_90_earlier	buy_favorite	90	earlier	6	6	4	6	1.0	1.4	0.0919	1.3081	1.0081	0.8868	0.7476	0.5976	4	28.6919	14.4395	498.09974428	0	4.55912644	2300.53440736	indicative
+Kalshi	holdout	buy_favorite_95_all	buy_favorite	95	all	299	299	5	294	0.98327759	-1.26	1.6276	-2.8876	-17.8376	-3.1162	-8.2062	-19.5562	2	1472.8876	19.7486	387.78222166	15.3578	-0.19605026	-6523.08811154	indicative
+Kalshi	holdout	buy_favorite_95_last_hour	buy_favorite	95	last_hour	296	296	5	291	0.98310811	-1.66	1.6004	-3.2604	-18.0604	-3.489	-8.3925	-19.7576	2	1458.2604	14.7625	132.75015131	15.3578	-0.22358147	-21514.93141002	indicative
+Kalshi	holdout	buy_favorite_95_earlier	buy_favorite	95	earlier	4	4	3	4	1.0	0.55	0.0374	0.5126	0.3126	0.3261	0.3261	0.1761	3	19.4874	9.8137	299.42918656	0	2.6304176	1499.64539249	indicative
+Kalshi	holdout	sell_longshot_10_all	sell_longshot	10	all	451	379	5	433	0.96008869	-22.37	4.5032	-26.8732	-49.4232	-27.3876	-31.3437	-50.5437	1	2191.8732	150.7516	5965.22240424	39.7524	-1.22603808	-3946.36136001	indicative
+Kalshi	holdout	sell_longshot_10_last_hour	sell_longshot	10	last_hour	374	365	5	361	0.96524064	-10.42	3.6294	-14.0494	-32.7494	-14.6098	-22.2118	-37.8618	1	1819.0494	34.1555	484.08263285	28.6146	-0.77234846	-25423.91229275	indicative
+Kalshi	holdout	sell_longshot_10_earlier	sell_longshot	10	earlier	90	25	5	81	0.9	-29.65	1.0277	-30.6777	-35.1777	-31.1921	-27.2645	-31.3145	0	435.6777	140.8027	5699.01713738	31.4254	-7.04137485	-4715.49120702	indicative
+Kalshi	holdout	sell_longshot_5_all	sell_longshot	5	all	360	321	5	353	0.98055556	-5.49	2.0265	-7.5165	-25.5165	-8.1685	-12.2012	-27.2512	1	1772.5165	93.5057	3620.49704424	19.9555	-0.42405811	-1818.66023354	indicative
+Kalshi	holdout	sell_longshot_5_last_hour	sell_longshot	5	last_hour	311	307	5	306	0.98392283	-0.29	1.6963	-1.9863	-17.5363	-2.2192	-6.3917	-19.1417	1	1531.9863	24.7162	366.64181366	15.1049	-0.12965521	-4745.7729456	indicative
+Kalshi	holdout	sell_longshot_5_earlier	sell_longshot	5	earlier	54	23	5	49	0.90740741	-19.6	0.3711	-19.9711	-22.6711	-20.4369	-20.6231	-23.0231	2	264.9711	83.5568	3374.86735302	20.9024	-7.53708612	-5183.813694	indicative
+Kalshi	holdout	fade_favorite_90_all	fade_favorite	90	all	367	367	5	7	0.01907357	-33.285	4.4877	-37.7727	-56.1227	-42.6125	-39.1697	-54.1197	0	72.7727	2.0901	53.19679459	40.6525	-51.90504131	-622009.00359474	indicative
+Kalshi	holdout	fade_favorite_90_last_hour	fade_favorite	90	last_hour	363	363	5	7	0.01928375	-31.985	4.4046	-36.3896	-54.5396	-41.2294	-37.7866	-52.5366	0	71.3896	1.6121	20.82191839	39.2694	-50.97325101	-1530948.73418946	indicative
+Kalshi	holdout	fade_favorite_90_earlier	fade_favorite	90	earlier	6	6	4	0	0.0	-1.8	0.1164	-1.9164	-2.2164	-1.8095	-1.7029	-1.9529	0	1.9164	0.8519	36.9260962	1.9164	-100.0	-45462.87240466	indicative
+Kalshi	holdout	fade_favorite_95_all	fade_favorite	95	all	299	299	5	5	0.01672241	-0.78	1.7631	-2.5431	-17.4931	-7.3829	-7.9747	-20.0747	2	27.5431	0.8005	14.85945924	11.8913	-9.23316548	-149921.71413898	indicative
+Kalshi	holdout	fade_favorite_95_last_hour	fade_favorite	95	last_hour	296	296	5	5	0.01689189	-0.23	1.726	-1.956	-16.756	-6.7958	-7.3876	-19.3376	2	26.956	0.6936	4.10849986	11.5709	-7.25626948	-417051.4931348	indicative
+Kalshi	holdout	fade_favorite_95_earlier	fade_favorite	95	earlier	4	4	3	0	0.0	-0.75	0.0506	-0.8006	-1.0006	-0.6937	-0.5871	-0.7371	0	0.8006	0.3204	12.70124626	0.8006	-100.0	-55217.06968652	indicative
+Polymarket	train	buy_favorite_90_all	buy_favorite	90	all																				no_bid_ask
+Polymarket	train	buy_favorite_90_last_hour	buy_favorite	90	last_hour																				no_bid_ask
+Polymarket	train	buy_favorite_90_earlier	buy_favorite	90	earlier																				no_bid_ask
+Polymarket	train	buy_favorite_95_all	buy_favorite	95	all																				no_bid_ask
+Polymarket	train	buy_favorite_95_last_hour	buy_favorite	95	last_hour																				no_bid_ask
+Polymarket	train	buy_favorite_95_earlier	buy_favorite	95	earlier																				no_bid_ask
+Polymarket	train	sell_longshot_10_all	sell_longshot	10	all																				no_bid_ask
+Polymarket	train	sell_longshot_10_last_hour	sell_longshot	10	last_hour																				no_bid_ask
+Polymarket	train	sell_longshot_10_earlier	sell_longshot	10	earlier																				no_bid_ask
+Polymarket	train	sell_longshot_5_all	sell_longshot	5	all																				no_bid_ask
+Polymarket	train	sell_longshot_5_last_hour	sell_longshot	5	last_hour																				no_bid_ask
+Polymarket	train	sell_longshot_5_earlier	sell_longshot	5	earlier																				no_bid_ask
+Polymarket	train	fade_favorite_90_all	fade_favorite	90	all																				no_bid_ask
+Polymarket	train	fade_favorite_90_last_hour	fade_favorite	90	last_hour																				no_bid_ask
+Polymarket	train	fade_favorite_90_earlier	fade_favorite	90	earlier																				no_bid_ask
+Polymarket	train	fade_favorite_95_all	fade_favorite	95	all																				no_bid_ask
+Polymarket	train	fade_favorite_95_last_hour	fade_favorite	95	last_hour																				no_bid_ask
+Polymarket	train	fade_favorite_95_earlier	fade_favorite	95	earlier																				no_bid_ask
+Polymarket	holdout	buy_favorite_90_all	buy_favorite	90	all																				no_bid_ask
+Polymarket	holdout	buy_favorite_90_last_hour	buy_favorite	90	last_hour																				no_bid_ask
+Polymarket	holdout	buy_favorite_90_earlier	buy_favorite	90	earlier																				no_bid_ask
+Polymarket	holdout	buy_favorite_95_all	buy_favorite	95	all																				no_bid_ask
+Polymarket	holdout	buy_favorite_95_last_hour	buy_favorite	95	last_hour																				no_bid_ask
+Polymarket	holdout	buy_favorite_95_earlier	buy_favorite	95	earlier																				no_bid_ask
+Polymarket	holdout	sell_longshot_10_all	sell_longshot	10	all																				no_bid_ask
+Polymarket	holdout	sell_longshot_10_last_hour	sell_longshot	10	last_hour																				no_bid_ask
+Polymarket	holdout	sell_longshot_10_earlier	sell_longshot	10	earlier																				no_bid_ask
+Polymarket	holdout	sell_longshot_5_all	sell_longshot	5	all																				no_bid_ask
+Polymarket	holdout	sell_longshot_5_last_hour	sell_longshot	5	last_hour																				no_bid_ask
+Polymarket	holdout	sell_longshot_5_earlier	sell_longshot	5	earlier																				no_bid_ask
+Polymarket	holdout	fade_favorite_90_all	fade_favorite	90	all																				no_bid_ask
+Polymarket	holdout	fade_favorite_90_last_hour	fade_favorite	90	last_hour																				no_bid_ask
+Polymarket	holdout	fade_favorite_90_earlier	fade_favorite	90	earlier																				no_bid_ask
+Polymarket	holdout	fade_favorite_95_all	fade_favorite	95	all																				no_bid_ask
+Polymarket	holdout	fade_favorite_95_last_hour	fade_favorite	95	last_hour																				no_bid_ask
+Polymarket	holdout	fade_favorite_95_earlier	fade_favorite	95	earlier																				no_bid_ask

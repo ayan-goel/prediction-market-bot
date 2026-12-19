@@ -1,0 +1,16 @@
+series	verified	off_schedule	nonbinary_or_unverified	duplicate	missing_event	outside_partition	before_open	no_valid_price	used
+KXBTC15M	1608	1	0	0	0	6	0	664	4154
+KXETH15M	1608	1	0	0	0	6	0	815	4003
+KXINX	390	0	0	0	0	0	0	886	284
+KXNASDAQ100	390	0	0	0	0	0	0	861	309
+KXHIGHNY	102	0	0	0	0	24	0	222	60
+KXHIGHMIA	102	0	0	0	0	24	0	231	51
+KXHIGHPHIL	102	0	0	0	0	24	0	234	48
+KXHIGHCHI	102	0	0	0	0	12	0	244	50
+KXHIGHAUS	102	0	0	0	0	12	0	246	48
+KXHIGHDEN	102	0	0	0	0	12	0	243	51
+KXHIGHLAX	102	0	0	0	0	12	0	253	41
+bitcoin-above	187	0	0	0	0	0	0	11	550
+ethereum-above	187	0	0	0	0	0	0	7	554
+highest-temperature-in-nyc	187	0	0	0	0	88	0	9	464
+highest-temperature-in-london	187	0	0	0	0	88	0	6	467
