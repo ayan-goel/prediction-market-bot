@@ -20,7 +20,7 @@ def events(root):
                 if src.read(1):
                     raise ValueError("trailing data")
                 return
-            if len(levels) % 2 or kind not in ("S", "U", "D", "T", "G", "X"):
+            if len(levels) % 2 or kind not in ("S", "U", "D", "T", "G", "X", "Y", "N"):
                 raise ValueError("bad event")
             pairs = list(zip(map(int, levels[::2]), map(int, levels[1::2])))
             yield int(t), int(index), kind, int(exchange), pairs

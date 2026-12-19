@@ -81,7 +81,7 @@ Time play(const fs::path &dir, const std::function<void(Time, size_t, const Even
                 throw std::runtime_error("invalid level");
             event.levels.emplace_back(p, q);
         }
-        if (std::string_view("SDUTGEX").find(event.kind) == std::string_view::npos)
+        if (std::string_view("SDUTGEXYN").find(event.kind) == std::string_view::npos)
             throw std::runtime_error("unknown event");
         if (event.kind == 'E')
             done = true;

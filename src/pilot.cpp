@@ -215,6 +215,20 @@ void Pilot::match(Time t, size_t i, const Event &event) {
     if (!o.left)
         o = {};
 }
+void apply_payout(Stats &account, int result) {
+    // A payout replaces the exit mark. Signed inventory debits shorts and credits longs.
+    // Duplicate receipts after reconnect must not move cash a second time.
+    if (result != 0 && result != 1)
+        throw std::invalid_argument("invalid binary payout");
+    if (account.outcome == result)
+        return;
+    if (account.outcome != -1)
+        throw std::logic_error("conflicting verified result");
+    account.cash += account.position * result;
+    account.pnl = account.cash;
+    account.position = 0;
+    account.outcome = result;
+}
 void Pilot::mark(State &s) {
     auto &a = s.stats;
     // Missing liquidity marks open exposure at worst binary payout until depth returns.
@@ -271,6 +285,25 @@ void Pilot::on(Time t, size_t i, const Event &e) {
         return;
     }
     auto &s = states.at(i);
+    if (e.kind == 'Y' || e.kind == 'N') {
+        if (e.exchange <= 0 || e.exchange > t || !e.levels.empty())
+            throw std::invalid_argument("invalid result timestamp or payload");
+        auto risk = s.risk(), prior = s.stats.pnl;
+        apply_payout(s.stats, e.kind == 'Y');
+        // Terminal even after the loss stop. Delayed book messages cannot reopen the position.
+        s.orders = {};
+        s.selected = false;
+        s.synced = false;
+        s.book = {};
+        hot.erase(i);
+        equity += s.stats.pnl - prior;
+        exposure -= risk;
+        if (!halted && equity <= -cfg.loss)
+            kill();
+        return;
+    }
+    if (s.stats.outcome != -1)
+        return;
     // A delta below zero means our snapshot is incomplete. Reject it before any paper
     // transition so reconnecting and replaying the ensuing gap yield the same state.
     if (e.kind == 'D' && s.synced) {
@@ -327,7 +360,7 @@ void Pilot::on(Time t, size_t i, const Event &e) {
 }
 void Pilot::report(Time t, std::ostream &out) const {
     out << "id\tseconds\tbooks\tchanges\tgaps\ttrades\tvolume\tsamples\teligible\tspread\tdepth\tqu"
-           "otes\tfills\tfilled\tposition\tcash\tfees\tpnl";
+           "otes\tfills\tfilled\tposition\tcash\tfees\tpnl\toutcome";
     for (auto type : {"proxy", "fill"})
         for (int h : {1, 10, 60})
             for (auto metric : {"n", "move", "net"})
@@ -340,7 +373,7 @@ void Pilot::report(Time t, std::ostream &out) const {
             << a.eligible << '\t' << median(s.spreads, a.eligible) / scale << '\t'
             << (a.eligible ? std::exp2(median(s.depths, a.eligible) / 16.) : 0) << '\t' << a.quotes
             << '\t' << a.fills << '\t' << a.filled << '\t' << a.position << '\t' << a.cash << '\t'
-            << a.fees << '\t' << a.pnl;
+            << a.fees << '\t' << a.pnl << '\t' << a.outcome;
         for (auto series : {a.proxy, a.mark})
             for (auto m : series)
                 out << '\t' << m.n << '\t' << m.move << '\t' << m.net;

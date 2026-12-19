@@ -31,8 +31,10 @@ struct Stats {
     int64_t books = 0, changes = 0, gaps = 0, trades = 0, fills = 0, quotes = 0, samples = 0,
             eligible = 0;
     double volume = 0, position = 0, cash = 0, fees = 0, pnl = 0, filled = 0;
+    int outcome = -1;
     std::array<Mark, 3> mark{}, proxy{};
 };
+void apply_payout(Stats &, int);
 struct Signal {
     const Book &book;
     double position;
