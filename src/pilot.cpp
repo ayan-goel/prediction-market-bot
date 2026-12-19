@@ -26,6 +26,33 @@ double maker_fee(double rate, double p, double q, bool k, bool buy) {
     double revenue = (buy ? -1 : 1) * p * q;
     return std::max(0., revenue - std::floor((revenue - fee) * 10000 + 1e-8) / 10000);
 }
+Policy policy(std::string_view name) {
+    if (name == "baseline")
+        return Policy::baseline;
+    if (name == "flow")
+        return Policy::flow;
+    if (name == "protected")
+        return Policy::protected_flow;
+    if (name == "inventory")
+        return Policy::inventory;
+    throw std::invalid_argument("unknown policy");
+}
+double toxic_cost(const Mark &move) {
+    // Ten neutral observations shrink noisy side-specific costs. Never subsidize
+    // a quote for a favorable move, and never use a markout before its horizon.
+    return std::max(0., -move.move / (move.n + 10.));
+}
+double exit_bias(double position, Time age) {
+    // Reduce-only quotes lean another cent per minute of exposure, capped at two
+    // cents. Never move the actual quote through the opposite side.
+    if (!position)
+        return 0;
+    return std::copysign(std::clamp(age / (60. * sec) * .01, 0., .02), position);
+}
+static double decay(Time age) {
+    // A five-minute half-life weights recent traded liquidity over old volume.
+    return std::exp2(-age / (300. * sec));
+}
 double microprice(const Signal &v) {
     if (v.reference)
         return *v.reference;
@@ -80,6 +107,14 @@ void Pilot::rank(Time t) {
             continue;
         auto depth = std::exp2(median(s.depths, a.eligible) / 16.);
         auto score = edge * std::sqrt(1. + a.trades) * std::min(1., (1 + a.volume) / depth);
+        if (cfg.policy != Policy::baseline) {
+            if (!s.last_touch || t - s.last_touch > 300 * sec || t - s.updated > 30 * sec)
+                continue;
+            auto pressure = s.pressure * decay(t - s.last_touch);
+            // Cap the spread reward at five cents. Extremely wide, inactive books
+            // dominated the old selection even when no trades reached the touch.
+            score = std::min(edge, .025) * std::sqrt(pressure);
+        }
         scores.emplace_back(-score, i);
     }
     std::sort(scores.begin(), scores.end());
@@ -125,11 +160,15 @@ void Pilot::quote(Time t, size_t i) {
     // External mode must never silently substitute a midpoint when a reference goes stale.
     ok = ok && (!reference || ref.has_value());
     double value = ok ? fair({s.book, position, ref}) - cfg.skew * position : 0;
+    if (cfg.policy == Policy::inventory)
+        value -= exit_bias(position, t - s.position_since);
     for (size_t side = 0; side < 2; ++side) {
         auto &o = s.orders[side];
         Units px = side ? s.book.ask() : s.book.bid();
         double margin = side ? units(px) - value : value - units(px);
         bool reduce = side ? position > 0 : position < 0;
+        if (!reduce && cfg.policy >= Policy::protected_flow)
+            margin -= toxic_cost(s.sides[side]);
         bool want = ok && (s.selected || reduce) && (reduce || !position) &&
                     margin >= cfg.min_edge + s.spec.maker * units(px) * (1 - units(px));
         if (o.left) {
@@ -168,6 +207,11 @@ void Pilot::settle(Time t) {
             ++m.n;
             m.move += f.sign * (s.mid() - f.mid);
             m.net += f.sign * (s.mid() - f.price) - f.cost;
+            if (h == 1 && !f.actual) {
+                auto &side = s.sides[f.sign > 0 ? 0 : 1];
+                ++side.n;
+                side.move += f.sign * (s.mid() - f.mid);
+            }
         }
     }
 }
@@ -185,11 +229,18 @@ void Pilot::match(Time t, size_t i, const Event &event) {
     if (!s.book.valid() || event.exchange > t + sec || event.exchange < t - 2 * sec)
         return;
     auto touch = buy ? s.book.bid() : s.book.ask();
-    if (eligible(s, t) && (buy ? px <= touch : px >= touch))
+    if (eligible(s, t) && (buy ? px <= touch : px >= touch)) {
+        // Estimate queue depletion from opposing prints, with one queue per print
+        // as the upper bound. A trade inside the spread cannot clear our quote.
+        auto depth = buy ? s.book.bids.rbegin()->second : s.book.asks.begin()->second;
+        s.pressure = s.pressure * decay(t - s.last_touch) +
+                     std::min(1., units(n) / (units(depth) + cfg.order));
+        s.last_touch = t;
         track(t, i, sign, units(touch),
               maker_fee(s.spec.maker, units(touch), cfg.order, s.spec.id[0] == 'K', buy) /
                   cfg.order,
               false);
+    }
     auto &o = s.orders[buy ? 0 : 1];
     if (reference && o.active && !reference(s.spec.id, t))
         return;
@@ -205,6 +256,8 @@ void Pilot::match(Time t, size_t i, const Event &event) {
         return;
     auto p = units(o.price), q = units(filled);
     auto fee = maker_fee(s.spec.maker, p, q, s.spec.id[0] == 'K', buy);
+    if (!a.position || a.position * (a.position + sign * q) < 0)
+        s.position_since = t;
     a.position += sign * q;
     a.cash -= sign * q * p + fee;
     a.fees += fee;
@@ -327,6 +380,8 @@ void Pilot::on(Time t, size_t i, const Event &e) {
     reprice(t, s);
     if (e.kind == 'G') {
         s.updated = 0;
+        s.last_touch = 0;
+        s.pressure = 0;
         ++s.stats.gaps;
         ++s.generation;
         s.synced = false;

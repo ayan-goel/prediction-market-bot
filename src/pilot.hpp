@@ -16,7 +16,10 @@ struct Spec {
     bool main;
 };
 Spec parse_spec(const Json &);
+enum class Policy { baseline, flow, protected_flow, inventory };
+Policy policy(std::string_view name);
 struct Controls {
+    Policy policy = Policy::baseline;
     double order = 5, per_market = 10, total = 100, loss = 10, shock = .04, min_edge = .0025,
            skew = .002;
     Time latency = 250000, warmup = 180, expiry_buffer = 3600, interval = 10;
@@ -27,6 +30,8 @@ struct Mark {
     int64_t n = 0;
     double move = 0, net = 0;
 };
+double toxic_cost(const Mark &);
+double exit_bias(double position, Time age);
 struct Stats {
     int64_t books = 0, changes = 0, gaps = 0, trades = 0, fills = 0, quotes = 0, samples = 0,
             eligible = 0;
@@ -54,7 +59,9 @@ class Pilot {
         Stats stats;
         std::map<int, int> spreads, depths;
         std::array<Order, 2> orders{};
-        Time paused = 0, previous = 0, updated = 0;
+        Time paused = 0, previous = 0, updated = 0, last_touch = 0, position_since = 0;
+        std::array<Mark, 2> sides{};
+        double pressure = 0;
         double anchor = 0;
         int generation = 0;
         bool synced = false, selected = false;

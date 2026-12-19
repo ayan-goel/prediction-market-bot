@@ -30,10 +30,10 @@ struct Capture {
     size_t count = 0, events = 0, restarts = 0;
     std::array<size_t, 2> seen{}, trades{};
     std::vector<std::jthread> workers;
-    Capture(const fs::path &dir, const std::string &ref)
+    Capture(const fs::path &dir, const std::string &ref, Controls controls)
         : path(dir), fills(dir / "fills.tsv"), status(dir / "health.tsv"),
           specs(dir / "markets.jsonl"), tape(dir), references(ref),
-          engine({}, fills, microprice, references.provider()) {
+          engine(controls, fills, microprice, references.provider()) {
         for (auto f : {&fills, &status, &specs})
             f->exceptions(std::ios::badbit | std::ios::failbit);
         status << "seconds\tmarkets\tk_books\tp_books\tk_trades\tp_trades\tevents\trestarts\tfree_"
@@ -242,6 +242,11 @@ struct Capture {
 };
 } // namespace
 int main(int argc, char **argv) try {
+    Controls controls;
+    if (argc >= 6 && std::string_view(argv[argc - 2]) == "--policy") {
+        controls.policy = policy(argv[argc - 1]);
+        argc -= 2;
+    }
     if (argc != 4 && !(argc == 6 && std::string_view(argv[4]) == "--references" && *argv[5]))
         throw std::invalid_argument("record MANIFEST NEW_DIR SECONDS [--references FILE]");
     auto n = std::string(argv[3]);
@@ -255,7 +260,7 @@ int main(int argc, char **argv) try {
     std::signal(SIGINT, interrupt);
     if (!fs::create_directory(argv[2]))
         throw std::runtime_error("new directory required");
-    Capture(argv[2], argc == 6 ? argv[5] : "").run(argv[1], std::stoi(n));
+    Capture(argv[2], argc == 6 ? argv[5] : "", controls).run(argv[1], std::stoi(n));
     curl_global_cleanup();
 } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';

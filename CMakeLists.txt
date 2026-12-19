@@ -39,7 +39,7 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
-  foreach(name tape feeds replay scan paper fixture pilot archive wire reference settlement)
+  foreach(name tape feeds replay scan paper fixture pilot archive wire reference settlement policy)
     add_executable(test_${name} tests/${name}.cpp)
     target_link_libraries(test_${name} PRIVATE research)
     add_test(NAME ${name} COMMAND test_${name})

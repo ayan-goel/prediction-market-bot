@@ -4,6 +4,11 @@
 #include <iostream>
 using namespace pm;
 int main(int argc, char **argv) try {
+    Controls c;
+    if (argc >= 5 && std::string_view(argv[argc - 2]) == "--policy") {
+        c.policy = policy(argv[argc - 1]);
+        argc -= 2;
+    }
     std::string history;
     if (argc >= 5 && std::string_view(argv[argc - 2]) == "--outcomes") {
         history = argv[argc - 1];
@@ -19,7 +24,6 @@ int main(int argc, char **argv) try {
     if (argc != 3 && argc != 6)
         throw std::invalid_argument("simulate CAPTURE NEW_DIR [LATENCY_MS EDGE_CENTS SKEW_CENTS] "
                                     "[--references FILE | --control FILE]");
-    Controls c;
     if (argc == 6) {
         auto ms = std::stoi(argv[3]);
         if (ms < 0 || ms > 60000)
