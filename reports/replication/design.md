@@ -21,3 +21,13 @@ The new session uses an independently discovered, fixed universe with positive t
 The live policy is selective. Replay the identical events using the old policy, the corrected baseline and the selective rule. For old-code compatibility, the archive adapter accepts new Y and N records but omits them from the old policy, which has no outcome handler. Compare independently reconciled results, including open inventory, and check replay against live fills and state. Use separate simulations to compare original single-slate external pricing with wider coverage. Hold the quote policy constant when comparing coverage.
 
 An independent window is still one observation. Different game schedules, fee categories and market activity can dominate the result. The bot has no live order path.
+
+## Accounting check
+
+The [position ledger](positions.tsv) keeps the last post-fill cash and signed position before applying any payout. For each verified binary result, multiply that position by its payout and add the cash. A position of −5 at a payout of $1 costs $5. Fees are already in cash. The seven public results used by the engine are linked in the ledger. The status `held` flags an open position whose latest reliable mark was retained while the book was stale or incomplete.
+
+The first pilot regression test uses its original 38 filled markets and 16 published outcomes. It reproduces the uncorrected loss of $14.9077 and the reconciled gain of $2.9323 from the same fills. That verifies the accounting change. It does not mean the revised policy would have earned $2.9323.
+
+The new pilot avoided new entries inside one hour of estimated expiry. A game's actual resolution can come earlier. Five of the seven settled positions had their last fill less than an hour before the actual close. This was determined after the run from published close times. The original estimates governed trading.
+
+The new run used 21 initial sockets for a smaller fixed cohort. The original six-hour capture started with 242 and added groups over time. TCP keepalives, protocol heartbeats, a longer idle tolerance and staggered retries were introduced together. The absence of reconnects in the new window does not isolate any one change or prove that the feed contained every execution.
