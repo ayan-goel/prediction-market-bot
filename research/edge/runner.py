@@ -166,12 +166,12 @@ def run_market(
         ideas = list(signal(r))
         ideas.extend(quote_signal(r, m, ref, hold))
         if extra:
-            ideas.extend(extra(r, ideas))
+            ideas = list(extra(r, ideas))
         for name, side, style in ideas:
             if name in opened or busy.get(name, 0) >= t.us:
                 continue
             is_hold = style == "hold"
-            horizon = 5 if name.split("_", 1)[-1] in REFS else 1
+            horizon = 5 if name.split("__")[0].split("_", 1)[-1] in REFS else 1
             if not is_hold and t.us + horizon * MINUTE + 250000 > cutoff:
                 continue
             attempts[name] += 1
