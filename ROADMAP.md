@@ -34,3 +34,10 @@ No launch is planned. Positive simulated P&L alone cannot establish a tradable e
 3. Expose optional reference pricing to the same C++ paper engine and simulator. Require a fresh reference while in external mode. Keep the default pilot unchanged.
 4. Test deviations and forward midpoint moves against the reference known at the time, with gaps and coverage reported by source. Keep model assumptions separate from measured returns.
 5. Shorten the README, put methodology in docs and verify both test suites before pushing.
+
+## Fourth milestone · risk, execution quality and replication
+
+1. Reproduce the six-hour pilot's raw and reconciled P&L from its ledger. Add verified payout events to the live and replay engines. Record receipt times so corrections never inform past decisions. Verify the identical cutoff against the independent Python calculation.
+2. Hold the previous trustworthy exit mark through data loss, immediately invalidate virtual orders and wait for a replacement snapshot. Preserve risk exposure until verified settlement. Reduce unnecessary reconnects and report remaining blind periods.
+3. Precommit a paired historical comparison. Use the first three hours for development and final three hours as a separate chronological evaluation with fresh inventory and no retained orders. Select the first 1,000 markets by starting volume per venue plus the reference study cohort, without looking at fills. Compare original, corrected accounting, execution-aware ranking, and protection against adverse flow with the same fees, queue and delays. Test external pricing separately on matched coverage. The old window was already reviewed, so the next recording is the independent test.
+4. Freeze the new policy before a separate paper run of at least two hours. Compare strategies on identical data and public settlement evidence. Report fees, inventory, missing marks, signed post-fill moves, feed interruptions and any limits to the evidence. No paid sources or exchange order calls.
