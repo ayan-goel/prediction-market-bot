@@ -4,14 +4,15 @@
 using namespace pm;
 int main(int argc, char **argv) try {
     std::string ref;
-    if ((argc == 5 || argc == 8) && std::string_view(argv[argc - 2]) == "--references" &&
-        *argv[argc - 1]) {
+    bool control = argc >= 3 && std::string_view(argv[argc - 2]) == "--control";
+    if ((argc == 5 || argc == 8) &&
+        (control || std::string_view(argv[argc - 2]) == "--references") && *argv[argc - 1]) {
         ref = argv[argc - 1];
         argc -= 2;
     }
     if (argc != 3 && argc != 6)
-        throw std::invalid_argument(
-            "simulate CAPTURE NEW_DIR [LATENCY_MS EDGE_CENTS SKEW_CENTS] [--references FILE]");
+        throw std::invalid_argument("simulate CAPTURE NEW_DIR [LATENCY_MS EDGE_CENTS SKEW_CENTS] "
+                                    "[--references FILE | --control FILE]");
     Controls c;
     if (argc == 6) {
         auto ms = std::stoi(argv[3]);
@@ -27,7 +28,14 @@ int main(int argc, char **argv) try {
     std::ofstream fills(out / "fills.tsv");
     fills.exceptions(std::ios::failbit | std::ios::badbit);
     ReferenceTape refs(ref);
-    Pilot pilot(c, fills, microprice, refs.provider());
+    // Both replays use the same point-in-time coverage. The control changes only the
+    // valuation input, so eligibility cannot account for a performance difference.
+    auto pricing = [control](Signal signal) {
+        if (control)
+            signal.reference.reset();
+        return microprice(signal);
+    };
+    Pilot pilot(c, fills, pricing, refs.provider());
     std::ifstream specs(root / "markets.jsonl");
     std::vector<std::pair<size_t, std::string>> tracked;
     size_t index = 0;
