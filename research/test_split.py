@@ -1,4 +1,7 @@
-import os, subprocess, gzip, pytest
+import os
+import subprocess
+import gzip
+import pytest
 from analysis import events
 
 

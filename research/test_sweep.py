@@ -24,6 +24,8 @@ def test_replay_latency(tmp_path):
 
         event(1000000, "S", "\t470000\t1000000\t-530000\t1000000")
         for s in range(2, 182):
+            if s == 180:
+                event(s * 1000000, "S", "\t470000\t1000000\t-530000\t1000000")
             event(s * 1000000, "T", "\t-470000\t1000000")
         event(181300000, "T", "\t-470000\t6000000")
         event(181900000, "T", "\t530000\t6000000")
@@ -51,6 +53,8 @@ def test_control_holds_reference_coverage_fixed(tmp_path):
         tape.write("1000000\t0\tS\t0\t470000\t1000000\t-530000\t1000000\n")
         for s in range(2, 182):
             t = s * 1000000
+            if s == 180:
+                tape.write(f"{t}\t0\tS\t0\t470000\t1000000\t-530000\t1000000\n")
             tape.write(f"{t}\t0\tT\t{t}\t-470000\t1000000\n")
         tape.write("181300000\t0\tT\t181300000\t530000\t6000000\n182000000\t0\tE\t0\n")
     for mode, fair, expected in [

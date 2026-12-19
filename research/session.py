@@ -8,9 +8,14 @@ import time
 from pathlib import Path
 
 
-def run(binary, manifest, output, seconds):
+def run(
+    binary, manifest, output, seconds, policy="baseline", fixed=False, references=None
+):
     # Only the native recorder needs signing credentials. Public discovery gets a clean environment.
-    child = subprocess.Popen([binary, manifest, output, str(seconds)])
+    args = [binary, manifest, output, str(seconds)]
+    if references:
+        args += ["--references", references]
+    child = subprocess.Popen(args + ["--policy", policy])
     public = {k: v for k, v in os.environ.items() if not k.startswith("KALSHI_")}
     iteration = 0
     due = time.monotonic() + 900
@@ -31,7 +36,7 @@ def run(binary, manifest, output, seconds):
                         ],
                         env=public,
                     )
-                if time.monotonic() < due:
+                if fixed or time.monotonic() < due:
                     continue
                 due = time.monotonic() + 900
                 iteration += 1
@@ -66,5 +71,16 @@ if __name__ == "__main__":
     parser.add_argument("manifest", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("seconds", type=int)
+    parser.add_argument(
+        "--fixed",
+        action="store_true",
+        help="disable additions to the starting universe",
+    )
+    parser.add_argument("--references", type=Path)
+    parser.add_argument(
+        "--policy",
+        choices=["baseline", "flow", "protected", "inventory", "selective"],
+        default="baseline",
+    )
     args = parser.parse_args()
     sys.exit(run(**vars(args)))

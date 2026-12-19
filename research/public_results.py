@@ -122,7 +122,7 @@ def refresh(root, manifest):
         marked = [json.loads(line) for i, line in enumerate(f) if i in held]
     output = root / "verified.tsv"
     seen = (
-        {l.split("\t")[0] for l in output.read_text().splitlines()}
+        {line.split("\t")[0] for line in output.read_text().splitlines()}
         if output.exists()
         else set()
     )
