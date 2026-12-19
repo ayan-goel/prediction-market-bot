@@ -2,7 +2,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
-from weather.blend import forecast, maximum
+from weather.blend import forecast, maximum, read_station, select
 
 DAY = date(2026, 7, 31)
 CARD = """ KAUS    NBM V5.0 NBE GUIDANCE    7/31/2026  0600 UTC
@@ -51,8 +51,6 @@ def test_truncated_high_is_not_a_smaller_number():
 
 
 def test_archive_range_and_metadata():
-    from weather.blend import read_station
-
     class Response:
         status_code = 206
         headers = {"Last-Modified": "Fri, 31 Jul 2026 06:46:52 GMT"}
@@ -75,3 +73,33 @@ def test_archive_range_and_metadata():
     Response.status_code = 200
     with pytest.raises(ValueError):
         read_station(Archive(), "KAUS", DAY)
+
+
+def test_previous_cycle_uses_target_high_and_preserves_original_times():
+    stamp = datetime(2026, 7, 31, 6, 45, tzinfo=UTC)
+    target = date(2026, 8, 1)
+    assert forecast(CARD, "KAUS", DAY, stamp, target) == (
+        "KXHIGHAUS", "2026-08-01", "nbm", int(stamp.replace(minute=0).timestamp()),
+        int(stamp.replace(hour=10, minute=0).timestamp()), 99,
+    )
+    for damaged in ("SUN 02", "42  54", " 99  76"):
+        text = CARD.replace(damaged, " " * len(damaged))
+        assert forecast(text, "KAUS", DAY, stamp, target) is None
+    assert forecast(CARD, "KAUS", DAY, stamp, date(2026, 8, 2)) is None
+
+
+def test_selection_prefers_fresh_and_never_uses_late_bulletins():
+    first = datetime(2026, 7, 31, 6, 45, tzinfo=UTC)
+    second = datetime(2026, 8, 1, 6, 45, tzinfo=UTC)
+    new = CARD.replace("7/31", "8/01").replace("SAT 01", "SUN 02")
+
+    def highs(t1, t2):
+        bulletins = [
+            (DAY, {"KAUS": (CARD, t1)}),
+            (second.date(), {"KAUS": (new, t2)}),
+        ]
+        return [row[-1] for row in select(bulletins)]
+
+    assert highs(first, second) == [100, 100]
+    assert highs(first, second.replace(hour=14)) == [100, 99]
+    assert highs(first.replace(hour=14), second.replace(hour=14)) == []

@@ -19,9 +19,13 @@ SERIES = {
 }
 
 
-def maximum(text: str, station: str, day: date) -> int | None:
+def maximum(text: str, station: str, day: date, target: date | None = None) -> int | None:
+    target = target or day
+    offset = (target - day).days
+    if offset not in (0, 1):
+        return None
     # The 18-hour daytime maximum carries the *next* 00Z label.
-    label = day + timedelta(days=1)
+    label = target + timedelta(days=1)
     weekday = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")[label.weekday()]
     lines = text.splitlines()
     highs = set()
@@ -29,25 +33,30 @@ def maximum(text: str, station: str, day: date) -> int | None:
         if not line.startswith(f" {station} "):
             continue
         header = line.split()
-        if len(header) != 8 or header[2] not in ("V4.3", "V5.0"):
-            return None
-        if header != [
-            station, "NBM", header[2], "NBE", "GUIDANCE",
-            f"{day.month}/{day:%d/%Y}", "0600", "UTC",
-        ] or i + 4 >= len(lines):
+        if (
+            header[:2] != [station, "NBM"]
+            or len(header) != 8
+            or header[2] not in ("V4.3", "V5.0")
+            or header[3:] != ["NBE", "GUIDANCE", f"{day.month}/{day:%d/%Y}", "0600", "UTC"]
+            or i + 4 >= len(lines)
+        ):
             return None
 
         dates, utc, lead, txn = lines[i + 1 : i + 5]
+        # Each daily block has four columns per value, including the separator.
+        start = 7 + 8 * offset
         if (
-            dates.partition("|")[0].strip() != f"{weekday} {label:%d}"
-            or not utc.startswith(" UTC    00  12|")
-            or not lead.startswith(" FHR    18  30|")
+            dates[start : start + 8] != f" {weekday} {label:%d}|"
+            or not utc.startswith(" UTC")
+            or utc[start : start + 8] != " 00  12|"
+            or not lead.startswith(" FHR")
+            or lead[start : start + 8] != (" 18  30|", " 42  54|")[offset]
             or not txn.startswith(" TXN   ")
-            or txn[14:15] != "|"
+            or txn[start + 7 : start + 8] != "|"
         ):
             return None
         # A blank or -99 must never shift the following overnight low into the high.
-        field = txn[7:10].strip()
+        field = txn[start : start + 3].strip()
         # Reject implausible fields outside 0–150°F for these cities in May–July.
         if not field.isdecimal() or int(field) > 150:
             return None
@@ -57,18 +66,19 @@ def maximum(text: str, station: str, day: date) -> int | None:
     return highs.pop() if len(highs) == 1 else None
 
 
-def forecast(text: str, station: str, day: date, modified: datetime):
+def forecast(text: str, station: str, day: date, modified: datetime, target=None):
+    target = target or day
     issued = datetime.combine(day, time(6), UTC)
     available = issued + timedelta(hours=4)
     # Require the archived object at least 15 minutes before 10Z, three hours
     # ahead of even the earliest 09:00 local decision in this panel (13Z).
     if not issued <= modified <= available - timedelta(minutes=15):
         return None
-    high = maximum(text, station, day)
+    high = maximum(text, station, day, target)
     if high is None:
         return None
     return (
-        SERIES[station], day.isoformat(), "nbm",
+        SERIES[station], target.isoformat(), "nbm",
         int(issued.timestamp()), int(available.timestamp()), high,
     )
 
@@ -100,20 +110,34 @@ def read_station(session, station, day):
     result.raise_for_status()
     if result.status_code != 206:
         raise ValueError(f"Expected a partial bulletin for {day} {station}")
-    return result.content.decode("ascii"), parsedate_to_datetime(result.headers["Last-Modified"])
+    modified = parsedate_to_datetime(result.headers["Last-Modified"])
+    return result.content.decode("ascii"), modified
 
 
 def collect(day):
-    rows = []
+    cards = {}
     with requests.Session() as session:
         session.mount("https://", requests.adapters.HTTPAdapter(max_retries=3))
         for station in SERIES:
-            text, modified = read_station(session, station, day)
+            cards[station] = read_station(session, station, day)
+    return day, cards
+
+
+def select(bulletins):
+    # Only the immediately preceding 06Z run may supply a missing target.
+    # Its second daytime high still refers to the target, unlike yesterday's high.
+    prior, previous = None, {}
+    for day, cards in bulletins:
+        for station, (text, modified) in cards.items():
             row = forecast(text, station, day, modified)
-            print(day, station, modified.isoformat(), "ok" if row else "skip", file=sys.stderr)
+            if row is None and station in previous:
+                old_text, old_time = previous[station]
+                row = forecast(old_text, station, prior, old_time, day)
+            issue = row[3] if row else "skip"
+            print(day, station, modified.isoformat(), issue, file=sys.stderr)
             if row:
-                rows.append(row)
-    return rows
+                yield row
+        prior, previous = day, cards
 
 
 def main():
@@ -122,8 +146,7 @@ def main():
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
     writer.writerow(["series", "day", "source", "issued", "available", "forecast"])
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for rows in pool.map(collect, days):
-            writer.writerows(rows)
+        writer.writerows(select(pool.map(collect, days)))
 
 
 if __name__ == "__main__":
