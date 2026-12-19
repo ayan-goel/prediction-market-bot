@@ -1,4 +1,5 @@
 #include "archive.hpp"
+#include "outcomes.hpp"
 #include "sign.hpp"
 #include "socket.hpp"
 #include <atomic>
@@ -21,6 +22,8 @@ struct Capture {
     ReferenceTape references;
     Pilot engine;
     std::mutex lock;
+    Index positions;
+    size_t applied = 0;
     std::atomic_bool failed = false;
     Time epoch = utc();
     Clock::time_point origin = Clock::now();
@@ -117,6 +120,8 @@ struct Capture {
                 groups.emplace_back();
             groups.back().emplace(spec.id.substr(2), count);
             std::lock_guard guard(lock);
+            if (!positions.emplace(spec.id, count).second)
+                throw std::runtime_error("duplicate listing");
             engine.add(std::move(spec));
             specs << line << '\n';
             ++count;
@@ -156,6 +161,25 @@ struct Capture {
         std::lock_guard guard(lock);
         if (fs::exists(path / "KILL") && !engine.killed())
             emergency();
+        // Record the local receipt clock as well as resolution time. A later replay sees
+        // the same evidence, including any delay between finalization and public discovery.
+        auto verified = path / "verified.tsv";
+        if (fs::exists(verified)) {
+            auto receipts = outcomes(verified, positions);
+            if (receipts.size() < applied)
+                throw std::runtime_error("truncated outcomes");
+            while (applied < receipts.size()) {
+                auto r = receipts.at(applied);
+                auto t = now();
+                if (r.resolved > t)
+                    break;
+                Event result{r.kind, {}, r.resolved};
+                engine.on(t, r.index, result);
+                tape.append(t, r.index, result);
+                ++events;
+                ++applied;
+            }
+        }
         tape.flush();
         fills.flush();
         status << (now() - epoch) / 1000000 << '\t' << count << '\t' << seen[0] << '\t' << seen[1]

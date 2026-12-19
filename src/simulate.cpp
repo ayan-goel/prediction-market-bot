@@ -1,8 +1,14 @@
 #include "archive.hpp"
+#include "outcomes.hpp"
 #include <fstream>
 #include <iostream>
 using namespace pm;
 int main(int argc, char **argv) try {
+    std::string history;
+    if (argc >= 5 && std::string_view(argv[argc - 2]) == "--outcomes") {
+        history = argv[argc - 1];
+        argc -= 2;
+    }
     std::string ref;
     bool control = argc >= 3 && std::string_view(argv[argc - 2]) == "--control";
     if ((argc == 5 || argc == 8) &&
@@ -38,11 +44,14 @@ int main(int argc, char **argv) try {
     Pilot pilot(c, fills, pricing, refs.provider());
     std::ifstream specs(root / "markets.jsonl");
     std::vector<std::pair<size_t, std::string>> tracked;
+    Index ids;
     size_t index = 0;
     for (std::string line; std::getline(specs, line);) {
         auto spec = parse_spec(Json::parse(line));
         if (refs.observations().contains(spec.id))
             tracked.emplace_back(index, spec.id);
+        if (!history.empty())
+            ids.emplace(spec.id, index);
         pilot.add(std::move(spec));
         ++index;
     }
@@ -79,10 +88,29 @@ int main(int argc, char **argv) try {
             next += minute;
         }
     };
+    // Historical reconstruction can use timestamped public outcomes. For a native live
+    // tape omit this option so only the actual observed receipt events inform decisions.
+    auto verified = history.empty() ? std::vector<Payout>{} : outcomes(history, ids);
+    std::stable_sort(verified.begin(), verified.end(),
+                     [](auto a, auto b) { return a.resolved < b.resolved; });
+    size_t paid = 0;
+    Time first = 0;
+    auto account = [&](Time t) {
+        if (!first)
+            first = t;
+        while (paid < verified.size() && verified[paid].resolved <= t) {
+            auto r = verified[paid++];
+            auto at = std::max(first, r.resolved);
+            sample(at);
+            pilot.on(at, r.index, {r.kind, {}, r.resolved});
+        }
+    };
     auto end = play(root, [&](Time t, size_t i, const Event &e) {
+        account(t);
         sample(t);
         pilot.on(t, i, e);
     });
+    account(end);
     sample(end);
     pilot.advance(end);
     std::ofstream summary(out / "stats.tsv");

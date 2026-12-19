@@ -4,6 +4,7 @@ import argparse
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -12,11 +13,27 @@ def run(binary, manifest, output, seconds):
     child = subprocess.Popen([binary, manifest, output, str(seconds)])
     public = {k: v for k, v in os.environ.items() if not k.startswith("KALSHI_")}
     iteration = 0
+    due = time.monotonic() + 900
+    lookup = None
     try:
         while True:
             try:
-                return child.wait(timeout=900)
+                return child.wait(timeout=60)
             except subprocess.TimeoutExpired:
+                # Resolution checks run independently of slow discovery and never inherit keys.
+                if lookup is None or lookup.poll() is not None:
+                    lookup = subprocess.Popen(
+                        [
+                            sys.executable,
+                            Path(__file__).with_name("public_results.py"),
+                            output,
+                            manifest,
+                        ],
+                        env=public,
+                    )
+                if time.monotonic() < due:
+                    continue
+                due = time.monotonic() + 900
                 iteration += 1
                 # Re-scan all pages periodically to catch activity changes on older listings.
                 cmd = [
@@ -35,6 +52,9 @@ def run(binary, manifest, output, seconds):
                         flush=True,
                     )
     finally:
+        if lookup and lookup.poll() is None:
+            lookup.terminate()
+            lookup.wait()
         if child.poll() is None:
             child.terminate()
             child.wait()
