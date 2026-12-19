@@ -30,4 +30,8 @@ int main() {
     CHECK(exit_bias(5, 90000000) > 0 && exit_bias(-5, 90000000) < 0);
     CHECK(exit_bias(5, 90000000) > exit_bias(5, 1000000));
     rejects([] { policy("invalid"); });
+    CHECK(!stable_market(3, 2, 8, .01, .02));
+    CHECK(!stable_market(3, 4, 8, .02, .02));
+    CHECK(stable_market(4, 3, 8, .01, .02));
+    CHECK(policy("selective") == Policy::selective);
 }

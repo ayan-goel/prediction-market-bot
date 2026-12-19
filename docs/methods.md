@@ -38,3 +38,11 @@ uv run --project research --frozen research/sweep.py "$PWD/build/simulate" captu
 - The research ranking requires 50% eligible coverage, at least 30 completed 60-second proxy observations and depth of five or more. It takes the smaller 10- and 60-second net proxy markout capped at half the median spread, then weights for frequency, turnover, sample count, coverage and gaps. This screen uses the completed window. It cannot serve as an out-of-sample performance estimate. Test candidates on new days before drawing conclusions.
 
 The original [small public sample workflow](../reports/legacy.md) remains available with `record_rest`, `scan` and `backtest`. Those tools use a separate JSON tape and illustrative fees.
+
+### Policy comparison protocol
+
+The original recording's first three hours are the development sample. The final three hours start with visible books but no positions, rolling measurements or outstanding orders. The first pilot was already reviewed, so reserve a new recording for independent testing. Use the same five-unit order size, 250 ms latency, venue fees and full displayed FIFO queue for every comparison.
+
+The corrected baseline retains the original score. Flow ranking estimates how much opposing volume reached the touch relative to depth plus order size. The protected version discounts each side by its adverse 10-second move, shrunk by ten neutral observations. Inventory adds up to two cents of extra exit skew as positions age. After those variants underperformed in development, a final selective rule requires both sides to have at least three completed ten-second observations, at least five completed 60-second observations, and mean absolute 60-second movement smaller than the historical half-spread. Avoid opening into a spread wider than twice its median. Keep exits available.
+
+Freeze the selective rule before inspecting the final three hours. Compare it against the corrected baseline on a new recording even if the historical result is disappointing. The purpose is to test a hypothesis, not to search the holdout for settings.

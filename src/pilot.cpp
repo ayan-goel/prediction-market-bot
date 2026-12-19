@@ -35,7 +35,14 @@ Policy policy(std::string_view name) {
         return Policy::protected_flow;
     if (name == "inventory")
         return Policy::inventory;
+    if (name == "selective")
+        return Policy::selective;
     throw std::invalid_argument("unknown policy");
+}
+bool stable_market(int64_t buys, int64_t sells, int64_t completed, double movement, double half) {
+    // A single outsized print cannot qualify a market. Require two-way flow and
+    // compare absolute midpoint movement to the gross reward for a passive fill.
+    return buys >= 3 && sells >= 3 && completed >= 5 && movement < half;
 }
 double toxic_cost(const Mark &move) {
     // Ten neutral observations shrink noisy side-specific costs. Never subsidize
@@ -102,6 +109,12 @@ void Pilot::rank(Time t) {
         // shrink short histories toward zero by adding five neutral observations.
         double half = median(s.spreads, a.eligible) / (2. * scale);
         auto &m = a.proxy[2];
+        if (cfg.policy == Policy::selective) {
+            if (!stable_market(s.sides[0].n, s.sides[1].n, m.n,
+                               s.absolute_move / std::max<int64_t>(1, m.n), half))
+                continue;
+            s.entry_limit = std::llround(4 * half * scale);
+        }
         double edge = half - s.spec.maker * .25 + std::min(0., m.move / (m.n + 5.));
         if (edge < cfg.min_edge)
             continue;
@@ -160,7 +173,7 @@ void Pilot::quote(Time t, size_t i) {
     // External mode must never silently substitute a midpoint when a reference goes stale.
     ok = ok && (!reference || ref.has_value());
     double value = ok ? fair({s.book, position, ref}) - cfg.skew * position : 0;
-    if (cfg.policy == Policy::inventory)
+    if (cfg.policy >= Policy::inventory)
         value -= exit_bias(position, t - s.position_since);
     for (size_t side = 0; side < 2; ++side) {
         auto &o = s.orders[side];
@@ -171,6 +184,9 @@ void Pilot::quote(Time t, size_t i) {
             margin -= toxic_cost(s.sides[side]);
         bool want = ok && (s.selected || reduce) && (reduce || !position) &&
                     margin >= cfg.min_edge + s.spec.maker * units(px) * (1 - units(px));
+        if (!reduce && cfg.policy == Policy::selective &&
+            s.book.ask() - s.book.bid() > s.entry_limit)
+            want = false;
         if (o.left) {
             if (!o.cancel && (!want || o.price != px))
                 o.cancel = t + cfg.latency;
@@ -207,6 +223,8 @@ void Pilot::settle(Time t) {
             ++m.n;
             m.move += f.sign * (s.mid() - f.mid);
             m.net += f.sign * (s.mid() - f.price) - f.cost;
+            if (h == 2 && !f.actual)
+                s.absolute_move += std::abs(s.mid() - f.mid);
             if (h == 1 && !f.actual) {
                 auto &side = s.sides[f.sign > 0 ? 0 : 1];
                 ++side.n;
