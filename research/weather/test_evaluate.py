@@ -69,3 +69,28 @@ def test_reject_future_and_duplicate():
         forecasts([row, row])
     with pytest.raises(ValueError):
         forecasts([dict(row, available=2000000000)])
+
+
+def test_delayed_source_or_missing_metadata_cannot_qualify():
+    from weather.evaluate import released
+
+    sample = dict(
+        series="KXHIGHNY",
+        day="2026-07-18",
+        source="gfs_global",
+        issued=10,
+        available=20,
+    )
+    proof = dict(
+        series="KXHIGHNY",
+        day="2026-07-18",
+        source="gfs_global",
+        last_modified=15,
+        verified="1",
+    )
+    assert list(released([sample], [])) == []
+    assert list(released([sample], [proof])) == [sample]
+    assert list(released([sample], [dict(proof, last_modified=21)])) == []
+    assert (
+        list(released([sample], [dict(proof, last_modified="NA", verified="0")])) == []
+    )

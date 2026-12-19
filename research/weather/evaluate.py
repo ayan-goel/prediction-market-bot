@@ -187,11 +187,23 @@ def paired(rows):
         )
 
 
+def released(rows, metadata):
+    def key(r):
+        return (r["series"], r["day"], r["source"])
+
+    proof = {key(r): int(r["last_modified"]) for r in metadata if r["verified"] == "1"}
+    for row in rows:
+        stamp = proof.get(key(row))
+        if stamp is not None and int(row["issued"]) <= stamp < int(row["available"]):
+            yield row
+
+
 def run(root):
+    # Only score a model run when every contributing forecast hour has a NOAA
+    # source object predating the assumed publication deadline.
+    grids = released(read(root / "grid.tsv"), read(root / "release.tsv"))
     inputs = forecasts(
-        chain.from_iterable(
-            read(root / f"{s}.tsv") for s in ("mos", "blend", "nws", "grid")
-        )
+        chain(grids, *(read(root / f"{s}.tsv") for s in ("mos", "blend", "nws")))
     )
     grouped = defaultdict(list)
     for row in read(root / "markets.tsv"):
