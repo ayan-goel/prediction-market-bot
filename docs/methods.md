@@ -13,9 +13,19 @@ The [same engine](../src/pilot.cpp) runs live and in replay. It warms up for thr
 
 The default fair value is the imbalance-weighted microprice, skewed by 0.2¢ per unit of inventory. The pluggable `FairValue` function accepts optional reference and hedge inputs for later research. The strategy joins existing prices only with at least 0.25¢ expected margin beyond maker fees. A 4¢ midpoint shock from the current one-second anchor pauses quotes for 30 seconds. Once holding inventory it seeks a passive exit. Partial inventory below minimum size can remain open.
 
-Virtual orders have 250 ms entry and cancellation delay. Displayed size on arrival sits ahead. Opposing prints deplete that queue, cancellations grant no priority, and a print through the limit clears the queue. Trades older than two seconds on receipt or more than a second ahead of the local clock cannot fill. This model can miss executions or overstate them when prints and book changes arrive out of order. It omits hidden size, market impact, settlement, inventory funding and forced liquidation.
+Virtual orders have 250 ms entry and cancellation delay. Displayed size on arrival sits ahead. Opposing prints deplete that queue, cancellations grant no priority, and a print through the limit clears the queue. Trades older than two seconds on receipt or more than a second ahead of the local clock cannot fill. This model can miss executions or overstate them when prints and book changes arrive out of order. It omits hidden size, market impact, inventory funding and forced liquidation.
 
-Five-unit quotes reserve up to ten contracts per market and 100 across the portfolio, including pending cancellations. A $10 marked loss halts quoting for the rest of the run. Treat a run as one risk day. Restarting creates a fresh virtual account. Longs mark to bid, shorts to ask. A missing exit side uses the worst binary payout, so an interruption can trigger the kill switch. A halt cancels virtual orders and leaves inventory marked.
+Five-unit quotes reserve up to ten contracts per market and 100 across the portfolio, including pending cancellations. A $10 marked loss halts quoting for the rest of the run. Treat a run as one risk day. Restarting creates a fresh virtual account. Longs mark to bid, shorts to ask. When a feed drops, the engine clears virtual orders, retains the position and freezes its last reliable exit mark. A one-sided or crossed book cannot create a new loss. A valid replacement book or a verified payout can. Quotes also expire on 30 seconds of book inactivity. The held_mark column flags positions still carrying a previous valuation. A halt cancels virtual orders and leaves inventory marked.
+
+## Settlement and feed recovery
+
+Run through `research/session.py` to enable automatic resolution checks. Roughly once a minute the wrapper starts a public verifier for positions with nonzero inventory. It requires a finalized Kalshi binary result matching its dollar payout, or a resolved Polymarket event with a matching CLOB condition, exact token ID, complementary binary prices and consistent winner flags. The verifier receives no exchange credentials. Missing, disputed and scalar outcomes remain marked. The wrapper may defer checks during a catalog refresh.
+
+The recorder consumes complete `verified.tsv` lines at health checkpoints and on exit. It credits signed inventory times the binary payout to cash, clears the position and ignores later activity for the resolved market. Native tapes preserve the time the engine saw each result. Do not add historical outcomes to these replays when checking live parity. The first pilot's regression fixture uses all 38 rows and 16 verified outcomes in [the December 18 report](../reports/2026-12-18).
+
+For an older recording, `--outcomes FILE` on the simulator accepts tab-separated manifest ID, resolution time in UTC microseconds, binary payout and public source URL, with no header. This reconstructs results at their published times. It does not reproduce lookup delays. The input must come from the public verifier and refer to this manifest. Use `research/audit.py RUN CUTOFF_US RUN/verified.tsv` to independently sum fills, charges and payouts. A result arriving between the last check and the cutoff can still change the post-run reconciliation.
+
+The sockets use TCP keepalive, WebSocket heartbeats, a 65-second idle timeout and staggered reconnects. A disconnected shard must receive replacement snapshots before it can quote. Hard disconnects and lost trades remain possible.
 
 ## Fees and outcomes
 
@@ -30,7 +40,7 @@ uv run --project research --frozen research/sweep.py "$PWD/build/simulate" captu
   --latency-ms 250 500 --edge-c 0.25 0.5 --skew-c 0.2
 ```
 
-[Analysis](../research/analysis.py) streams the gzip TSV tape and reads native summaries. The tape columns are receipt microseconds, zero-based manifest index, event kind, exchange microseconds for prints, then signed price and size pairs in millionths. Positive prices are bids or taker buys. Negative prices are asks or taker sells. S replaces the book, D changes size, U sets absolute size, T is a trade, G invalidates the book, X halts quoting and E marks completion. The receipt clock is monotonic anchored to UTC. Use `events(path)` for raw events and `fills(path)` for virtual executions with market IDs. Replay requires a clean end marker.
+[Analysis](../research/analysis.py) streams the gzip TSV tape and reads native summaries. The tape columns are receipt microseconds, zero-based manifest index, event kind, exchange microseconds for prints, then signed price and size pairs in millionths. Positive prices are bids or taker buys. Negative prices are asks or taker sells. S replaces the book, D changes size, U sets absolute size, T is a trade, G invalidates the book, X halts quoting, Y and N record verified payouts and E marks completion. For payouts the exchange column holds the public resolution timestamp and replay uses local receipt order. The receipt clock is monotonic anchored to UTC. Use `events(path)` for raw events and `fills(path)` for virtual executions with market IDs. Replay requires a clean end marker.
 
 - `stats.tsv` and `fills.tsv` contain native per-market results and virtual fills. Cash includes fees. Marked P&L includes open positions. Do not subtract fees or post-fill moves twice.
 - `scores.tsv` contains every market. `candidates.tsv` shows the highest 50 scores. `inventory.tsv` covers every filled market. `summary.json` and `paper.png` give venue and portfolio results. `results.tsv` compares sweep runs on identical events.
@@ -45,4 +55,10 @@ The original recording's first three hours are the development sample. The final
 
 The corrected baseline retains the original score. Flow ranking estimates how much opposing volume reached the touch relative to depth plus order size. The protected version discounts each side by its adverse 10-second move, shrunk by ten neutral observations. Inventory adds up to two cents of extra exit skew as positions age. After those variants underperformed in development, a final selective rule requires both sides to have at least three completed ten-second observations, at least five completed 60-second observations, and mean absolute 60-second movement smaller than the historical half-spread. Avoid opening into a spread wider than twice its median. Keep exits available.
 
-Freeze the selective rule before inspecting the final three hours. Compare it against the corrected baseline on a new recording even if the historical result is disappointing. The purpose is to test a hypothesis, not to search the holdout for settings.
+The selective rule was frozen before evaluating its holdout results. Use `--policy baseline`, `flow`, `protected`, `inventory` or `selective` at the end of the record or simulate command. The corrected baseline is the default. Use `--fixed` with the Python wrapper to keep the universe unchanged while still checking outcomes. The splitter copies only visible book levels across the boundary. Both runs start flat.
+
+```bash
+build/split captures/run captures/early captures/late "$CUT_US"
+build/simulate captures/late captures/control --policy baseline
+build/simulate captures/late captures/candidate --policy selective
+```

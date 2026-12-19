@@ -37,7 +37,7 @@ An improving midpoint does not guarantee a passive fill or cover the spread, fee
 
 ## Source coverage
 
-Sports use the Eastern calendar date at startup. The economic and weather mappings below were checked for December 18, 2026 and switch off for later dates. The generic price input works on any date.
+Sports use the Eastern calendar date at startup. Add `--days 3` to collect two more slates. The expanded collector covers NBA, NHL, college basketball and football, plus NFL spreads and totals. It skips NFL moneylines because a tie can push. All require exact matches at three independent books. The economic and weather mappings below were checked for December 18, 2026 and switch off for later dates. The generic price input works on any date.
 
 - **NBA and NHL.** The [Action Network scoreboard](https://www.actionnetwork.com/odds) supplies pregame American odds. For each paired market, divide each implied probability by the sum of both. Combine at least three distinct parent books by median. Match team, Eastern game date, full game and exact half-point line. Drop alternate and live lines. A Kalshi suffix of 4 means a team must win by 4 or more, matching a sportsbook line of −3.5. Polymarket matching checks the named outcome. Different postponement and void rules remain a risk.
 - **Fed.** Use the [New York Fed effective rate](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json) and February 2027 [Fed funds futures](https://finance.yahoo.com/quote/ZQG27.CBT/). The February average follows the January meeting. Under a hold or 25 bp hike assumption, divide the expected rate change by 0.25 percentage points. Reject results outside the binary model.

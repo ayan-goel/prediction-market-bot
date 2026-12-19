@@ -27,7 +27,7 @@ Use [uv](https://docs.astral.sh/uv/) with Python 3.11+. The commands below run f
 
 ```bash
 uv sync --project research --frozen
-THIN="$PWD/build/thin" SIMULATE="$PWD/build/simulate" uv run --project research --frozen pytest -q research
+SPLIT="$PWD/build/split" THIN="$PWD/build/thin" SIMULATE="$PWD/build/simulate" uv run --project research --frozen pytest -q research
 mkdir -p captures
 uv run --project research --frozen research/universe.py captures/day.jsonl
 ```
@@ -40,4 +40,4 @@ ulimit -c 0
 research/.venv/bin/python research/session.py "$PWD/build/record" captures/day.jsonl captures/run 21600
 ```
 
-The wrapper periodically appends new listings. Run `build/record captures/day.jsonl captures/run 21600` directly for a static universe. The recorder accepts 1–86,400 seconds. Startup and subscription time count toward the window. Broad captures can require many gigabytes. Check free space before starting. During capture, inspect `health.tsv` for coverage, reconnects, free MiB, risk reservations, marked P&L and kill state. A 15-second disk check ends capture with roughly 4 GiB left. Send SIGINT for a clean recording stop. Create an empty file named `KILL` in the run folder to stop all virtual quotes while continuing to record.
+The wrapper checks public settlement results for held positions and periodically appends new listings. Use `--fixed` to skip listing refreshes. Running the native binary alone requires an external writer for `verified.tsv`. Run `build/record captures/day.jsonl captures/run 21600` directly for a static universe. The recorder accepts 1–86,400 seconds. Startup and subscription time count toward the window. Broad captures can require many gigabytes. Check free space before starting. During capture, inspect `health.tsv` for coverage, reconnects, free MiB, risk reservations, marked P&L and kill state. A 15-second disk check ends capture with roughly 4 GiB left. Send SIGINT for a clean recording stop. Create an empty file named `KILL` in the run folder to stop all virtual quotes while continuing to record.
