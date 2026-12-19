@@ -2,6 +2,19 @@
 
 **No verified historical depth.** I found no accessible free source showing the size available to buy these contracts after the decision. Trade prints support a separate activity proxy. They cannot establish that five contracts were available simultaneously, that a study order would have priority, or that the trade would have filled. The execution requirement in the [protocol](protocol.md) remains unmet.
 
+## Observed trading activity
+
+All 368 UTC windows completed across 1,559 pages. Of 644 city-dates, 74 had no matching prints. The counts below cover the seven series before settlement, quote or strategy filters.
+
+| Period | Complete city-dates | City-dates with prints | Unique prints | Tickers with prints | Tickers with ≥5 at one price and side |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| May | 217 | 193 | 1,401 | 467 | 321 |
+| June | 210 | 183 | 1,503 | 430 | 318 |
+| July holdout | 217 | 194 | 2,244 | 468 | 337 |
+| Total | 644 | 570 | 5,148 | 1,365 | 976 |
+
+The rightmost column counts a ticker once if **any** exact price and taker direction accumulated five contracts. It does not require a match to a strategy’s chosen side or limit. For a cross-check, I queried four individual tickers from 30 seconds before through 90 seconds after the decision, then applied the study window. All 100 trade IDs, timestamps, directions, prices and quantities matched the pooled retrieval. The samples were `KXHIGHPHIL-26MAY15-B73.5` (7), `KXHIGHAUS-26JUN30-B93.5` (28), `KXHIGHDEN-26JUL30-B89.5` (20) and `KXHIGHLAX-26JUL21-B79.5` (45).
+
 ## Order-book search
 
 Checked on December 19, 2026 for the May 1–July 31 study.
