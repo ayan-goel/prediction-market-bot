@@ -4,6 +4,8 @@ Record Kalshi and Polymarket order books, run a virtual market maker and replay 
 
 **Paper only.** The Kalshi key signs a market data connection. The bot has no exchange order client and never reads your balance.
 
+[Six-hour pilot results](reports/2026-12-18) include fills, fees and a comparison against external prices.
+
 ## Quick start
 
 Use C++20, CMake, zlib, nlohmann-json, OpenSSL 3, libcurl 8.16+ with WSS and [uv](https://docs.astral.sh/uv/). See [setup](docs/setup.md) for Ubuntu dependencies and offline builds.

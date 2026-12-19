@@ -1,5 +1,7 @@
 # Public market scan · December 18, 2026
 
+See the [six-hour pilot](2026-12-18) for the later WebSocket run and paper results.
+
 **The strongest candidate for a longer recording was Kalshi’s contract on Hampton winning by over 12.5 points.** Its median quoted spread was 3¢ over 148 usable seconds, with only 15 contracts of median depth on the thinner side. Fifteen observed prints totaled 401.8 contracts. That warrants measuring fill probability and adverse price moves before drawing any conclusion about returns.
 
 ## Selected observations
