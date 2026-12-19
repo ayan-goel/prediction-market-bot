@@ -218,7 +218,11 @@ struct Scanner {
                 auto &m = markets[index];
                 // No new risk after the first close. Keep the outlay locked until
                 // the last estimated expiry even if one contract resolves earlier.
-                s.cutoff = min(s.cutoff, m.expiry);
+                // Gamma's sports endDate can be tipoff. Only the reviewed cross-sport
+                // mapper supplies a later early-play cutoff, never more than one hour.
+                auto end = !m.kalshi && s.strategy.starts_with("cross_") && m.expiry>0
+                           ? m.expiry+3600*second : m.expiry;
+                s.cutoff = min(s.cutoff, end);
                 s.release = max(s.release, m.expiry);
                 s.fees_known &= m.rate >= 0 && m.rate <= 1;
                 s.size_ok &= m.minimum > 0 && m.minimum <= clip;
@@ -235,6 +239,10 @@ struct Scanner {
             setups.push_back(move(s));
         }
         check(input.eof(), "mapping read error");
+        // Each basket still stops at its own cutoff. A book can serve multiple baskets.
+        for(auto& market:markets)
+            for(auto i:market.watchers)
+                market.expiry=max(market.expiry,setups[i].cutoff);
     }
 
     Quote evaluate(const Setup &s) const {
