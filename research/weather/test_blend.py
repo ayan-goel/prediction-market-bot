@@ -1,4 +1,7 @@
-from datetime import UTC, date, datetime
+import csv
+from datetime import UTC, date, datetime, time, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -103,3 +106,35 @@ def test_selection_prefers_fresh_and_never_uses_late_bulletins():
     assert highs(first, second) == [100, 100]
     assert highs(first, second.replace(hour=14)) == [100, 99]
     assert highs(first.replace(hour=14), second.replace(hour=14)) == []
+
+
+def test_export_covers_each_day_once_before_local_decision():
+    zones = {
+        "KXHIGHNY": "New_York",
+        "KXHIGHPHIL": "New_York",
+        "KXHIGHMIA": "New_York",
+        "KXHIGHCHI": "Chicago",
+        "KXHIGHAUS": "Chicago",
+        "KXHIGHDEN": "Denver",
+        "KXHIGHLAX": "Los_Angeles",
+    }
+    expected = {
+        (series, date(2026, 5, 1) + timedelta(days=i))
+        for series in zones for i in range(92)
+    }
+    path = Path(__file__).resolve().parents[2] / "reports/weather/blend.tsv"
+    with path.open() as stream:
+        rows = csv.reader(stream, delimiter="\t")
+        assert next(rows) == ["series", "day", "source", "issued", "available", "forecast"]
+        for series, day, source, issued, available, high in rows:
+            target = date.fromisoformat(day)
+            expected.remove((series, target))
+            assert source == "nbm" and 0 <= int(high) <= 150
+            cutoff = datetime.combine(target, time(9), ZoneInfo("America/" + zones[series]))
+            cycle = datetime.combine(target, time(6), UTC)
+            if day in ("2026-05-05", "2026-05-07"):
+                cycle -= timedelta(days=1)
+            assert int(issued) == cycle.timestamp()
+            assert int(available) == (cycle + timedelta(hours=4)).timestamp()
+            assert int(available) < cutoff.timestamp()
+    assert not expected
