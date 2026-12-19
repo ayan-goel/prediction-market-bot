@@ -50,3 +50,9 @@ The holdout cluster sign check after correction for 125 variants is 1. A value o
 Require independent games with net fills in both periods, matched final settlements and a margin that survives execution stress.
 
 [Catalog](../README.md) · [Execution and testing rules](../protocol.md)
+
+## Prospective check
+
+1 entries, 1 closed or matched. Conditional basket value was $0.00 including fees on closed positions. Total fees across all orders were $0.10. Hit rate was 100.0%, drawdown $0.00 and peak capital $5.00. After charging outstanding principal and 1¢ extra per unit, the result was −$0.10.
+
+[Forward test](../forward.md) · [Combined ledger](../all-trials.tsv)

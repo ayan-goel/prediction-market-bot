@@ -105,7 +105,7 @@ def add_pages(base, rows):
             )
             hit = pct(float(r["hit"])) if closed else "unavailable"
             note = (
-                f"{n:,} entries, {closed:,} closed or matched. {label} was {money(float(r['net']))} after {money(float(r['fees']))} in fees. "
+                f"{n:,} entries, {closed:,} closed or matched. {label} was {money(float(r['net']))} including fees on closed positions. Total fees across all orders were {money(float(r['fees']))}. "
                 f"Hit rate was {hit}, drawdown {money(float(r['drawdown']))} and peak capital {money(float(r['peak']))}. "
                 f"After charging outstanding principal and 1¢ extra per unit, the result was {money(float(r['stress']))}."
             )

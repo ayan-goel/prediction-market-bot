@@ -33,3 +33,9 @@ The holdout cluster sign check after correction for 125 variants is 1. A value o
 Require a new settlement cohort with different events and a positive result after the extra cost.
 
 [Catalog](../README.md) · [Execution and testing rules](../protocol.md)
+
+## Prospective check
+
+951 entries, 70 closed or matched. Closed net was $9.19 including fees on closed positions. Total fees across all orders were $9.31. Hit rate was 97.1%, drawdown $9.16 and peak capital $4,278.05. After charging outstanding principal and 1¢ extra per unit, the result was −$4,302.40.
+
+[Forward test](../forward.md) · [Combined ledger](../all-trials.tsv)

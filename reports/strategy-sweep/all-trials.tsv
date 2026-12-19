@@ -1,0 +1,354 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+absorption	paper	1	train	50107	47327	46877	450	236635.0	5623.73794	-9400.63961	-10635.01594	0.01478337	9400.68611	1753.40546	247.29899236	-5.36136098	-13874.83800469	2058	-13001.36594	-13006.20056	1.0	Closed trades did not cover costs on holdout.
+absorption	paper	1	holdout	12169	11405	11305	100	57025.0	1147.13704	-2055.56197	-2303.51354	0.02812915	2055.56197	539.50812	38.81208652	-3.81006679	-19331.09467299	646	-2873.76354	-2875.85214	1.0	Closed trades did not cover costs on holdout.
+book_fade	paper	1	train	1452866	1442916	1388283	54633	7214580.0	68628.15750003	-926229.34845	-1093888.98050003	0.0025564	926236.02969	175980.21983999	36750.18500307	-5.26325828	-9199.23837543	26621	-1166034.78050001	-1166039.14910001	1.0	Closed trades did not cover costs on holdout.
+book_fade	paper	1	holdout	129492	127923	123441	4482	639615.0	8635.9697	-42189.47058	-55580.0537	0.01681775	42189.47058	15117.78393	1205.08402493	-2.79071792	-12778.49215746	2271	-61976.2037	-61976.14855	1.0	Closed trades did not cover costs on holdout.
+book_flow	paper	1	train	23076	17648	17444	204	88240.0	2029.01321	-3771.2616	-4387.80421	0.05526255	3771.64182	918.41352	120.49249343	-4.1062784	-11424.03518096	1623	-5270.20421	-5273.59772	1.0	Closed trades did not cover costs on holdout.
+book_flow	paper	1	holdout	7240	4856	4816	40	24280.0	505.44614	-997.7877	-1138.91064	0.08762458	997.7877	285.01661	18.64346303	-3.50080544	-19534.59557892	412	-1381.71064	-1381.81064	1.0	Closed trades did not cover costs on holdout.
+book_follow	paper	1	train	1880969	1506291	1455903	50388	7531455.0	75739.24006002	-943750.72443	-1093559.20556003	0.00291709	943750.72443	156664.96765	32405.8841536	-6.02400612	-10629.82922435	26035	-1168873.75556002	-1168878.03104002	1.0	Closed trades did not cover costs on holdout.
+book_follow	paper	1	holdout	156460	126666	122593	4073	633330.0	8511.27177	-40287.75689	-52885.49977	0.01561264	40287.75689	14157.6862	1092.09820423	-2.84564556	-13464.93493708	2240	-59218.79977	-59219.91197	1.0	Closed trades did not cover costs on holdout.
+busy_jump_follow	paper	1	train	9933	8143	8076	67	40715.0	970.46368	-2787.40025	-3053.19368	0.16976226	2787.49927	629.17303	52.06248561	-4.43026023	-19541.92311995	856	-3460.34368	-3463.96486	1.0	Closed trades did not cover costs on holdout.
+busy_jump_follow	paper	1	holdout	4563	3453	3431	22	17265.0	435.80506	-1218.25366	-1300.04006	0.17516759	1218.50738	314.1743	16.24214676	-3.87763627	-27377.0821357	113	-1472.69006	-1473.08216	1.0	Closed trades did not cover costs on holdout.
+cross_game_k	conditional	1	train	173	28	28	0	280.0	3.22632	0.96368	0.96368	1.0	0.0	129.08766	15.10287418	0.00746531	23.2898186	28	-1.83632	-1.90964	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_game_k	conditional	1	holdout	4	1	1	0	10.0	0.0247	0.0103	0.0103	1.0	0.0	4.9897	0.57964124	0.00206425	6.48590841	1	-0.0897	0.0	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_game_p	conditional	1	train	171	24	24	0	240.0	2.64691	0.77809	0.77809	1.0	0.0	109.25685	12.64214856	0.00712166	22.46476133	24	-1.62191	-1.62813	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_game_p	conditional	1	holdout	5	1	1	0	10.0	0.14948	0.00052	0.00052	1.0	0.0	4.99948	0.53068587	0.00010401	0.35765037	1	-0.09948	0.0	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_half_spread_k	conditional	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_spread_k	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_spread_p	conditional	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_spread_p	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_total_k	conditional	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_total_k	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_total_p	conditional	1	train	3	1	1	0	10.0	0.0917	0.0083	0.0083	1.0	0.0	4.9917	1.51141096	0.00166276	2.00441844	1	-0.0917	0.0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_half_total_p	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_spread_k	conditional	1	train	631	150	150	0	1500.0	18.03315	3.63685	3.63685	1.0	0.0	706.53277	77.30939159	0.00514746	17.17062083	31	-11.36315	-11.38277	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_spread_k	conditional	1	holdout	4	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_spread_p	conditional	1	train	893	168	168	0	1680.0	19.82939	3.98061	3.98061	1.0	0.0	796.38299	88.32518848	0.00499836	16.4496977	32	-12.81939	-12.88973	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_spread_p	conditional	1	holdout	2	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_team_total_k	conditional	1	train	42	14	14	0	140.0	1.703	0.397	0.397	1.0	0.0	69.603	6.92833828	0.00570378	20.91482749	5	-1.003	-0.91382	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_team_total_k	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_team_total_p	conditional	1	train	33	10	10	0	100.0	1.22982	0.42018	0.42018	1.0	0.0	49.57982	4.86471189	0.00847482	31.52616299	4	-0.57982	-0.49374	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_team_total_p	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_total_k	conditional	1	train	744	112	112	0	1120.0	12.84906	3.20094	3.20094	1.0	0.0	541.9036	58.02035374	0.00590684	20.13678002	29	-7.99906	-8.14406	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_total_k	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_total_p	conditional	1	train	418	97	97	0	970.0	11.46164	2.46336	2.46336	1.0	0.0	457.6396	51.47943884	0.00538275	17.46573817	32	-7.23664	-7.37214	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_total_p	conditional	1	holdout	9	1	1	0	10.0	0.1474	0.0526	0.0526	1.0	0.0	4.9474	0.50586492	0.01063185	37.9528195	1	-0.0474	0.0	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+crossed_book	diagnostic	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Same-book crosses cannot count as independent trades.
+crossed_book	diagnostic	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Same-book crosses cannot count as independent trades.
+earlier	paper	1	train	36148	14979	1896	13083	74895.0	162.65629	-122.70562	-63348.22579	0.94462025	144.29054	63301.03239	14371.98857369	-0.00193845	-3.11630858	2112	-64097.17579	-64104.11739	1.0	Closed trades did not cover costs on holdout.
+earlier	paper	1	holdout	3088	2030	932	1098	10150.0	27.04851	-39.12806	-5337.50351	0.94420601	55.23206	7902.15049	635.16738199	-0.00495157	-22.48500522	424	-5439.00351	-5447.87871	1.0	Closed trades did not cover costs on holdout.
+extreme_favorite	paper	1	train	3277	1697	838	859	8485.0	11.37637	33.34452	-4168.13637	0.98687351	22.14711	4245.25361	820.65527378	0.00785454	14.83052652	766	-4252.98637	-4256.35277	1.0	Closed trades did not cover costs on holdout.
+extreme_favorite	paper	1	holdout	923	578	411	167	2890.0	4.77384	-14.95518	-832.22384	0.96836983	25.31518	1724.36065	120.77186175	-0.00867288	-45.19795108	132	-861.12384	-864.94614	1.0	Closed trades did not cover costs on holdout.
+extreme_favorite__deep	paper	2	train	1345	1326	587	739	6630.0	9.51889	41.86262	-3572.94389	0.99148211	9.53308	3658.57923	642.98047026	0.01144232	23.76410639	533	-3639.24389	-3642.48079	1.0	Closed trades did not cover costs on holdout.
+extreme_favorite__deep	paper	2	holdout	535	529	374	155	2645.0	4.3996	-14.10128	-772.6946	0.96791444	27.22568	1641.3427	112.7612423	-0.00859131	-45.64482525	126	-799.1446	-802.7872	1.0	Closed trades did not cover costs on holdout.
+extreme_favorite__tight	paper	2	train	401	364	285	79	1820.0	2.52855	21.13782	-364.99855	0.99298246	9.67288	415.50393	57.93997447	0.05087273	133.16029857	201	-383.19855	-385.26065	1.0	Closed trades did not cover costs on holdout.
+extreme_favorite__tight	paper	2	holdout	226	200	169	31	1000.0	1.7746	-24.2647	-175.6796	0.94674556	29.5303	444.17075	26.96273249	-0.05462922	-328.47618477	47	-185.6796	-187.5729	1.0	Closed trades did not cover costs on holdout.
+extreme_short	paper	1	train	19088	8098	1436	6662	40490.0	43.44788	-102.42697	-32872.80988	0.96518106	106.38838	32794.81084	7443.27400858	-0.00312327	-5.02276874	1654	-33277.70988	-33279.12638	1.0	Closed trades did not cover costs on holdout.
+extreme_short	paper	1	holdout	1905	1275	676	599	6375.0	9.23852	-30.23398	-2973.42702	0.96745562	51.82468	4380.6964	345.10032013	-0.00690164	-31.97737602	270	-3037.17702	-3040.54332	1.0	Closed trades did not cover costs on holdout.
+fade_favorite	paper	1	train	5261	2950	1154	1796	14750.0	68.14706	-241.81245	-1067.35206	0.04332756	256.3211	832.35193	161.52431858	-0.29051708	-546.42882895	1220	-1214.85206	-1219.69716	1.0	Closed trades did not cover costs on holdout.
+fade_favorite	paper	1	holdout	960	752	493	259	3760.0	17.76457	-96.6777	-200.81957	0.04665314	103.5444	199.61033	14.75148001	-0.48433215	-2392.12339939	189	-238.41957	-252.23247	1.0	Closed trades did not cover costs on holdout.
+favorite	paper	1	train	7159	2926	1141	1785	14630.0	40.14979	12.09277	-8503.34479	0.95793164	48.13144	8591.38046	1797.79253031	0.00140755	2.45515596	1201	-8649.64479	-8654.81969	1.0	Open exposure could erase the closed profit.
+favorite	paper	1	holdout	1204	762	500	262	3810.0	11.89654	5.66192	-1252.24154	0.952	32.6625	2352.277	177.19438813	0.002407	11.66290209	188	-1290.34154	-1300.29514	1.0	Open exposure could erase the closed profit.
+favorite__deep	paper	2	train	2396	2368	845	1523	11840.0	34.36455	26.87371	-7235.41455	0.95976331	31.84588	7329.16894	1436.7683092	0.00366668	6.82706049	898	-7353.81455	-7358.85965	1.0	Open exposure could erase the closed profit.
+favorite__deep	paper	2	holdout	698	686	453	233	3430.0	10.71527	3.97922	-1115.74527	0.95143488	32.7094	2192.65242	159.71638941	0.0018148	9.09371484	175	-1150.04527	-1159.87397	1.0	Open exposure could erase the closed profit.
+favorite__tight	paper	2	train	605	530	398	132	2650.0	7.56989	1.75736	-625.77989	0.95477387	28.13297	666.57269	89.88365322	0.00263641	7.1362965	261	-652.27989	-654.48349	1.0	Closed trades did not cover costs on holdout.
+favorite__tight	paper	2	holdout	331	281	233	48	1405.0	4.88982	-31.3534	-258.73982	0.92274678	42.5715	653.07485	40.38719331	-0.04800889	-283.35692732	59	-272.78982	-278.45342	1.0	Closed trades did not cover costs on holdout.
+five_min_fade	paper	1	train	88715	80812	78651	2161	404060.0	5463.26579	-100397.76616	-106509.00379	0.02978983	100401.68732	7637.54189	783.31210396	-13.14529827	-46782.35464939	5015	-110549.60379	-110554.40233	1.0	Closed trades did not cover costs on holdout.
+five_min_fade	paper	1	holdout	11283	9549	9458	91	47745.0	1055.03386	-5458.83731	-5661.44386	0.08553605	5458.83731	688.20803	36.02402079	-7.93195818	-55309.6399112	222	-6138.89386	-6138.94526	1.0	Closed trades did not cover costs on holdout.
+five_min_follow	paper	1	train	241418	218686	213553	5133	1093430.0	14684.10126	-311811.12999	-331039.72226	0.02530988	311813.46465	23406.38736	2963.56457118	-13.32162564	-38403.43603544	8840	-341974.02226	-341977.79312	1.0	Closed trades did not cover costs on holdout.
+five_min_follow	paper	1	holdout	31158	25829	25564	265	129145.0	2537.32694	-13859.65709	-14807.16694	0.08230324	13859.65709	2157.99729	143.32467754	-6.42246269	-35295.90943212	568	-16098.61694	-16099.08114	1.0	Closed trades did not cover costs on holdout.
+flow_afternoon	paper	1	train	44074	41326	40488	838	206630.0	4461.16862	-8902.29799	-10820.42262	0.04161727	8902.29799	2758.06426	472.60105074	-3.22773407	-6875.43703358	2696	-12886.72262	-12890.11613	1.0	No qualifying holdout fill.
+flow_afternoon	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_evening	paper	1	train	43527	40590	39539	1051	202950.0	4883.41762	-9554.42486	-11939.84012	0.04041579	9567.6741	3211.11538	204.51239185	-2.97542247	-17052.0966599	2018	-13969.34012	-13974.13866	1.0	Closed trades did not cover costs on holdout.
+flow_evening	paper	1	holdout	23733	21371	21123	248	106855.0	2202.47194	-4754.36779	-5344.18544	0.07077593	4754.36779	1200.65653	87.10018529	-3.95980672	-19923.54249941	859	-6412.73544	-6412.83544	1.0	Closed trades did not cover costs on holdout.
+flow_fade	paper	1	train	88241	80824	79522	1302	404120.0	9280.77251	-18923.4939	-22703.71551	0.03749906	18923.4939	4789.30853	675.40517935	-3.95119541	-10226.56545238	3666	-26744.91551	-26749.16689	1.0	Closed trades did not cover costs on holdout.
+flow_fade	paper	1	holdout	24175	21437	21204	233	107185.0	2230.53975	-4940.91078	-5589.41125	0.06126203	4940.91078	1077.86226	84.55900434	-4.58399089	-21327.50318954	871	-6661.26125	-6661.39775	1.0	Closed trades did not cover costs on holdout.
+flow_follow	paper	1	train	84456	78938	77204	1734	394690.0	8998.59312	-17787.33713	-21776.13962	0.04165587	17800.58637	4791.54801	650.88746355	-3.71223185	-9974.65524532	3673	-25723.03962	-25727.83816	1.0	Closed trades did not cover costs on holdout.
+flow_follow	paper	1	holdout	23733	21371	21123	248	106855.0	2202.47194	-4754.36779	-5344.18544	0.07077593	4754.36779	1200.65653	87.10018529	-3.95980672	-19923.54249941	859	-6412.73544	-6412.83544	1.0	Closed trades did not cover costs on holdout.
+flow_holiday	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_holiday	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_overnight	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_overnight	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_post_fomc	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_post_fomc	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_pre_fomc	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_pre_fomc	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_weekend	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_weekend	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+gap_k_make	paper	1	train	3346	3	3	0	15.0	0.0309	-0.0809	-0.0809	0.0	0.0809	0.1526	0.00038861	-0.53014417	-75984.70335954	2	-0.2309	-0.1256	1.0	Closed trades did not cover costs on holdout.
+gap_k_make	paper	1	holdout	731	2	2	0	10.0	0.2188	-0.2188	-0.2188	0.0	0.2188	2.5719	0.00357208	-0.08507329	-22357.26116879	1	-0.3188	0.0	1.0	Closed trades did not cover costs on holdout.
+gap_k_take	paper	1	train	2022	522	470	52	2610.0	45.6515	-164.0675	-245.5015	0.0	164.0675	83.8917	12.54249275	-1.95570599	-4774.54033082	67	-271.6015	-271.3504	1.0	Closed trades did not cover costs on holdout.
+gap_k_take	paper	1	holdout	405	199	189	10	995.0	18.1908	-49.9654	-63.8908	0.0	49.9654	17.8822	1.11415026	-2.79414166	-16368.86121278	26	-73.8408	-73.6015	1.0	Closed trades did not cover costs on holdout.
+gap_p_make	paper	1	train	3349	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+gap_p_make	paper	1	holdout	732	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+gap_p_take	paper	1	train	1303	1240	1180	60	6200.0	102.60574	-1177.31785	-1396.75574	0.0	1177.31785	247.49527	41.15084997	-4.75693071	-10442.57932942	78	-1458.75574	-1458.54276	1.0	Closed trades did not cover costs on holdout.
+gap_p_take	paper	1	holdout	389	381	370	11	1905.0	33.22232	-451.0069	-496.86732	0.0	451.0069	61.23798	3.66115668	-7.36482327	-44963.2541885	34	-515.91732	-515.69334	1.0	Closed trades did not cover costs on holdout.
+jump_fade	paper	1	train	104213	95527	92266	3261	477635.0	6674.7484	-131334.51903	-140966.1284	0.03007608	131334.56655	11622.8399	1413.47288286	-11.29969269	-33914.41040522	6816	-145742.4784	-145747.37276	1.0	Closed trades did not cover costs on holdout.
+jump_fade	paper	1	holdout	12807	10893	10773	120	54465.0	1184.92518	-6882.40684	-7191.44018	0.09830131	6882.40684	943.39295	53.30133845	-7.29537659	-47129.74513242	335	-7736.09018	-7736.18412	1.0	Closed trades did not cover costs on holdout.
+jump_follow	paper	1	train	106874	94175	91072	3103	470875.0	6326.08265	-159937.82639	-172708.74765	0.03299587	159937.82639	15032.2785	1915.4129649	-10.63962635	-30477.66079807	6816	-177417.49765	-177422.26729	1.0	Closed trades did not cover costs on holdout.
+jump_follow	paper	1	holdout	13204	10334	10205	129	51670.0	1121.23348	-8120.25912	-8600.55848	0.10053895	8120.68042	1040.5619	68.48449121	-7.8037252	-43278.33245498	336	-9117.25848	-9117.65058	1.0	Closed trades did not cover costs on holdout.
+kalshi_book	paper	1	train	621726	338115	325346	12769	1690575.0	39699.51960001	-82021.9762	-117039.4551	0.0074659	82024.9028	36483.4634	7613.15911712	-2.24819599	-3932.4045186	1877	-133945.20510001	-133946.92350001	1.0	Closed trades did not cover costs on holdout.
+kalshi_book	paper	1	holdout	71581	45108	44246	862	225540.0	4894.0304	-11351.1058	-13731.3784	0.04068164	11351.1058	3271.7837	272.66511376	-3.46939371	-15195.02645514	353	-15986.7784	-15987.8906	1.0	Closed trades did not cover costs on holdout.
+kalshi_favorite	paper	1	train	28467	8782	1647	7135	43910.0	123.3968	-185.6746	-34521.1663	0.92714026	198.1494	34396.6128	7386.09205887	-0.00539805	-9.17551913	1017	-34960.2663	-34969.0918	1.0	Closed trades did not cover costs on holdout.
+kalshi_favorite	paper	1	holdout	3233	2014	1256	758	10070.0	31.116	-59.9379	-3705.791	0.94267516	108.2599	6734.2777	513.72848013	-0.00890042	-42.58540133	207	-3806.491	-3820.4875	1.0	Closed trades did not cover costs on holdout.
+last_hour	paper	1	train	3263	2445	1690	755	12225.0	16.98996	-164.21913	-3807.76496	0.94911243	166.45997	4050.39575	748.62091914	-0.04054397	-80.06720213	1100	-3930.01496	-3936.99866	1.0	Closed trades did not cover costs on holdout.
+last_hour	paper	1	holdout	1485	923	762	161	4615.0	12.9002	-43.8647	-818.8437	0.94750656	65.7433	2107.93796	106.45437355	-0.02080929	-150.39885132	57	-864.9937	-875.2901	1.0	Closed trades did not cover costs on holdout.
+lead_k_make	paper	1	train	193	1	1	0	5.0	0.0053	-0.0553	-0.0553	0.0	0.0553	0.1018	7.069e-05	-0.543222	-285517.48526523	1	-0.1053	0.0	1.0	Closed trades did not cover costs on holdout.
+lead_k_make	paper	1	holdout	98	1	1	0	5.0	0.0843	-0.0843	-0.0843	0.0	0.0843	3.7169	0.00258118	-0.02268019	-11920.70811698	1	-0.1343	0.0	1.0	Closed trades did not cover costs on holdout.
+lead_k_take	paper	1	train	148	99	77	22	495.0	6.5848	-25.33	-109.0348	0.0	25.33	86.2021	14.5678739	-0.29384435	-634.64648762	42	-113.9848	-113.8744	1.0	Closed trades did not cover costs on holdout.
+lead_k_take	paper	1	holdout	67	47	43	4	235.0	3.5011	-9.4672	-18.5011	0.0	9.4672	14.5967	0.57000393	-0.64858495	-6062.28804751	15	-20.8511	-20.5379	1.0	Closed trades did not cover costs on holdout.
+lead_p_make	paper	1	train	45	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+lead_p_make	paper	1	holdout	4	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+lead_p_take	paper	1	train	43	43	41	2	215.0	3.86376	-53.31806	-59.91376	0.0	53.31806	16.02266	0.70656699	-3.32766594	-27543.16593744	14	-62.06376	-61.84088	1.0	Closed trades did not cover costs on holdout.
+lead_p_take	paper	1	holdout	4	4	4	0	20.0	0.24914	-3.09914	-3.09914	0.0	3.09914	4.66628	0.01844979	-0.66415646	-61311.59204598	1	-3.29914	0.0	1.0	Closed trades did not cover costs on holdout.
+logic_player	conditional	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_player	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_price	conditional	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_price	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_sides_above	conditional	1	train	382	31	31	0	310.0	3.6062	1.4938	1.4938	1.0	0.0	143.6137	13.73998215	0.01040151	39.68251151	31	-1.6062	-2.0998	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+logic_sides_above	conditional	1	holdout	79	3	3	0	30.0	0.2902	0.0598	0.0598	1.0	0.0	9.9537	0.59657817	0.00600782	36.58699062	3	-0.2402	-0.1848	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+logic_sides_below	conditional	1	train	453	28	28	0	280.0	3.1795	1.5205	1.5205	1.0	0.0	123.5025	12.49116294	0.01231149	44.43001046	28	-1.2795	-1.5146	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+logic_sides_below	conditional	1	holdout	94	5	5	0	50.0	0.4077	0.1423	0.1423	1.0	0.0	19.8785	1.06758676	0.00715849	48.65131529	5	-0.3577	-0.2987	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+logic_soccer_above	conditional	1	train	3	1	1	0	15.0	0.0495	0.0005	0.0005	1.0	0.0	9.9995	1.0188437	5e-05	0.17912463	1	-0.1495	0.0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_soccer_above	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_soccer_below	conditional	1	train	7	1	1	0	15.0	0.0494	0.0006	0.0006	1.0	0.0	4.9994	0.56370296	0.00012001	0.38850248	1	-0.1494	0.0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_soccer_below	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_spread	conditional	1	train	176	22	22	0	220.0	2.66602	1.90898	1.90898	1.0	0.0	83.85632	9.15287127	0.02276489	76.12667979	10	-0.29102	-0.55632	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_spread	conditional	1	holdout	14	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_total	conditional	1	train	108	14	14	0	140.0	1.59377	0.57623	0.57623	1.0	0.0	59.4656	6.40873729	0.00969014	32.8183136	10	-0.82377	-0.80307	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_total	conditional	1	holdout	22	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_weather_above	conditional	1	train	2	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_weather_above	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_weather_below	conditional	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_weather_below	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+lottery	paper	1	train	29777	13353	1947	11406	66765.0	259.90805	-217.38954	-4580.63805	0.06420134	280.60171	4367.52355	963.15937211	-0.0497741	-82.38219385	2195	-5248.28805	-5265.78515	1.0	Closed trades did not cover costs on holdout.
+lottery	paper	1	holdout	2032	1705	802	903	8525.0	35.27905	-65.11077	-375.13655	0.06608479	110.47	453.26363	35.85448361	-0.14364879	-662.83010252	368	-460.38655	-489.37295	1.0	Closed trades did not cover costs on holdout.
+make_before_last_hour	paper	1	train	1830210	2909	2665	244	12003.5309	163.44706	-461.18535	-512.768246	0.14821764	461.18535	154.019896	12.12328156	-2.99432321	-13885.07327671	273	-632.803555	-633.239055	1.0	Closed trades did not cover costs on holdout.
+make_before_last_hour	paper	1	holdout	147034	1191	1171	20	4399.604121	64.43385	-178.95685	-188.44199288	0.15798463	178.95685	66.86	2.33857659	-2.67659064	-27931.19985708	101	-232.43803409	-232.87283409	1.0	Closed trades did not cover costs on holdout.
+make_book	paper	1	train	1854283	3446	3200	246	14540.039352	184.95808	-580.42923637	-636.09629939	0.170625	580.47023637	165.85406302	13.62539884	-3.49963833	-15548.65833207	449	-781.49669291	-785.14609291	1.0	Closed trades did not cover costs on holdout.
+make_book	paper	1	holdout	153823	1846	1822	24	7056.634121	100.41635	-284.10835	-293.60859288	0.19264544	284.10835	79.9086	3.79793258	-3.55541644	-27304.20974799	105	-364.17493409	-364.28983409	1.0	Closed trades did not cover costs on holdout.
+make_flow_fade	paper	1	train	109974	7190	6947	243	32959.681734	401.32176	-1155.76713158	-1273.15505597	0.16971355	1155.76713158	290.67795835	27.18749381	-3.97610861	-15516.50938888	752	-1602.75187331	-1606.95187331	1.0	Closed trades did not cover costs on holdout.
+make_flow_fade	paper	1	holdout	29021	3087	3052	35	13535.825488	185.65568	-501.40625	-523.96220074	0.17267366	501.40625	139.397	7.41929079	-3.59696586	-24667.22040438	145	-659.32045562	-661.12595562	1.0	Closed trades did not cover costs on holdout.
+make_inflation	paper	1	train	759	1	1	0	4.0	0.0874	-0.1674	-0.1674	0.0	0.1674	2.0175	0.00700521	-0.08297398	-8722.22453532	1	-0.2074	0.0	1.0	No qualifying holdout fill.
+make_inflation	paper	1	holdout	248	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_ingame	reconstructed	1	train	1477	261	244	17	1158.71	17.9518	-35.979	-37.6571	0.26639344	36.3799	39.5298	1.53861723	-0.9101741	-8535.15399481	38	-49.2442	-49.5368	1.0	Diagnostic with assumed timestamps. Closed trades did not cover costs on holdout.
+make_ingame	reconstructed	1	holdout	1115	244	238	6	1160.33	16.9272	-29.558	-30.3403	0.33613445	32.2533	45.3419	1.76601245	-0.65189152	-6109.05659549	32	-41.9436	-44.5648	1.0	Diagnostic with assumed timestamps. Closed trades did not cover costs on holdout.
+make_jump_fade	paper	1	train	149129	3477	3273	204	15098.358886	175.17297	-718.19956937	-764.45701663	0.19034525	720.68820937	106.12694726	10.00818465	-6.76736294	-26192.84634919	614	-915.44060549	-919.37658549	1.0	Closed trades did not cover costs on holdout.
+make_jump_fade	paper	1	holdout	15168	1722	1705	17	6867.178662	102.15454	-319.83464	-332.33364916	0.22404692	319.83464	100.7935	3.95310996	-3.17316732	-29531.08939928	67	-401.00543578	-401.04535578	1.0	Closed trades did not cover costs on holdout.
+make_last_hour	paper	1	train	23004	578	576	2	2706.588452	24.22912	-124.51148637	-128.59565339	0.28993056	124.55248637	38.29531607	1.97689236	-3.25135027	-22988.95656889	200	-155.66153791	-159.31093791	1.0	Closed trades did not cover costs on holdout.
+make_last_hour	paper	1	holdout	8162	878	874	4	3397.32	45.9346	-137.7485	-137.7636	0.25629291	137.7485	87.8067	2.06408909	-1.56876981	-24358.54280224	33	-171.7368	-172.1001	1.0	Closed trades did not cover costs on holdout.
+make_oil	paper	1	train	685	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_oil	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_rates	paper	1	train	71	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_rates	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_sports	paper	1	train	2480	22	22	0	107.66	1.956	-2.9946	-2.9946	0.0	2.9946	8.8064	0.16312847	-0.34004815	-6700.41829676	6	-4.0712	-3.8627	1.0	No closed holdout trade. All filled exposure remains open.
+make_sports	paper	1	holdout	5302	1	0	1	5.0	0.0216	0.0	-2.2216	NA	0.0	2.2216	0.08174824	0.0	0.0	1	-2.2716	0.0	1.0	No closed holdout trade. All filled exposure remains open.
+make_weather	paper	1	train	712	2	0	2	10.0	0.0	0.0	-5.25	NA	0.0	5.25	1.11498511	0.0	0.0	1	-5.35	0.0	1.0	Closed trades did not cover costs on holdout.
+make_weather	paper	1	holdout	406	4	3	1	17.74	0.2175	-0.3175	-3.4175	0.0	0.3175	5.35	0.15374504	-0.05934579	-753.76414287	1	-3.5949	0.0	1.0	Closed trades did not cover costs on holdout.
+make_wide	paper	1	train	7072	1209	1178	31	5598.934655	69.42212	-227.05002	-251.9458234	0.26485569	229.39972	54.0907034	7.12430249	-4.19757936	-11632.47312871	187	-307.93516995	-314.09666995	1.0	Closed trades did not cover costs on holdout.
+make_wide	paper	1	holdout	2490	566	557	9	2562.553441	35.21103	-81.3188843	-97.107554	0.31238779	82.31464	71.074375	1.96328318	-1.14413787	-15118.2432858	56	-122.73308841	-126.78838841	1.0	Closed trades did not cover costs on holdout.
+make_yield	paper	1	train	5	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_yield	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+poly_book	paper	1	train	1259243	1168176	1130557	37619	5840880.0	36039.72045998	-861728.74823	-976519.75046003	0.00160806	861728.74823	120360.20814	24792.72503649	-7.15958174	-12686.42283739	24158	-1034928.55046001	-1034932.82594001	1.0	Closed trades did not cover costs on holdout.
+poly_book	paper	1	holdout	84879	81558	78347	3211	407790.0	3617.24137	-28936.65109	-39154.12137	0.00145507	28936.65109	11331.26085	819.43309047	-2.55370091	-12889.24961746	1887	-43232.02137	-43231.96622	1.0	Closed trades did not cover costs on holdout.
+poly_favorite	paper	1	train	9370	7352	1352	6000	36760.0	46.85292	-48.33119	-29187.73792	0.96301775	50.27475	30484.53687	7211.60461914	-0.00158543	-2.44618019	1777	-29555.33792	-29558.05721	1.0	Open exposure could erase the closed profit.
+poly_favorite	paper	1	holdout	441	400	2	398	2000.0	2.36889	0.28564	-1929.26889	1.0	0.0	1929.55453	158.4212297	0.00014803	0.65811003	219	-1949.26889	-1949.45701	1.0	Open exposure could erase the closed profit.
+poly_jump_fade	paper	1	train	63295	62128	59835	2293	310640.0	2629.4873	-108257.72523	-115198.5973	0.01851759	108257.77275	7407.515	1141.10268425	-14.61458063	-34627.97016814	6323	-118304.9973	-118309.89166	1.0	Closed trades did not cover costs on holdout.
+poly_jump_fade	paper	1	holdout	2165	2124	2056	68	10620.0	126.43848	-2301.48564	-2489.40348	0.01361868	2301.48564	298.98705	16.57241672	-7.69760978	-50689.18268311	262	-2595.60348	-2595.69742	1.0	Closed trades did not cover costs on holdout.
+queue_drop	paper	1	train	101819	82507	79872	2635	412535.0	6243.91094	-40514.53228	-47188.06794	0.01049179	40514.53228	7530.46395	1045.75544175	-5.38008449	-14140.78635584	8687	-51313.41794	-51317.00036	1.0	Closed trades did not cover costs on holdout.
+queue_drop	paper	1	holdout	13526	10333	10117	216	51665.0	693.92144	-3052.29447	-3730.35044	0.03617673	3052.76297	970.49776	65.2017994	-3.14508142	-17086.7597494	1198	-4247.00044	-4247.96334	1.0	Closed trades did not cover costs on holdout.
+short_longshot	paper	1	train	30783	13285	1922	11363	66425.0	131.22799	-246.7934	-55267.82749	0.93496358	250.66319	55073.07729	12807.17376209	-0.0044812	-7.03352611	2173	-55932.07749	-55940.36569	1.0	Closed trades did not cover costs on holdout.
+short_longshot	paper	1	holdout	2530	1685	788	897	8425.0	21.97915	-65.22778	-4397.35915	0.93781726	100.84578	6079.50566	497.08485189	-0.01072913	-47.8955245	365	-4481.60915	-4491.38155	1.0	Closed trades did not cover costs on holdout.
+spread_shock_fade	paper	1	train	119512	109042	106031	3011	545210.0	6448.61853	-202158.20542	-213750.76653	0.00914827	202158.20542	13961.29459	1827.99897189	-14.479904	-40365.30988973	8304	-219202.86653	-219207.27783	1.0	Closed trades did not cover costs on holdout.
+spread_shock_fade	paper	1	holdout	8640	7066	6952	114	35330.0	633.57174	-7440.9198	-7844.30674	0.04387227	7440.9198	1154.2896	53.74509394	-6.44631971	-50533.64926642	439	-8197.60674	-8197.68518	1.0	Closed trades did not cover costs on holdout.
+take_inflation	paper	1	train	70	60	55	5	300.0	8.6551	-13.3499	-21.9051	0.0	13.3499	8.5552	1.8099908	-1.56044277	-2692.12059166	1	-24.9051	0.0	1.0	Closed trades did not cover costs on holdout.
+take_inflation	paper	1	holdout	79	32	29	3	160.0	3.0366	-5.8133	-10.8366	0.0	5.8133	8.5552	0.59814417	-0.67950486	-3547.3964668	1	-12.4366	0.0	1.0	Closed trades did not cover costs on holdout.
+take_ingame	reconstructed	1	train	634	575	567	8	2875.0	67.29252	-97.73624	-104.98252	0.2292769	97.73624	91.14638	3.65544038	-1.07229974	-9759.07794726	42	-133.73252	-133.97942	1.0	Diagnostic with assumed timestamps. Closed trades did not cover costs on holdout.
+take_ingame	reconstructed	1	holdout	490	438	436	2	2190.0	47.2036	-55.2441	-57.9536	0.28440367	55.2441	69.7565	3.13471922	-0.79195631	-6432.50482055	33	-79.8536	-81.8941	1.0	Diagnostic with assumed timestamps. Closed trades did not cover costs on holdout.
+take_oil	paper	1	train	88	88	86	2	440.0	8.4243	-21.6868	-23.2743	0.0	21.6868	5.1667	0.55930109	-4.19741808	-14152.80983504	1	-27.6743	0.0	1.0	No qualifying holdout fill.
+take_oil	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+take_rates	paper	1	train	1	1	0	1	5.0	0.0517	0.0	-4.1517	NA	0.0	4.1517	0.98552272	0.0	0.0	1	-4.2017	0.0	1.0	No qualifying holdout fill.
+take_rates	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+take_sports	paper	1	train	42	42	41	1	210.0	5.6765	-7.7644	-10.1265	0.0	7.7644	12.63618	0.48712717	-0.61445785	-5817.79500722	7	-12.2265	-11.9032	1.0	Closed trades did not cover costs on holdout.
+take_sports	paper	1	holdout	46	44	42	2	220.0	2.25542	-4.40822	-6.95542	0.0	4.40822	7.88748	0.17763904	-0.55888826	-9057.69515975	8	-9.15542	-8.95432	1.0	Closed trades did not cover costs on holdout.
+take_weather	paper	1	train	84	57	52	5	285.0	1.8275	-4.2989	-10.2775	0.0	4.2989	6.0319	1.40775373	-0.71269418	-1114.61149905	1	-13.1275	0.0	1.0	Closed trades did not cover costs on holdout.
+take_weather	paper	1	holdout	53	45	43	2	225.0	1.623	-3.9551	-9.673	0.0	3.9551	6.2509	0.56419393	-0.63272489	-2558.71506998	1	-11.923	0.0	1.0	Closed trades did not cover costs on holdout.
+take_yield	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+take_yield	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+thin_jump_fade	paper	1	train	69676	61015	58574	2441	305075.0	3696.67825	-89800.33826	-96900.99325	0.02789634	89802.17426	8360.51435	1022.76409466	-10.74100641	-32047.58911287	5666	-99951.74325	-99956.71515	1.0	Closed trades did not cover costs on holdout.
+thin_jump_fade	paper	1	holdout	7164	5225	5152	73	26125.0	550.64628	-3884.2768	-4069.53128	0.09899068	3884.2768	598.63742	34.6882846	-6.4885299	-40871.46563152	285	-4330.78128	-4330.73724	1.0	Closed trades did not cover costs on holdout.
+kalshi_buy_favorite_90_all	history	1	train	NA	777	777	0	3885	8.2995	22.2955	22.2955	0.97554698	19.5091	19.571	29.02503193	1.13921108	280.37376566	777	-16.5545	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_90_last_hour	history	1	train	NA	772	772	0	3860	8.2166	21.1284	21.1284	0.9753886	20.1166	14.935	11.83131079	1.41469032	651.81839403	772	-17.4716	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_90_earlier	history	1	train	NA	5	5	0	25	0.0829	1.1671	1.1671	1.0	0	9.5802	17.19372114	0.12182418	24.77599216	5	0.9171	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_95_all	history	1	train	NA	629	629	0	3145	3.1352	12.4648	12.4648	0.99046105	10.7934	14.935	12.66866679	0.83460328	359.12634507	629	-18.9852	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_95_last_hour	history	1	train	NA	628	628	0	3140	3.125	12.325	12.325	0.99044586	10.7934	14.935	8.79349991	0.82524272	511.5852668	628	-19.075	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_95_earlier	history	1	train	NA	1	1	0	5	0.0102	0.1398	0.1398	1.0	0	4.8602	3.87516687	0.02876425	13.16769101	1	0.0898	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_all	history	1	train	NA	1134	1134	0	5670	12.3975	-45.3125	-45.3125	0.96119929	55.7334	198.2577	659.89933561	-0.22855354	-25.06300826	968	-102.0125	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_last_hour	history	1	train	NA	931	931	0	4655	10.1033	-12.3183	-12.3183	0.96670247	24.5019	48.446	30.35141879	-0.25426867	-148.13737475	908	-58.8683	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_earlier	history	1	train	NA	228	228	0	1140	2.5739	-39.0739	-39.0739	0.93421053	41.0361	188.9358	640.27342165	-0.20681046	-22.27481732	78	-50.4739	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_5_all	history	1	train	NA	876	876	0	4380	4.854	-14.049	-14.049	0.98173516	20.1529	137.2986	403.43318827	-0.10232442	-12.71061764	791	-57.849	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_5_last_hour	history	1	train	NA	748	748	0	3740	3.9759	-5.9709	-5.9709	0.98395722	18.8026	34.3337	18.40689702	-0.17390785	-118.40010286	739	-43.3709	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_5_earlier	history	1	train	NA	137	137	0	685	0.9197	-7.5197	-7.5197	0.97080292	10.9016	127.4849	388.60036973	-0.05898502	-7.06301567	65	-14.3697	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_all	history	1	train	NA	777	777	0	3885	8.7592	-46.5992	-46.5992	0.02445302	58.0536	1.8563	2.00788589	-25.10326995	-8470.95348505	777	-85.4492	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_last_hour	history	1	train	NA	772	772	0	3860	8.6341	-44.5241	-44.5241	0.0246114	56.51	1.0473	0.54196671	-42.51322448	-29985.78361875	772	-83.1241	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_earlier	history	1	train	NA	5	5	0	25	0.1251	-2.0751	-2.0751	0.0	2.0751	0.9571	1.46591918	-2.16811201	-516.68025704	5	-2.3251	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_95_all	history	1	train	NA	629	629	0	3145	3.4454	-23.6954	-23.6954	0.00953895	31.2856	0.6297	0.4216032	-37.62966492	-20514.12559598	629	-55.1454	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_95_last_hour	history	1	train	NA	628	628	0	3140	3.4287	-23.4287	-23.4287	0.00955414	31.0189	0.6297	0.20895619	-37.2061299	-40924.72948385	628	-54.8287	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_95_earlier	history	1	train	NA	1	1	0	5	0.0167	-0.2667	-0.2667	0.0	0.2667	0.2667	0.21264701	-1.0	-457.77977017	1	-0.3167	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_90_all	history	1	holdout	NA	367	367	0	1835	4.2836	25.7464	25.7464	0.98092643	14.9771	24.3744	29.66706802	1.05628857	316.76322018	367	7.3964	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_90_last_hour	history	1	holdout	NA	363	363	0	1815	4.2186	24.8114	24.8114	0.98071625	14.9771	19.4024	12.37810714	1.27877994	731.62729166	363	6.6614	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_90_earlier	history	1	holdout	NA	6	6	0	30	0.0919	1.3081	1.3081	1.0	0	14.4395	20.75415601	0.09059178	23.00534407	6	1.0081	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_95_all	history	1	holdout	NA	299	299	0	1495	1.6276	-2.8876	-2.8876	0.98327759	15.3578	19.7486	16.15759257	-0.14621796	-65.23088112	299	-17.8376	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_95_last_hour	history	1	holdout	NA	296	296	0	1480	1.6004	-3.2604	-3.2604	0.98310811	15.3578	14.7625	5.5312563	-0.2208569	-215.1493141	296	-18.0604	NA	NA	Indicative prices only. No depth evidence.
+kalshi_buy_favorite_95_earlier	history	1	holdout	NA	4	4	0	20	0.0374	0.5126	0.5126	1.0	0	9.8137	12.47621611	0.0522331	14.99645392	4	0.3126	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_all	history	1	holdout	NA	451	451	0	2255	4.5032	-26.8732	-26.8732	0.96008869	39.7524	150.7516	248.55093351	-0.17826146	-39.4636136	379	-49.4232	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_last_hour	history	1	holdout	NA	374	374	0	1870	3.6294	-14.0494	-14.0494	0.96524064	28.6146	34.1555	20.1701097	-0.41133639	-254.23912293	365	-32.7494	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_earlier	history	1	holdout	NA	90	90	0	450	1.0277	-30.6777	-30.6777	0.9	31.4254	140.8027	237.45904739	-0.21787721	-47.15491207	25	-35.1777	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_5_all	history	1	holdout	NA	360	360	0	1800	2.0265	-7.5165	-7.5165	0.98055556	19.9555	93.5057	150.85404351	-0.08038547	-18.18660234	321	-25.5165	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_5_last_hour	history	1	holdout	NA	311	311	0	1555	1.6963	-1.9863	-1.9863	0.98392283	15.1049	24.7162	15.27674224	-0.0803643	-47.45772946	307	-17.5363	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_5_earlier	history	1	holdout	NA	54	54	0	270	0.3711	-19.9711	-19.9711	0.90740741	20.9024	83.5568	140.61947304	-0.23901226	-51.83813694	23	-22.6711	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_all	history	1	holdout	NA	367	367	0	1835	4.4877	-37.7727	-37.7727	0.01907357	40.6525	2.0901	2.21653311	-18.0721975	-6220.09003595	367	-56.1227	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_last_hour	history	1	holdout	NA	363	363	0	1815	4.4046	-36.3896	-36.3896	0.01928375	39.2694	1.6121	0.86757993	-22.57279325	-15309.48734189	363	-54.5396	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_earlier	history	1	holdout	NA	6	6	0	30	0.1164	-1.9164	-1.9164	0.0	1.9164	0.8519	1.53858734	-2.24955981	-454.62872405	6	-2.2164	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_95_all	history	1	holdout	NA	299	299	0	1495	1.7631	-2.5431	-2.5431	0.01672241	11.8913	0.8005	0.61914413	-3.17688944	-1499.21714139	299	-17.4931	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_95_last_hour	history	1	holdout	NA	296	296	0	1480	1.726	-1.956	-1.956	0.01689189	11.5709	0.6936	0.17118749	-2.8200692	-4170.51493135	296	-16.756	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_95_earlier	history	1	holdout	NA	4	4	0	20	0.0506	-0.8006	-0.8006	0.0	0.8006	0.3204	0.52921859	-2.49875156	-552.17069687	4	-1.0006	NA	NA	Indicative prices only. No depth evidence.
+polymarket_buy_favorite_90_all	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_90_last_hour	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_90_earlier	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_95_all	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_95_last_hour	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_95_earlier	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_10_all	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_10_last_hour	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_10_earlier	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_5_all	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_5_last_hour	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_5_earlier	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_90_all	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_90_last_hour	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_90_earlier	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_95_all	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_95_last_hour	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_95_earlier	history	1	train	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_90_all	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_90_last_hour	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_90_earlier	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_95_all	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_95_last_hour	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_buy_favorite_95_earlier	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_10_all	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_10_last_hour	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_10_earlier	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_5_all	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_5_last_hour	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_sell_longshot_5_earlier	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_90_all	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_90_last_hour	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_90_earlier	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_95_all	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_95_last_hour	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+polymarket_fade_favorite_95_earlier	history	1	holdout	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	No historical paired quotes available.
+absorption	paper	forward	prospective	7857	7625	7553	72	38125.0	805.24313	-1255.21581	-1473.11313	0.00900305	1255.21581	344.85429	36.77189244	-3.63984398	-12459.3470785	772	-1854.36313	-1856.81209	1.0	Separate confirmation, no reselection.
+book_fade	paper	forward	prospective	131183	130458	126092	4366	652290.0	7508.64199	-32267.79417	-45381.40699	0.00346572	32267.79417	14422.50532	1702.55152496	-2.2373224	-6917.70245972	2338	-51904.30699	-51906.18759	1.0	Separate confirmation, no reselection.
+book_flow	paper	forward	prospective	2569	2188	2160	28	10940.0	204.71391	-350.94274	-429.07891	0.03611111	350.97594	114.81737	9.75702373	-3.05653004	-13128.39895454	504	-538.47891	-541.81611	1.0	Separate confirmation, no reselection.
+book_follow	paper	forward	prospective	151911	134095	130035	4060	670475.0	7860.62223	-32160.31638	-43745.45723	0.00359903	32160.31638	12827.97854	1483.95509009	-2.50704476	-7910.29024874	2309	-50450.20723	-50453.75785	1.0	Separate confirmation, no reselection.
+busy_jump_follow	paper	forward	prospective	1013	797	795	2	3985.0	81.02584	-216.21306	-224.15084	0.28679245	216.21306	62.89206	2.71826422	-3.43784351	-29032.41202382	132	-264.00084	-267.00558	1.0	Separate confirmation, no reselection.
+cross_game_k	conditional	forward	prospective	2	1	1	0	10.0	0.0989	0.0011	0.0011	1.0	0.0	4.9989	0.47453263	0.00022005	0.84609567	1	-0.0989	0.0	1.0	Separate confirmation, no reselection.
+cross_game_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_half_spread_k	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_half_spread_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_half_total_k	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_half_total_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_spread_k	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_spread_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_team_total_k	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_team_total_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_total_k	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+cross_total_p	conditional	forward	prospective	1	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+crossed_book	diagnostic	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+earlier	paper	forward	prospective	1698	951	70	881	4755.0	9.31235	9.18502	-4254.84735	0.97142857	9.1574	4278.05057	581.06366348	0.00214701	5.76964713	368	-4302.39735	-4307.15155	1.0	Separate confirmation, no reselection.
+extreme_favorite	paper	forward	prospective	420	224	110	114	1120.0	1.18749	-7.4995	-566.93749	0.96363636	11.9558	632.13713	76.49204197	-0.01186372	-35.78565076	153	-578.13749	-579.17569	1.0	Separate confirmation, no reselection.
+extreme_favorite__deep	paper	forward	prospective	202	187	83	104	935.0	1.03341	-1.22416	-511.58841	0.97590361	4.9049	554.32682	67.30588899	-0.00220837	-6.63862266	124	-520.93841	-521.83661	1.0	Separate confirmation, no reselection.
+extreme_favorite__tight	paper	forward	prospective	109	87	71	16	435.0	0.48603	-8.65122	-87.29103	0.95774648	10.19413	127.90891	7.52944389	-0.06763579	-419.37961751	50	-91.64103	-92.23453	1.0	Separate confirmation, no reselection.
+extreme_short	paper	forward	prospective	855	548	99	449	2740.0	2.76714	10.37814	-2200.42714	1.0	0.0	2274.91981	305.70812472	0.00456198	12.39097294	252	-2227.82714	-2228.63534	1.0	Separate confirmation, no reselection.
+fade_favorite	paper	forward	prospective	484	303	119	184	1515.0	4.65093	-8.00552	-76.85593	0.05042017	16.43193	71.93907	8.96126153	-0.11128195	-326.07181351	206	-92.00593	-96.79865	1.0	Separate confirmation, no reselection.
+favorite	paper	forward	prospective	574	303	121	182	1515.0	2.99445	-6.38366	-887.08945	0.94214876	14.12384	942.88293	121.43921983	-0.00677036	-19.1868484	205	-902.23945	-904.82615	1.0	Separate confirmation, no reselection.
+favorite__deep	paper	forward	prospective	284	263	97	166	1315.0	2.49886	-4.07666	-808.36886	0.94845361	11.80574	847.48465	106.23626831	-0.00481031	-14.00633629	179	-821.51886	-823.63646	1.0	Separate confirmation, no reselection.
+favorite__tight	paper	forward	prospective	138	104	83	21	520.0	1.22686	-2.79809	-104.32686	0.95180723	9.486	154.70577	11.57268415	-0.01808653	-88.2511643	57	-109.52686	-111.50316	1.0	Separate confirmation, no reselection.
+five_min_fade	paper	forward	prospective	2958	2730	2680	50	13650.0	160.00964	-2194.71864	-2347.33964	0.07947761	2194.71864	202.35828	18.49844756	-10.84570713	-43304.83954945	292	-2483.83964	-2489.10774	1.0	Separate confirmation, no reselection.
+five_min_follow	paper	forward	prospective	9445	8881	8670	211	44405.0	537.46868	-7963.07258	-8673.44368	0.04786621	7963.07258	873.58811	76.13596675	-9.11536282	-38175.40665416	635	-9117.49368	-9119.33598	1.0	Separate confirmation, no reselection.
+flow_afternoon	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+flow_evening	paper	forward	prospective	1920	1831	1799	32	9155.0	192.94874	-329.97978	-376.47874	0.03335186	329.97978	331.4404	10.6088482	-0.99559311	-11353.03451182	312	-468.02874	-469.26256	1.0	Separate confirmation, no reselection.
+flow_fade	paper	forward	prospective	11516	11010	10831	179	55050.0	1100.87179	-2002.95787	-2578.74679	0.02548241	2002.95787	724.13075	73.57153736	-2.76601687	-9936.98988454	1082	-3129.24679	-3133.46553	1.0	Separate confirmation, no reselection.
+flow_follow	paper	forward	prospective	11344	10961	10772	189	54805.0	1084.38089	-1936.75992	-2288.17589	0.02979948	1936.75992	538.04607	49.90643888	-3.59961726	-14164.85300668	1079	-2836.22589	-2839.42797	1.0	Separate confirmation, no reselection.
+flow_holiday	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+flow_overnight	paper	forward	prospective	9553	9246	9079	167	46230.0	899.90304	-1627.03113	-1958.44304	0.0288578	1627.03113	508.93381	41.33884882	-3.19694054	-14365.81761314	1020	-2420.74304	-2423.94512	1.0	Separate confirmation, no reselection.
+flow_post_fomc	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+flow_pre_fomc	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+flow_weekend	paper	forward	prospective	9553	9246	9079	167	46230.0	899.90304	-1627.03113	-1958.44304	0.0288578	1627.03113	508.93381	41.33884882	-3.19694054	-14365.81761314	1020	-2420.74304	-2423.94512	1.0	Separate confirmation, no reselection.
+gap_k_make	paper	forward	prospective	420	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+gap_k_take	paper	forward	prospective	218	101	94	7	505.0	11.5811	-21.268	-29.2811	0.0	21.268	11.3065	0.88289938	-1.88104188	-8792.41751216	9	-34.3311	-34.0562	1.0	Separate confirmation, no reselection.
+gap_p_make	paper	forward	prospective	420	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+gap_p_take	paper	forward	prospective	162	156	149	7	780.0	12.93656	-168.16332	-196.48656	0.0	168.16332	40.5267	3.23981696	-4.14944518	-18945.39491085	13	-204.28656	-203.9142	1.0	Separate confirmation, no reselection.
+jump_fade	paper	forward	prospective	4228	3960	3873	87	19800.0	254.17085	-3533.68596	-3830.74085	0.0810741	3533.68596	427.0038	32.33300074	-8.2755375	-39890.98895243	444	-4028.74085	-4035.06285	1.0	Separate confirmation, no reselection.
+jump_follow	paper	forward	prospective	4216	3878	3789	89	19390.0	256.35435	-4495.31221	-4798.28935	0.0868303	4495.31221	391.6981	31.67785233	-11.47647183	-51796.09209549	436	-4992.18935	-4995.89365	1.0	Separate confirmation, no reselection.
+kalshi_book	paper	forward	prospective	42909	30759	29836	923	153795.0	3688.3072	-5509.174	-8035.3622	0.00653573	5509.174	2854.7246	331.78032036	-1.9298443	-6060.7829536	319	-9573.3122	-9574.1059	1.0	Separate confirmation, no reselection.
+kalshi_favorite	paper	forward	prospective	1495	675	147	528	3375.0	8.2177	4.6545	-2552.5377	0.95918367	10.0008	2693.9233	366.19001207	0.00172778	4.63937422	179	-2586.2877	-2591.0419	1.0	Separate confirmation, no reselection.
+last_hour	paper	forward	prospective	308	203	188	15	1015.0	1.85079	4.0755	-69.09079	0.96276596	16.3115	246.88718	15.77868973	0.01650754	94.2763642	105	-79.24079	-81.21709	0.00230925	Separate confirmation, no reselection.
+lead_k_make	paper	forward	prospective	62	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+lead_k_take	paper	forward	prospective	31	23	18	5	115.0	2.1988	-3.5982	-17.9988	0.0	3.5982	19.0734	1.51915479	-0.18865016	-864.52217292	7	-19.1488	-18.7739	1.0	Separate confirmation, no reselection.
+lead_p_make	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+lead_p_take	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_player	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_price	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_sides_above	conditional	forward	prospective	11	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_sides_below	conditional	forward	prospective	21	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_soccer_above	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_soccer_below	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_spread	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_total	conditional	forward	prospective	6	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_weather_above	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+logic_weather_below	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+lottery	paper	forward	prospective	1557	838	124	714	4190.0	12.37526	-29.44465	-249.80526	0.01612903	29.44465	221.21191	29.02941009	-0.13310608	-370.22100055	361	-291.70526	-296.12376	1.0	Separate confirmation, no reselection.
+make_before_last_hour	paper	forward	prospective	191091	319	314	5	1523.548629	15.12421	-41.54332	-43.55791363	0.1433121	41.54332	28.9475	0.78922419	-1.43512635	-19212.93332646	69	-58.79339992	-59.22089992	1.0	Separate confirmation, no reselection.
+make_book	paper	forward	prospective	192319	633	627	6	3039.758629	30.26487	-69.25196	-71.92895363	0.25518341	74.63579	49.4283	1.72036163	-1.40105891	-14692.82093003	106	-102.32653992	-105.49133992	1.0	Separate confirmation, no reselection.
+make_flow_fade	paper	forward	prospective	14506	810	791	19	3883.372423	40.32655	-137.3377224	-158.73980816	0.18331226	137.3377224	44.13479363	3.2260209	-3.11177896	-15538.7303026	146	-197.57353239	-198.80685239	1.0	Separate confirmation, no reselection.
+make_inflation	paper	forward	prospective	449	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+make_jump_fade	paper	forward	prospective	5366	522	519	3	2561.474222	28.67848	-83.95712712	-87.63972712	0.26589595	85.45712712	26.0442254	1.09603323	-3.22363694	-27959.32687536	86	-113.25446934	-120.02246934	1.0	Separate confirmation, no reselection.
+make_last_hour	paper	forward	prospective	1237	317	316	1	1531.21	15.39716	-26.41514	-27.07754	0.37025316	37.54708	22.7161	0.93859355	-1.16283781	-10272.31232808	42	-42.38964	-45.55444	1.0	Separate confirmation, no reselection.
+make_oil	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+make_rates	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+make_sports	paper	forward	prospective	7816	6	6	0	30.0	0.6226	-0.9726	-0.9726	0.0	0.9726	2.3718	0.04244931	-0.4100683	-8362.89299328	4	-1.2726	-1.1229	1.0	Separate confirmation, no reselection.
+make_weather	paper	forward	prospective	402	5	4	1	18.98	0.1914	-0.4227	-0.6012	0.0	0.4227	1.5	0.02555191	-0.2818	-6038.1190866	1	-0.791	0.0	1.0	Separate confirmation, no reselection.
+make_wide	paper	forward	prospective	375	84	81	3	404.0	5.18498	-26.78918	-29.78918	0.30864198	26.78918	17.131	0.39579677	-1.56378378	-24704.72557729	21	-33.82918	-34.41828	1.0	Separate confirmation, no reselection.
+make_yield	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+poly_book	paper	forward	prospective	109002	103336	100199	3137	516680.0	4172.31503	-26651.14238	-35710.09503	0.00272458	26651.14238	10006.45034	1152.17476973	-2.66339626	-8442.87448771	1990	-40876.89503	-40880.44565	1.0	Separate confirmation, no reselection.
+poly_favorite	paper	forward	prospective	489	459	92	367	2295.0	2.69736	5.29222	-1769.95236	0.9673913	11.7387	1793.63028	227.87256357	0.00295056	8.47693232	288	-1792.90236	-1793.58642	1.0	Separate confirmation, no reselection.
+poly_jump_fade	paper	forward	prospective	3418	3312	3229	83	16560.0	178.65995	-3415.59106	-3701.94995	0.04862186	3415.59106	408.961	30.12473066	-8.35187478	-41384.29488343	403	-3867.54995	-3872.05237	1.0	Separate confirmation, no reselection.
+queue_drop	paper	forward	prospective	9321	8479	8309	170	42395.0	517.16938	-2860.90096	-3355.79938	0.00529546	2860.90096	830.11664	51.57769747	-3.44638431	-20245.74383117	1306	-3779.74938	-3780.23224	1.0	Separate confirmation, no reselection.
+short_longshot	paper	forward	prospective	1414	834	119	715	4170.0	7.95189	16.74698	-3444.68689	0.98319328	4.7198	3495.87769	473.14567186	0.00479049	12.91916647	363	-3486.38689	-3488.55439	1.0	Separate confirmation, no reselection.
+spread_shock_fade	paper	forward	prospective	4235	4119	3942	177	20595.0	252.15794	-5301.43933	-5915.43294	0.00761035	5301.43933	694.47429	58.97667946	-7.63374456	-32810.00851904	456	-6121.38294	-6125.37524	1.0	Separate confirmation, no reselection.
+take_inflation	paper	forward	prospective	167	37	34	3	185.0	3.1895	-5.4162	-10.4395	0.0	5.4162	8.5552	0.80876796	-0.63308865	-2444.35126709	1	-12.2895	0.0	1.0	Separate confirmation, no reselection.
+take_oil	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+take_rates	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+take_sports	paper	forward	prospective	129	98	98	0	490.0	3.69388	-8.59388	-8.59388	0.0	8.59388	7.6023	0.13958736	-1.13043158	-22471.70642837	7	-13.49388	-13.32388	1.0	Separate confirmation, no reselection.
+take_weather	paper	forward	prospective	168	55	54	1	275.0	2.8234	-5.806	-7.1734	0.0	5.806	5.8278	0.22795715	-0.99625931	-9296.43995829	1	-9.9234	0.0	1.0	Separate confirmation, no reselection.
+take_yield	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.
+thin_jump_fade	paper	forward	prospective	2575	2358	2308	50	11790.0	135.83094	-2104.44633	-2268.38094	0.06975737	2104.44633	275.54122	17.60790698	-7.63750095	-43623.74876556	379	-2386.28094	-2390.95266	1.0	Separate confirmation, no reselection.
+quarter_k_btc_eth_favorite	scheduled	forward	prospective	NA	4	4	0	20.0	0.0305	0.4145	0.4145	1.0	0.0	4.9721	0.0550054	0.08336518	2750.50289367	4	0.2145	0.1014	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_btc_eth_extreme_favorite	scheduled	forward	prospective	NA	5	5	0	25.0	0.0347	0.4703	0.4703	1.0	0.0	9.8511	0.07237654	0.04774086	2371.75614131	4	0.2203	0.1072	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_btc_eth_short_longshot	scheduled	forward	prospective	NA	1	1	0	5.0	0.0225	0.3225	0.3225	1.0	0.0	4.6775	0.0164342	0.06894709	7162.65466036	1	0.2725	0.0	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_btc_eth_extreme_short	scheduled	forward	prospective	NA	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_all_favorite	scheduled	forward	prospective	NA	22	22	0	110.0	0.2049	-2.1049	-2.1049	0.95454545	4.5646	24.1408	0.27015346	-0.08719264	-2843.89662899	8	-3.2049	-4.1842	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_all_extreme_favorite	scheduled	forward	prospective	NA	21	21	0	105.0	0.1078	1.4572	1.4572	1.0	0.0	24.5204	0.22587198	0.05942807	2354.77638818	8	0.4072	0.1637	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_all_short_longshot	scheduled	forward	prospective	NA	14	14	0	70.0	0.1503	2.1197	2.1197	1.0	0.0	19.4965	0.11629651	0.10872208	6652.74041303	7	1.4197	1.0531	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_k_all_extreme_short	scheduled	forward	prospective	NA	10	10	0	50.0	0.0572	0.7778	0.7778	1.0	0.0	14.7439	0.06346765	0.05275402	4473.09743608	5	0.2778	0.1168	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_btc_eth_favorite	scheduled	forward	prospective	NA	6	6	0	30.0	0.0197	1.1553	1.1553	1.0	0.0	9.75331	0.10937575	0.11845209	3855.37459245	5	0.8553	0.4594	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_btc_eth_extreme_favorite	scheduled	forward	prospective	NA	5	5	0	25.0	0.01381	0.52119	0.52119	1.0	0.0	9.87404	0.09294516	0.05278387	2046.73761589	3	0.27119	0.1245	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_btc_eth_short_longshot	scheduled	forward	prospective	NA	4	4	0	20.0	0.02701	0.62799	0.62799	1.0	0.0	4.99505	0.03378301	0.12572247	6784.95962509	4	0.42799	0.19209	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_btc_eth_extreme_short	scheduled	forward	prospective	NA	2	2	0	10.0	0.00103	0.10397	0.10397	1.0	0.0	4.99505	0.01055652	0.02081461	3594.84574866	2	0.00397	-0.04505	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_all_favorite	scheduled	forward	prospective	NA	33	33	0	165.0	0.06561	-4.00061	-4.00061	0.93939394	8.25142	33.27216	0.59639483	-0.12023896	-2448.41601587	10	-5.65061	-7.02845	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_all_extreme_favorite	scheduled	forward	prospective	NA	29	29	0	145.0	0.02817	1.97683	1.97683	1.0	0.0	34.54043	0.43791535	0.05723235	1647.6767872	9	0.52683	0.27181	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_all_short_longshot	scheduled	forward	prospective	NA	26	26	0	130.0	0.03684	1.61816	1.61816	1.0	0.0	29.6039	0.22918753	0.05466037	2577.05293557	8	0.31816	0.0315	1.0	Time-matched short contract test. At most twelve independent quarter hours.
+quarter_p_all_extreme_short	scheduled	forward	prospective	NA	24	24	0	120.0	0.01086	1.09414	1.09414	1.0	0.0	29.6039	0.20596104	0.03695932	1939.01284026	7	-0.10586	-0.2044	1.0	Time-matched short contract test. At most twelve independent quarter hours.

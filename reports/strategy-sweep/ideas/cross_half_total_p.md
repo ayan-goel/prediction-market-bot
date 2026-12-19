@@ -50,3 +50,9 @@ The holdout cluster sign check after correction for 125 variants is 1. A value o
 Require independent games with net fills in both periods, matched final settlements and a margin that survives execution stress.
 
 [Catalog](../README.md) · [Execution and testing rules](../protocol.md)
+
+## Prospective check
+
+No matched entry in the new recording.
+
+[Forward test](../forward.md) · [Combined ledger](../all-trials.tsv)

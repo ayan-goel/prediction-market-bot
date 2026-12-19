@@ -1,8 +1,8 @@
 # Strategy sweep · December 18–19, 2026
 
-**No rule passed the holdout and risk screens.** The best closed result on the book tapes was $5.66 on 90¢ favorites, with 262 positions still open. The best apparent arbitrage earned 14¢ across five matched baskets before accounting for failed legs. The sample does not justify risking money.
+**No robust edge emerged.** Buying 90¢ favorites led the holdout at +$5.66 on closed trades, with 262 positions still open. On the fresh recording it lost $6.38 on closed trades. The strongest apparent arbitrage offered 14¢ across five matched baskets before failed-leg costs. The sample does not justify risking money.
 
-[Rankings and all 125 strategy pages](ranked.md) · [250-row ledger](ledger.tsv) · [Calibration curve](calibration/README.md) · [Basket measurements](baskets.md) · [Protocol](protocol.md)
+[Rankings and all 125 strategy pages](ranked.md) · [Fresh confirmation](forward.md) · [Full trial ledger](all-trials.tsv) · [Calibration curve](calibration/README.md) · [Basket measurements](baskets.md) · [Protocol](protocol.md)
 
 ## Best results on the later recording
 
@@ -29,4 +29,4 @@ The six-hour recording was development and the following 135-minute recording wa
 
 The search included 54 initial directional or settlement rules, eight one-sided lead and convergence tests, 22 basket rules, one book diagnostic, four follow-ups and 36 historical scenarios. Only buying 90¢ and 95¢ YES favorites qualified for the two training-selected filters. Neither filter left a positive result after outstanding principal on the earlier recording. That eliminated all third-round venue splits. No executable rule passed the full economic and event-cluster checks after a 125-way correction.
 
-A separate prospective recording was commissioned to test the remaining uncertainty about short-lived favorites with real depth. [Methods, exclusions and reproduction](reproduce.md)
+The [prospective test](forward.md) used another 3 hours and 24 minutes of books. On 176 newly listed crypto contracts with verified outcomes, the time-matched 90¢ strategy lost $6.11 across both venues. None of the 87 repeated rules cleared the conservative cost test. [Methods, exclusions and reproduction](reproduce.md)

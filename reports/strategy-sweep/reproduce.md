@@ -55,3 +55,20 @@ The official series, mapping and resolution endpoints may change or archive reco
 - Related dates are not always nested. Calendar spreads, bespoke combinations and synthetic replicas were excluded without verified payoff identities, compatible settlement exceptions and every required leg. The public archive did not provide synchronized historical depth for basket trades. The two recordings do.
 - The lead/lag rules require matching time and price history on both sides. They trade one unhedged leg. They do not share the payout assumptions of the multi-leg monitor. They omit settlement credits on a failed exit and therefore retain that exposure in the downside bound.
 - The two secondary filters were selected using development results only. None qualified for the final venue split. Applying further conditions after reading the holdout would turn it into a training set. The search therefore stopped at the prespecified filters. Model selection is not a substitute for a new recording.
+
+## Prospective audit
+
+Use the capture's archived manifest order and original clock. The [prospective collector](../../research/edge/prospective.py) appended short contracts to the second manifest. For this specific window, the first interval started at Unix second 1797655500. The final outcome cutoff was 1797667200. Keep the frozen results and original ID order under `$B`. Set `$B/live` to the prospective capture and `$B/late-ref.tsv` to its timestamped references. Do not reuse a mapping if the manifest prefix has changed.
+
+```bash
+mkdir "$B/forward"
+.venv/bin/python -m edge.results "$B/forward" 1797667200000000 "$B/live/markets.jsonl"
+../build/grid "$B/live" "$B/forward/minute.gz"
+../build/combos "$B/live" "$B/holdout.map" "$B/forward/baskets"
+.venv/bin/python -m edge.lead "$B/live" "$B/forward/minute.gz" "$B/cross/holdout.tsv" "$B/forward/lead.json" 1797667200000000
+.venv/bin/python -m edge.confirmation "$B"
+.venv/bin/python -m edge.validation "$B" ../reports/strategy-sweep
+.venv/bin/python -m edge.ledger ../reports/strategy-sweep
+```
+
+The market-specific payout file records resolution timestamps. The clock-matched entry ledger records the order arrival time, signed side, count, entry fee and realized outcome. A contract can trigger several hypotheses. Never pool those entries into one portfolio.
