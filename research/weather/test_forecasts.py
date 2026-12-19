@@ -43,3 +43,20 @@ def test_cli_excludes_partial_daily_report():
     text = "CLIMATE SUMMARY FOR JULY 15 2026...\nTEMPERATURE (F)\n YESTERDAY \n  MAXIMUM    90  251 PM"
     assert climate(text) == (date(2026, 7, 15), 90)
     assert climate(text.replace("YESTERDAY", "TODAY")) is None
+
+
+def test_mos_only_native_00z_daytime_maximum():
+    from weather.forecasts import mav
+
+    row = dict(
+        station="KNYC",
+        runtime="2026-05-01 00:00:00",
+        ftime="2026-05-02 00:00:00",
+        model="GFS",
+        n_x="63.0",
+    )
+    assert mav(row, "KNYC") == (date(2026, 5, 1), 63)
+    assert not mav(dict(row, ftime="2026-05-02 12:00:00"), "KNYC")
+    assert not mav(dict(row, n_x=""), "KNYC")
+    assert not mav(dict(row, runtime="2026-05-01 12:00:00"), "KNYC")
+    assert not mav(row, "KJFK")

@@ -246,14 +246,59 @@ def cli_rows(cache):
                 yield series, row[0], issued, row[1]
 
 
+def mav(row, station):
+    if row["model"] != "GFS" or row["station"] != station or not row["n_x"]:
+        return
+    run = datetime.fromisoformat(row["runtime"])
+    valid = datetime.fromisoformat(row["ftime"])
+    # On a 00Z GFS MOS card the first next-day 00Z N/X is the daytime high.
+    # The following 12Z N/X is the overnight low and must never be substituted.
+    if run.time() != datetime.min.time() or valid != run + timedelta(days=1):
+        return
+    high = float(row["n_x"])
+    if START <= run.date() < END and 0 <= high <= 150 and high.is_integer():
+        return run.date(), int(high)
+
+
+def mos_rows(cache):
+    for series, site in SITES.items():
+        station = "K" + site.cli
+        path = cache / (station + ".csv")
+        if not path.exists():
+            fetch(
+                path,
+                "https://mesonet.agron.iastate.edu/cgi-bin/request/mos.py",
+                station=station,
+                model="GFS",
+                sts=START.isoformat() + "T00:00Z",
+                ets=END.isoformat() + "T00:00Z",
+            )
+            time.sleep(0.5)
+        if not path.exists():
+            continue
+        received = {}
+        with path.open() as f:
+            for row in csv.DictReader(f):
+                result = mav(row, station)
+                if result:
+                    day, high = result
+                    if day in received and received[day] != high:
+                        raise ValueError("conflicting MOS values")
+                    received[day] = high
+        for day, value in received.items():
+            yield series, day, "gfs_mos", utc(day), utc(day) + 8 * HOUR, value
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("source", choices=["grid", "nws", "climate"])
+    p.add_argument("source", choices=["grid", "nws", "climate", "mos"])
     p.add_argument("cache", type=Path)
     p.add_argument("output", type=Path)
     args = p.parse_args()
     args.cache.mkdir(exist_ok=True, parents=True)
-    rows = {"grid": grid_rows, "nws": nws_rows, "climate": cli_rows}[args.source]
+    rows = {"grid": grid_rows, "nws": nws_rows, "climate": cli_rows, "mos": mos_rows}[
+        args.source
+    ]
     with args.output.open("w") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(
