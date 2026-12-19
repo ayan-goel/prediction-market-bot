@@ -88,3 +88,86 @@ def test_reject_inconsistent_event(sample, change):
 def test_civil_time():
     for series, hour in [(NY, 13), ("KXHIGHCHI", 14), ("KXHIGHDEN", 15), ("KXHIGHLAX", 16)]:
         assert markets.decision(series, DAY) == datetime(2026, 7, 31, hour, tzinfo=timezone.utc).timestamp()
+
+
+def test_only_exact_closes_without_filling_missing_sides():
+    def candle(ts, bid=None, ask=None):
+        return dict(end_period_ts=ts, yes_bid={"close": bid, "open": ".40"}, yes_ask={"close": ask})
+
+    data = dict(ticker="X", candlesticks=[
+        candle(180, ".02", ".03"), candle(60, ".14", ".15"), candle(120, "0.0000", None)
+    ])
+    assert markets.quotes("X", 120, data) == ("0.0000", None, ".02", ".03")
+    assert markets.quotes("X", 240, data) == (None, None, None, None)
+    with pytest.raises(ValueError):
+        markets.quotes("Y", 120, data)
+    data["candlesticks"].append(candle(120, ".50", ".51"))
+    with pytest.raises(ValueError):
+        markets.quotes("X", 120, data)
+
+
+def test_series_fee_guard():
+    info = dict(ticker=NY, fee_type="quadratic", fee_multiplier=1)
+    assert markets.taker_rate(NY, info, []) == "0.07"
+    with pytest.raises(ValueError):
+        markets.taker_rate(NY, dict(info, fee_multiplier=0.5), [])
+    with pytest.raises(ValueError):
+        markets.taker_rate(NY, info, [{"scheduled_ts": "2026-06-01"}])
+
+
+def test_replay_paginated_snapshot_with_missing_minute(tmp_path, sample, monkeypatch):
+    import json
+
+    event, rows, obs = sample
+    monkeypatch.setattr(markets, "DAYS", [DAY])
+    monkeypatch.setattr(markets, "SITES", {NY: markets.SITES[NY]})
+    (tmp_path / "candles").mkdir()
+
+    def cache(name, obj):
+        (tmp_path / (name + ".json")).write_text(json.dumps(obj))
+
+    cache(NY, dict(series=dict(ticker=NY, fee_type="quadratic", fee_multiplier=1)))
+    cache(NY + "-fees", dict(series_fee_change_arr=[]))
+    cache(NY + "-events", dict(events=[event], cursor=""))
+    cache("KNYC-cli", dict(results=[obs]))
+    cache(NY + "-0", dict(markets=rows[:4], cursor="next"))
+    cache(NY + "-1", dict(markets=rows[4:], cursor=""))
+    for row in rows:
+        cache("candles/" + row["ticker"], dict(ticker=row["ticker"], candlesticks=[]))
+
+    output = tmp_path / "markets.tsv"
+    markets.run(tmp_path, output, offline=True)
+    lines = output.read_text().splitlines()
+    assert len(lines) == 7
+    assert lines[0].split("\t") == (
+        "series day ticker decision settlement low high actual yes bid ask next_bid next_ask rate".split()
+    )
+    assert lines[1].split("\t")[5:] == ["", "81", "85", "0", "", "", "", "", "0.07"]
+    # Missing files indicate a partial download. Empty API results alone count as missing quotes.
+    with pytest.raises(FileNotFoundError):
+        markets.run(tmp_path / "incomplete", output, offline=True)
+    assert output.read_text().splitlines() == lines
+
+
+def test_retry_and_reuse_cache(tmp_path, monkeypatch):
+    from requests import Response
+
+    class Session:
+        attempts = 0
+
+        def get(self, url, params, timeout):
+            self.attempts += 1
+            response = Response()
+            response.status_code = 429 if self.attempts == 1 else 200
+            response.headers["Retry-After"] = "5"
+            response._content = b'{"candlesticks":[]}'
+            return response
+
+    pauses = []
+    monkeypatch.setattr(markets.time, "sleep", pauses.append)
+    session = Session()
+    archive = markets.Archive(tmp_path, session, False)
+    for _ in range(2):
+        assert archive.get("candles/X", "/historical/markets/X/candlesticks") == {"candlesticks": []}
+    assert session.attempts == 2
+    assert 5 in pauses
