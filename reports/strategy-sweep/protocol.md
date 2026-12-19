@@ -37,3 +37,9 @@ Only implement ideas supported by the recorded fields and verified public source
 ### Matched-venue directional controls
 
 Separate the logical hedge from the hypothesis that one venue leads. Test both follower directions on the [reviewed sports mapping](../../docs/cross.md) with identical timestamps before the scheduled start. A lead requires a move of at least 3¢ in one minute while the follower moves at most 1¢. A convergence signal instead requires midpoints 3¢ apart. Trade only the follower toward the leader, testing both taker and maker entry and a one-minute exit. Treat this as directional risk. Eight rules are fixed before reading the results. They are controls, not additional parents for selection.
+
+### Prospective confirmation
+
+Only the 90¢ and 95¢ YES favorite rules cleared the first round's training profit and sample-size requirements. Their unpriced exposure was large. To resolve that ambiguity, freeze a third tape before opening the original holdout ledger. Keep the independent session's manifest indices, then append newly opened 15-minute contracts on BTC, ETH, SOL, XRP, DOGE, ADA, BNB, BCH, HYPE, TON, NEAR and ZEC. Twelve consecutive quarter hours start December 19 at 04:45 UTC. The last interval ends at 07:45 UTC. Give resolutions another 15 minutes. Missing listings stay missing. The first two assets match the historical crypto study. Additional assets are a breadth check. Group these contracts by opening quarter across both venues, not as independent asset bets. Contracts can have different reference indices.
+
+Use the same execution engine and fixed hypotheses. For a direct historical comparison, separately record the first 90¢ and 95¢ YES entry at exactly ten, five or one minute to scheduled close. Include both longshot-selling controls at those times. No entry after inspecting a result. Keep all live prices and execution virtual. No adjustment to a rule on the basis of this third period.
