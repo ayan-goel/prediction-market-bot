@@ -76,3 +76,5 @@ target_link_libraries(split PRIVATE research)
 
 add_executable(grid research/edge/grid.cpp)
 target_link_libraries(grid PRIVATE research)
+add_executable(combos research/edge/combos.cpp)
+target_link_libraries(combos PRIVATE research)
