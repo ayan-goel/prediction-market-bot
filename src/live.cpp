@@ -95,9 +95,11 @@ struct Capture {
                         failed = true;
                         break;
                     }
-                    if (Clock::now() - began > 60s)
+                    if (Clock::now() - began > 180s)
                         backoff = 1;
-                    for (int i = 0; i < backoff * 10 && !stop.stop_requested(); ++i)
+                    // Stagger reconnects after a shared outage so snapshots do not arrive together.
+                    for (int i = 0; i < backoff * 10 + int(shard % 17) && !stop.stop_requested();
+                         ++i)
                         std::this_thread::sleep_for(100ms);
                     backoff = std::min(backoff * 2, 60);
                 }

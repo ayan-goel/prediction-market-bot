@@ -54,7 +54,7 @@ class Pilot {
         Stats stats;
         std::map<int, int> spreads, depths;
         std::array<Order, 2> orders{};
-        Time paused = 0, previous = 0;
+        Time paused = 0, previous = 0, updated = 0;
         double anchor = 0;
         int generation = 0;
         bool synced = false, selected = false;

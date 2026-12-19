@@ -67,4 +67,21 @@ int main() {
     CHECK(bad.stats(0).fills == 0 && bad.reserved() == 0);
     bad.on(2700000, 0, {'X'});
     CHECK(bad.killed());
+    Controls hold = c;
+    hold.loss = 1;
+    Pilot risk(hold, log);
+    risk.add(a);
+    risk.on(1, 0, book);
+    risk.advance(1000001);
+    risk.on(1500000, 0, {'T', {{530000, 6 * scale}}, 1500000});
+    CHECK(risk.stats(0).position == -5);
+    double marked = risk.pnl();
+    risk.on(1600000, 0, {'G'});
+    CHECK(!risk.killed() && risk.pnl() == marked && risk.reserved() == 5);
+    risk.on(1800000, 0, {'T', {{-470000, 8 * scale}}, 1800000});
+    CHECK(risk.stats(0).fills == 1);
+    risk.on(2000000, 0, {'S', {{480000, scale}}});
+    CHECK(!risk.killed() && risk.pnl() == marked);
+    risk.on(2500000, 0, {'S', {{740000, scale}, {-800000, scale}}});
+    CHECK(risk.killed() && risk.pnl() < -1);
 }

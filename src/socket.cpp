@@ -35,6 +35,10 @@ class MarketSocket {
         check(curl_easy_setopt(c, CURLOPT_CONNECT_ONLY, 2L));
         check(curl_easy_setopt(c, CURLOPT_TIMEOUT_MS, 12000L));
         check(curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L));
+        // Detect dead TCP peers without recycling a healthy but quiet subscription.
+        check(curl_easy_setopt(c, CURLOPT_TCP_KEEPALIVE, 1L));
+        check(curl_easy_setopt(c, CURLOPT_TCP_KEEPIDLE, 20L));
+        check(curl_easy_setopt(c, CURLOPT_TCP_KEEPINTVL, 10L));
         if (k) {
             for (auto &header : market_headers()) {
                 auto list = curl_slist_append(headers.get(), header.c_str());
@@ -61,10 +65,14 @@ class MarketSocket {
         auto ping = Clock::now(), last = ping;
         std::string msg;
         while (!stop.stop_requested()) {
-            if (Clock::now() - last > 45s)
+            if (Clock::now() - last > 65s)
                 throw std::runtime_error("idle socket");
-            if (!k && Clock::now() - ping >= 9s) {
-                send("PING");
+            if (Clock::now() - ping >= 9s) {
+                if (k) {
+                    size_t sent = 0;
+                    check(curl_ws_send(c, "", 0, &sent, 0, CURLWS_PING));
+                } else
+                    send("PING");
                 ping = Clock::now();
             }
             char buf[65536];

@@ -115,7 +115,11 @@ void Pilot::quote(Time t, size_t i) {
     auto &s = states[i];
     auto before = s.risk();
     reprice(t, s);
-    bool ok = !halted && eligible(s, t) && t >= s.paused;
+    // An idle book can retain its last mark but cannot grant simulated priority.
+    bool fresh = s.updated && t - s.updated <= 30 * sec;
+    if (!fresh || !s.book.valid())
+        s.orders = {};
+    bool ok = !halted && fresh && eligible(s, t) && t >= s.paused;
     auto position = s.stats.position;
     auto ref = reference ? reference(s.spec.id, t) : std::optional<double>{};
     // External mode must never silently substitute a midpoint when a reference goes stale.
@@ -231,7 +235,10 @@ void apply_payout(Stats &account, int result) {
 }
 void Pilot::mark(State &s) {
     auto &a = s.stats;
-    // Missing liquidity marks open exposure at worst binary payout until depth returns.
+    // Missing, crossed and one-sided books supply no trustworthy new exit mark. Preserve
+    // the last complete valuation and the position limit until a fresh book or verified payout.
+    if (a.position && (!s.synced || !s.book.valid()))
+        return;
     auto p = units(a.position >= 0 ? s.book.bid() : s.book.ask());
     auto value = a.cash + a.position * p;
     equity += value - a.pnl;
@@ -315,8 +322,11 @@ void Pilot::on(Time t, size_t i, const Event &e) {
             throw DepthError("inconsistent depth");
     }
     auto before = s.risk();
+    if (t - s.updated > 30 * sec || !s.book.valid())
+        s.orders = {};
     reprice(t, s);
     if (e.kind == 'G') {
+        s.updated = 0;
         ++s.stats.gaps;
         ++s.generation;
         s.synced = false;
@@ -342,6 +352,9 @@ void Pilot::on(Time t, size_t i, const Event &e) {
                 throw std::runtime_error("negative depth");
             s.book.set(p > 0, price, q);
         }
+        s.updated = t;
+        if (!s.book.valid())
+            s.orders = {};
         if (s.book.valid()) {
             if (s.previous && std::abs(s.mid() - s.anchor) >= cfg.shock)
                 s.paused = t + 30 * sec;
@@ -360,7 +373,7 @@ void Pilot::on(Time t, size_t i, const Event &e) {
 }
 void Pilot::report(Time t, std::ostream &out) const {
     out << "id\tseconds\tbooks\tchanges\tgaps\ttrades\tvolume\tsamples\teligible\tspread\tdepth\tqu"
-           "otes\tfills\tfilled\tposition\tcash\tfees\tpnl\toutcome";
+           "otes\tfills\tfilled\tposition\tcash\tfees\tpnl\toutcome\theld_mark";
     for (auto type : {"proxy", "fill"})
         for (int h : {1, 10, 60})
             for (auto metric : {"n", "move", "net"})
@@ -373,7 +386,8 @@ void Pilot::report(Time t, std::ostream &out) const {
             << a.eligible << '\t' << median(s.spreads, a.eligible) / scale << '\t'
             << (a.eligible ? std::exp2(median(s.depths, a.eligible) / 16.) : 0) << '\t' << a.quotes
             << '\t' << a.fills << '\t' << a.filled << '\t' << a.position << '\t' << a.cash << '\t'
-            << a.fees << '\t' << a.pnl << '\t' << a.outcome;
+            << a.fees << '\t' << a.pnl << '\t' << a.outcome << '\t'
+            << int(a.position && (!s.synced || !s.book.valid() || t - s.updated > 30 * sec));
         for (auto series : {a.proxy, a.mark})
             for (auto m : series)
                 out << '\t' << m.n << '\t' << m.move << '\t' << m.net;
