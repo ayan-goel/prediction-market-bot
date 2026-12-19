@@ -53,3 +53,11 @@ These are model estimates. A futures price alone does not identify a distributio
 Emit one tab-separated row per estimate with no header. Columns are receipt time in UTC microseconds, exclusive expiry in UTC microseconds, exact manifest ID, outcome probability from 0 to 1, source name without spaces and count of independent inputs. Append in strictly increasing receipt order per market. Choose one source per ID or combine upstream. The recorder ignores a partial final line. The C++ `PriceSource` callback also accepts a custom provider for an ID and receipt time.
 
 Verify dates, contract months and resolution rules before adding a new slate to [the collector](../research/references.py). Expired mappings must not roll into another contract automatically.
+
+## Compare against the same opportunities
+
+Run a second simulation with the identical tape, latency, fee schedules and reference file. This control still requires a fresh reference to quote but uses the book microprice for valuation. It separates the effect of changing the fair value from the effect of narrowing coverage. The two strategies can accumulate different inventory or hit risk limits at different times.
+
+```bash
+build/simulate captures/subset captures/control --control captures/fair.tsv
+```
