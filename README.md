@@ -1,25 +1,26 @@
-# Prediction market bot
+# Prediction market strategy engine
 
-Record Kalshi and Polymarket order books, run a virtual market maker and replay the same trades to test different assumptions.
+A C++ and Python engine for testing strategies on Kalshi and Polymarket. Record live order books and trades, replay the same market events under different assumptions, or paper trade against live feeds.
 
-**Paper only.** The Kalshi key signs a market data connection. The bot has no exchange order client and never reads your balance.
+**Paper only.** The recorder uses a read-only Kalshi key for market data. Positions, fills and cash balances exist in the simulator. The engine has no exchange order client.
 
-[Weather holdout](reports/weather) · [Strategy catalog](reports/strategy-sweep) · [Independent test](reports/replication) · [First pilot](reports/2026-12-18)
+## What you can test
 
-## Quick start
+| Question | Where to start |
+| --- | --- |
+| Would a market maker still earn the spread if its quotes arrived 250 ms later? | [Replay a capture](#replay-a-capture) with different entry and cancellation delays. |
+| Does a signal survive fees, available depth and unresolved positions? | [Strategy research](research/edge) covers order flow, favorites, related contracts and cross-venue price gaps. See the [reproduction guide](reports/strategy-sweep/reproduce.md). |
+| Does an outside forecast improve on the market price? | Compare [timestamped estimates](docs/references.md) against the order book or inspect the [weather backtest](reports/weather) on resolved markets. |
 
-Use C++20, CMake, zlib, nlohmann-json, OpenSSL 3, libcurl 8.16+ with WSS and [uv](https://docs.astral.sh/uv/). See [setup](docs/setup.md) for Ubuntu dependencies and offline builds.
+The [C++ portfolio engine](src/pilot.cpp) runs both live paper sessions and offline replays. It estimates how much displayed size is ahead of each virtual quote, uses trades to reduce that queue, and tracks fees, inventory limits and a loss stop. The default policy estimates fair value from the best bid and ask and their relative sizes, then adjusts for inventory.
 
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j2
-ctest --test-dir build --output-on-failure
-uv sync --project research --frozen
-```
+The [Python research tools](research) build market lists, compare strategies and evaluate forecasts on held-out data. Some historical studies have only minute prices. Those studies can measure forecast error and estimate returns at quoted prices, but they cannot establish how many contracts would have filled.
 
 ## Run a paper session
 
-Set `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY` through a secret manager. These commands select the day’s markets and run for 30 minutes. Use a new output directory for each run.
+Follow the [build instructions](docs/setup.md) for C++20, CMake, a WebSocket-enabled libcurl and Python 3.11+ with [uv](https://docs.astral.sh/uv/). For replay alone, configure CMake with `-DBUILD_RECORDER=OFF` and skip to the next section if you already have a capture.
+
+For live data, supply `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY` through a secret manager. From the repository root, create a market list and record 30 minutes of activity.
 
 ```bash
 mkdir -p captures
@@ -27,21 +28,25 @@ uv run --project research --frozen research/universe.py captures/day.jsonl
 research/.venv/bin/python research/session.py build/record captures/day.jsonl captures/run 1800
 ```
 
-Watch `captures/run/health.tsv` for data gaps, disk space and paper P&L. Create `captures/run/KILL` to stop quoting while recording continues.
+Use a fresh output directory for every run. Watch `captures/run/health.tsv` for feed gaps. To halt virtual quoting while the recording continues, create `captures/run/KILL`. The wrapper checks public results for open positions. Unresolved positions remain in the reported equity at their marked value.
 
-## Analyze and replay
+## Replay a capture
+
+The commands below use the recording from the previous step. Full order-book recordings stay local. The [reports](reports) contain results and selected data extracts.
 
 ```bash
+build/simulate captures/run captures/baseline
+uv run --project research --frozen research/sweep.py build/simulate captures/run captures/grid \
+  --latency-ms 250 500 --edge-c 0.25 0.50 --skew-c 0.2
 uv run --project research --frozen research/analysis.py captures/run captures/results
-build/simulate captures/run captures/replay
-uv run --project research --frozen research/sweep.py build/simulate captures/run captures/grid
 ```
 
-Start with `summary.json`, `paper.png` and `candidates.tsv` in the results folder. The ranking estimates how prices moved after trades. Only the simulated fills count toward paper P&L.
+- **Baseline** writes simulated fills and per-market statistics to `captures/baseline/`.
+- **Sweep** compares four combinations of delay and minimum expected margin, holding the inventory adjustment fixed. Read `captures/grid/results.tsv`.
+- **Analysis** summarizes the original paper session in `captures/results/summary.json` and `paper.png`. The candidate rankings measure price behavior. A high rank does not imply a profitable fill.
 
-## Project layout
+## Results so far
 
-- [src](src) contains the C++ recorder, order books, quote strategy, portfolio limits and replay engine.
-- [research](research) contains Python market discovery, reference pricing, analysis and parameter sweeps.
-- [tests](tests) covers the native code. Python tests live alongside the research scripts.
-- [reports](reports) contains recorded findings. See [methods](docs/methods.md) for assumptions and [external pricing](docs/references.md) for the optional strategy.
+In the [independent paper test](reports/replication), the selective quoting policy produced 348 simulated fills and lost $5.39 after fees and verified payouts. Eighteen markets still had open positions. The [broader strategy sweep](reports/strategy-sweep) found no repeatable edge after costs.
+
+See [how fills, risk limits and settlement work](docs/methods.md) before interpreting a backtest. Hidden liquidity, missed trades and the market impact of a real order can all change the result.
