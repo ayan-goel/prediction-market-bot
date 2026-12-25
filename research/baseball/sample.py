@@ -9,7 +9,7 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
-from baseball.archive import EASTERN, SERIES, download, event_key
+from baseball.archive import EASTERN, SERIES, download, event_key, timestamp
 from weather.markets import quotes
 
 
@@ -34,13 +34,6 @@ class Game:
     @property
     def outcome(self):
         return int(self.home_runs > self.away_runs)
-
-
-def timestamp(value):
-    dt = datetime.fromisoformat(value)
-    if dt.tzinfo is None:
-        raise ValueError("ambiguous timestamp")
-    return dt.timestamp()
 
 
 def rate_at(event, changes, when):

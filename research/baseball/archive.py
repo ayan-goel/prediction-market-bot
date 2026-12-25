@@ -40,8 +40,15 @@ def get_json(session, root, name, url, **params):
         return data
 
 
+def timestamp(value):
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        raise ValueError("ambiguous timestamp")
+    return dt.timestamp()
+
+
 def event_key(game, teams):
-    local = datetime.fromisoformat(game["gameDate"]).astimezone(EASTERN)
+    local = datetime.fromtimestamp(timestamp(game["gameDate"]), EASTERN)
     pair = "".join(teams[game["teams"][side]["team"]["id"]] for side in ("away", "home"))
     return f"{SERIES}-{local:%y%b%d%H%M}{pair}".upper()
 
@@ -77,7 +84,7 @@ def download(root, session=None):
         home = teams[g["teams"]["home"]["team"]["id"]]
         ticker = f"{key}-{home}"
         if ticker in markets:
-            candidates[key] = (ticker, int(datetime.fromisoformat(g["gameDate"]).timestamp()) - 1800)
+            candidates[key] = (ticker, int(timestamp(g["gameDate"])) - 1800)
     keys = sorted(candidates)
     events = {}
     for i in range(0, len(keys), 80):

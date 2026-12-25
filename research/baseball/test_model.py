@@ -65,3 +65,16 @@ def test_sign_and_scale_of_learnt_correction():
     model = fit(rows)
     assert model.predict(rows[1]) > .5 > model.predict(rows[0])
     assert np.isfinite(model.weights).all()
+
+
+def test_duplicate_ticker_cannot_double_count_the_same_contract():
+    with pytest.raises(ValueError):
+        examples([game(0), replace(game(1), ticker="game-0")])
+
+
+def test_both_form_windows_drop_old_results():
+    games = [game(i) for i in range(42)]
+    games[0] = replace(games[0], home_runs=99)
+    games[30] = replace(games[30], home_runs=1)
+    x = examples(games)[-1]
+    assert x.features == pytest.approx((1, 3, -3, .95, 2.9, -2.9))

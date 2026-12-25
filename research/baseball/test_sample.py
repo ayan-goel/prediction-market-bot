@@ -59,3 +59,18 @@ def test_fee_changes_and_event_overrides():
     assert rate_at(dict(fee_multiplier_override=1), changes, when) == .07
     with pytest.raises(ValueError):
         rate_at(dict(fee_type_override="unknown"), changes, when)
+
+
+def test_mistimed_candle_is_not_substituted():
+    inputs = fixture()
+    next(iter(inputs[-1].values()))["candlesticks"][0]["end_period_ts"] += 60
+    row, = build(*inputs)[0]
+    assert row.bid is None and row.ask is None
+    assert row.next_ask == .48
+
+
+def test_timestamp_must_have_an_offset():
+    inputs = fixture()
+    inputs[0][0]["gameDate"] = "2026-08-24T21:40:00"
+    with pytest.raises(ValueError, match="ambiguous timestamp"):
+        build(*inputs)

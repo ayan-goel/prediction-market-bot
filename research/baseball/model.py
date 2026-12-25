@@ -51,11 +51,13 @@ def form(prior, team, current):
 def examples(games):
     history = defaultdict(list)
     rows = []
-    seen = set()
+    ids, tickers = set(), set()
     for g in sorted(games, key=lambda x: (x.decision, x.ticker)):
-        if g.game_id in seen or not g.decision + 60 < g.first_pitch < g.settlement:
+        if (g.game_id in ids or g.ticker in tickers
+                or not g.decision + 60 < g.first_pitch < g.settlement):
             raise ValueError("duplicate or mistimed game")
-        seen.add(g.game_id)
+        ids.add(g.game_id)
+        tickers.add(g.ticker)
         if quoted(g.bid, g.ask):
             home = form(history[g.home], g.home, g)
             away = form(history[g.away], g.away, g)
