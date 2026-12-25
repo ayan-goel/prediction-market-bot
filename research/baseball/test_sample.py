@@ -74,3 +74,13 @@ def test_timestamp_must_have_an_offset():
     inputs[0][0]["gameDate"] = "2026-08-24T21:40:00"
     with pytest.raises(ValueError, match="ambiguous timestamp"):
         build(*inputs)
+
+
+def test_missing_price_roundtrips_without_trailing_delimiters(tmp_path):
+    from baseball.sample import read_games, write_games
+
+    rows, _ = build(*fixture())
+    path = tmp_path / "games.tsv"
+    write_games(path, rows)
+    assert list(read_games(path)) == rows
+    assert path.read_text().endswith("NA\n")

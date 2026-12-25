@@ -10,11 +10,21 @@ A C++ and Python engine for testing strategies on Kalshi and Polymarket. Record 
 | --- | --- |
 | Would a market maker still earn the spread if its quotes arrived 250 ms later? | [Replay a capture](#replay-a-capture) with different entry and cancellation delays. |
 | Does a signal survive fees, available depth and unresolved positions? | [Strategy research](research/edge) covers order flow, favorites, related contracts and cross-venue price gaps. See the [reproduction guide](reports/strategy-sweep/reproduce.md). |
-| Does an outside forecast improve on the market price? | Compare [timestamped estimates](docs/references.md) against the order book or inspect the [weather backtest](reports/weather) on resolved markets. |
+| Does an outside forecast improve on the market price? | Compare [timestamped estimates](docs/references.md) against the order book or run the [MLB](reports/baseball) and [weather](reports/weather) backtests on resolved markets. |
 
 The [C++ portfolio engine](src/pilot.cpp) runs both live paper sessions and offline replays. It estimates how much displayed size is ahead of each virtual quote, uses trades to reduce that queue, and tracks fees, inventory limits and a loss stop. The default policy estimates fair value from the best bid and ask and their relative sizes, then adjusts for inventory.
 
 The [Python research tools](research) build market lists, compare strategies and evaluate forecasts on held-out data. Some historical studies have only minute prices. Those studies can measure forecast error and estimate returns at quoted prices, but they cannot establish how many contracts would have filled.
+
+## Try an offline backtest
+
+With [uv](https://docs.astral.sh/uv/) and Python 3.11+, refit the MLB model and score the held-out games using the data included in the repository. This example needs no exchange keys or C++ build.
+
+```bash
+(cd research && uv run --frozen python -m baseball.evaluate ../reports/baseball/games.tsv ../captures/mlb-replay)
+```
+
+Compare the forecasts and simulated returns in `captures/mlb-replay/` with the [published results](reports/baseball). On 747 held-out games, the model slightly underperformed Kalshi’s midpoint and lost $20.74 after fees.
 
 ## Run a paper session
 

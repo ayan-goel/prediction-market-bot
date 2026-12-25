@@ -99,13 +99,23 @@ def build(games, teams, markets, events, fees, candles):
     return sorted(rows, key=lambda r: (r.decision, r.ticker)), excluded
 
 
+def write_games(path, games):
+    if not games:
+        raise ValueError("empty sample")
+    with path.open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=asdict(games[0]), delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for game in games:
+            writer.writerow({k: "NA" if v is None else v for k, v in asdict(game).items()})
+
+
 def read_games(path):
     with path.open(newline="") as file:
         for row in csv.DictReader(file, delimiter="\t"):
             for key in ("game_id", "decision", "first_pitch", "settlement", "home_runs", "away_runs"):
                 row[key] = int(row[key])
             for key in ("bid", "ask", "next_bid", "next_ask", "rate"):
-                row[key] = float(row[key]) if row[key] else None
+                row[key] = float(row[key]) if row[key] != "NA" else None
             yield Game(**row)
 
 
@@ -115,10 +125,5 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     games, counts = build(*download(args.cache))
-    if not games:
-        raise ValueError("empty sample")
-    with args.output.open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=asdict(games[0]), delimiter="\t", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(map(asdict, games))
+    write_games(args.output, games)
     print(len(games), "verified games. Excluded", dict(counts))
