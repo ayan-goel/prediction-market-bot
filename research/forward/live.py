@@ -12,7 +12,6 @@ import os
 from pathlib import Path
 from statistics import NormalDist
 import time
-from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -138,3 +137,186 @@ def book(raw):
     if not (0 < bid < ask < 1 and size > 0 and depth > 0 and size.is_finite() and depth.is_finite()):
         return None
     return dict(bid=float(bid), ask=float(ask), bid_size=float(size), ask_size=float(depth))
+
+
+def choose(quotes, now):
+    # Limit exposure to one contract per city-day. Two displayed units leave
+    # one unit of depth as a buffer, and the 3-cent hurdle is after fees.
+    best, edge = None, Decimal(".03")
+    for q in quotes:
+        if not 0 <= now - q["received"] <= 60:
+            continue
+        p = Decimal(str(q["probability"]))
+        for side, prob, price, size in (
+            ("yes", p, Decimal(str(q["ask"])), q["ask_size"]),
+            ("no", 1-p, 1-Decimal(str(q["bid"])), q["bid_size"]),
+        ):
+            fee = (Decimal(".07") * price * (1-price)).quantize(Decimal(".0001"), ROUND_CEILING)
+            if size >= 2 and prob - price - fee > edge:
+                edge = prob - price - fee
+                best = dict(ticker=q["ticker"], side=side, price=float(price), fee=float(fee))
+    return best
+
+
+def fill(order, later, delay):
+    if not later or not 5 <= delay <= 90:
+        return False
+    if order["side"] == "yes":
+        return later["ask_size"] >= 2 and later["ask"] <= order["price"]
+    return later["bid_size"] >= 2 and 1 - Decimal(str(later["bid"])) <= Decimal(str(order["price"]))
+
+
+def payout(ticker, m, recorded, now):
+    outcome = {"yes": 1, "no": 0}.get(m["result"])
+    if (m["ticker"] == ticker and m["status"] == "finalized" and outcome is not None
+            and Decimal(m["settlement_value_dollars"]) == outcome
+            and recorded < stamp(m["settlement_ts"]) <= now):
+        return outcome
+
+
+def get(url, *, live_book=False):
+    # Both hosts expose public data. Do not read keys or inherit authenticated sessions.
+    request = Request(url, headers={"User-Agent": "prediction-market-bot/1 (github.com/ayan-goel/prediction-market-bot)",
+                                    "Cache-Control": "no-cache"})
+    with urlopen(request, timeout=12) as response:
+        data = json.load(response)
+        now = time.time()
+        if live_book and abs(now - parsedate_to_datetime(response.headers["Date"]).timestamp()) > 5:
+            raise ValueError("stale order book response")
+    return data, now
+
+
+def depth(ticker):
+    data, received = get(f"{API}/markets/{ticker}/orderbook?depth=1", live_book=True)
+    current = book(data["orderbook_fp"])
+    return dict(current, received=received) if current else None
+
+
+def forecast(series, day, key, data):
+    station, zone, grid = SITES[series]
+    e = data["event"]
+    if (e["event_ticker"] != key or e["series_ticker"] != series or not e["mutually_exclusive"]
+            or e.get("fee_type_override") is not None or e.get("fee_multiplier_override") is not None):
+        raise ValueError("unexpected event terms")
+    info = get(f"{API}/series/{series}")[0]["series"]
+    if info["ticker"] != series or info["fee_type"] != "quadratic" or info["fee_multiplier"] != 1:
+        raise ValueError("review taker fee")
+    source = f"https://api.weather.gov/gridpoints/{grid}/forecast/hourly"
+    raw, received = get(source)
+    center, issued = high(raw, day, zone, received)
+    quotes = []
+    for m in sorted(data["markets"], key=lambda r: r["ticker"]):
+        p = predict(m, key, day, station, center, time.time())
+        if p is None:
+            continue
+        q = depth(m["ticker"])
+        if q:
+            quotes.append(dict(q, ticker=m["ticker"], probability=p, volume=m["volume_24h_fp"],
+                               rule=m["rules_primary"], close=stamp(m["close_time"])))
+    if not quotes or datetime.now(ZoneInfo("America/" + zone)).date() >= day:
+        return None
+    return dict(event=key, model=MODEL, source=source, issued=issued, received=received,
+                high_f=center, quotes=quotes, order=choose(quotes, time.time()))
+
+
+def execute(journal, row):
+    d, at = row["data"], row["recorded"]
+    order = d["order"]
+    if not order:
+        return
+    # Never retry an unfavorable snapshot. A restart outside the original
+    # window records a missed opportunity instead of inventing a late fill.
+    later = None
+    if 0 <= time.time() - at < 90:
+        time.sleep(max(0, at + 5.1 - time.time()))
+        try:
+            later = depth(order["ticker"])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print("depth unavailable", order["ticker"], type(exc).__name__, flush=True)
+    delay = time.time() - at
+    journal.append("execution", dict(event=d["event"], later=later,
+                                     delay=delay, filled=fill(order, later, delay)))
+
+
+def score(d, outcomes, filled):
+    scores = []
+    for q in d["quotes"]:
+        y = outcomes[q["ticker"]]
+        mid = (q["bid"] + q["ask"]) / 2
+        scores.append(dict(ticker=q["ticker"], outcome=y, model_brier=(q["probability"]-y)**2,
+                           market_brier=(mid-y)**2))
+    net = 0
+    if filled:
+        order = d["order"]
+        won = outcomes[order["ticker"]] == (order["side"] == "yes")
+        net = round(int(won) - order["price"] - order["fee"], 4)
+    return dict(event=d["event"], scores=scores, filled=filled, net=net)
+
+
+def settle(journal, row, filled):
+    d = row["data"]
+    if time.time() <= max(q["close"] for q in d["quotes"]):
+        return
+    data, received = get(f'{API}/events/{d["event"]}')
+    markets = {m["ticker"]: m for m in data["markets"]}
+    outcomes = {}
+    evidence = {}
+    for q in d["quotes"]:
+        ticker = q["ticker"]
+        m = markets[ticker]
+        y = payout(ticker, m, row["recorded"], received)
+        if y is None:
+            return
+        outcomes[ticker] = y
+        evidence[ticker] = m["settlement_ts"]
+    journal.append("score", dict(score(d, outcomes, filled), settlements=evidence, received=received))
+
+
+def cycle(journal):
+    pending = {r["data"]["event"]: r for r in journal.rows if r["kind"] == "forecast"}
+    executions = {r["data"]["event"]: r["data"]["filled"] for r in journal.rows
+                  if r["kind"] == "execution"}
+    done = {r["data"]["event"] for r in journal.rows if r["kind"] == "score"}
+    for key, row in pending.items():
+        if key in done:
+            continue
+        if row["data"]["order"] and key not in executions:
+            execute(journal, row)
+            continue
+        try:
+            settle(journal, row, executions.get(key, False))
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            print("settlement unavailable", key, type(exc).__name__, flush=True)
+    for series, (_, zone, _) in SITES.items():
+        local = datetime.now(ZoneInfo("America/" + zone))
+        if local.hour < 10:
+            continue
+        day = local.date() + timedelta(days=1)
+        key = f"{series}-{day:%y%b%d}".upper()
+        if key in pending:
+            continue
+        try:
+            data, _ = get(f"{API}/events/{key}")
+            d = forecast(series, day, key, data)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            print("forecast unavailable", key, str(exc)[:120], flush=True)
+            continue
+        if d:
+            row = journal.append("forecast", d)
+            print(key, len(d["quotes"]), "forecasts", journal.tip, flush=True)
+            execute(journal, row)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("journal", type=Path)
+    parser.add_argument("--loop", action="store_true", help="Check every 30 minutes while awake")
+    args = parser.parse_args()
+    args.journal.parent.mkdir(parents=True, exist_ok=True)
+    while True:
+        with Journal(args.journal) as tape:
+            cycle(tape)
+            print("journal", len(tape.rows), tape.tip, flush=True)
+        if not args.loop:
+            break
+        time.sleep(1800)
