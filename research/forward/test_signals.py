@@ -55,3 +55,15 @@ def test_starter_status_changes_projection():
 def test_song_title_matching_keeps_distinct_titles():
     assert s.title("Last Christmas (Single Version)") == s.title("Last Christmas")
     assert s.title("Last Christmas") != s.title("Christmas")
+
+
+def test_irrelevant_older_bls_gap_does_not_drop_current_release():
+    rows = [dict(year="2026", period=f"M{i:02}", value="100") for i in range(12, 0, -1)]
+    rows += [dict(year="2025", period="M12", value="100"), dict(year="2025", period="M11", value="-")]
+    doc = dict(status="REQUEST_SUCCEEDED", Results={"series":[dict(seriesID="CUSR0000SA0", data=rows)]})
+    assert len(s.bls(doc, "KXCPI")["changes"]) == 12
+
+
+def test_hourly_gap_is_not_a_multi_hour_return():
+    rows = [[NOW-3600*i, 0, 0, 0, 100 if i < 50 else 200] for i in range(180) if i != 50]
+    assert s.volatility(rows, NOW) == 0

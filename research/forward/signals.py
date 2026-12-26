@@ -15,8 +15,9 @@ def bls(doc, series):
     row, = doc["Results"]["series"]
     if doc["status"] != "REQUEST_SUCCEEDED" or row["seriesID"] != BLS[series]:
         raise ValueError("wrong BLS series")
+    months = [x for x in row["data"] if x["period"] != "M13"][:13]
     points = [(date(int(x["year"]), int(x["period"][1:]), 1), float(x["value"]))
-              for x in row["data"] if x["period"] != "M13"][:13]
+              for x in months]
     if len(points) < 10:
         raise ValueError("short BLS history")
     changes = []
@@ -43,10 +44,13 @@ def economic(model, event, cut):
 def volatility(rows, now):
     end = int(now // 3600) * 3600
     prices = {r[0]: r[4] for r in rows if r[0] < end}
-    hours = list(range(end-168*3600, end, 3600))
-    if any(t not in prices or not prices[t] > 0 for t in hours):
-        raise ValueError("incomplete hourly candles")
-    return stdev(math.log(prices[t]/prices[t-3600]) for t in hours[1:])
+    # Exchange downtime can leave holes. Never treat the whole gap as an
+    # hourly return. Use the latest 167 adjacent pairs within two weeks.
+    hours = [t for t in sorted(prices, reverse=True) if t-3600 in prices
+             and t >= end-335*3600][:167]
+    if len(hours) < 167 or hours[0] != end-3600:
+        raise ValueError("insufficient recent hourly returns")
+    return stdev(math.log(prices[t]/prices[t-3600]) for t in hours)
 
 
 def crypto(spot, sigma, hours, target):
