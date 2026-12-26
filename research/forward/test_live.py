@@ -131,3 +131,24 @@ def test_no_trade_is_still_scored_and_no_side_payout():
     assert live.score(d, outcomes, True)["net"] == .2272
     r = live.score(d, outcomes, False)
     assert r["net"] == 0 and r["scores"][0]["model_brier"] == pytest.approx(.01)
+
+
+def test_first_live_batch_is_reproducible(tmp_path):
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[2] / "reports/forward/2026-12-25.jsonl"
+    path = tmp_path / "snapshot.jsonl"
+    path.write_bytes(source.read_bytes())
+    with live.Journal(path) as journal:
+        assert len(journal.rows) == 14
+        events = set()
+        for decision, check in zip(journal.rows[::2], journal.rows[1::2], strict=True):
+            d, x = decision["data"], check["data"]
+            assert d["event"] == x["event"] and d["event"] not in events
+            events.add(d["event"])
+            assert live.choose(d["quotes"], decision["recorded"]) == d["order"]
+            for q in d["quotes"]:
+                assert d["issued"] <= d["received"] <= q["received"] <= decision["recorded"] < q["close"]
+                assert 0 <= float(q["volume"]) <= 1000 and 0 < q["bid"] < q["ask"] < 1
+            assert x["later"]["received"] >= decision["recorded"] + 5
+            assert live.fill(d["order"], x["later"], x["delay"]) == x["filled"]

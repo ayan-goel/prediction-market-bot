@@ -16,6 +16,10 @@ The [C++ portfolio engine](src/pilot.cpp) runs both live paper sessions and offl
 
 The [Python research tools](research) build market lists, compare strategies and evaluate forecasts on held-out data. Some historical studies have only minute prices. Those studies can measure forecast error and estimate returns at quoted prices, but they cannot establish how many contracts would have filled.
 
+## Follow the live forecast test
+
+The [forward test](reports/forward) logs forecasts before settlement, together with the price and available size at the time. Its first batch covers 18 quiet Kalshi weather contracts in seven cities. Each simulated entry requires a second book check after a delay. The collector uses public data and runs independently of the C++ market maker.
+
 ## Try an offline backtest
 
 With [uv](https://docs.astral.sh/uv/) and Python 3.11+, refit the MLB model and score the held-out games using the data included in the repository. This example needs no exchange keys or C++ build.
