@@ -140,7 +140,7 @@ def book(raw):
 
 
 def choose(quotes, now):
-    # Limit exposure to one contract per city-day. Two displayed units leave
+    # Limit exposure to one contract per event. Two displayed units leave
     # one unit of depth as a buffer, and the 3-cent hurdle is after fees.
     best, edge = None, Decimal(".03")
     for q in quotes:
@@ -175,7 +175,10 @@ def payout(ticker, m, recorded, now):
 
 
 def get(url, *, live_book=False):
-    # Both hosts expose public data. Do not read keys or inherit authenticated sessions.
+    # Public data only. Throttle serial Kalshi calls across discovery, settlement
+    # and depth checks so a burst of quiet strikes does not starve later events.
+    if url.startswith(API + "/"):
+        time.sleep(.22)
     request = Request(url, headers={"User-Agent": "prediction-market-bot/1 (github.com/ayan-goel/prediction-market-bot)",
                                     "Cache-Control": "no-cache"})
     with urlopen(request, timeout=12) as response:
@@ -272,7 +275,7 @@ def settle(journal, row, filled):
     journal.append("score", dict(score(d, outcomes, filled), settlements=evidence, received=received))
 
 
-def cycle(journal):
+def cycle(journal, all_feeds=False):
     pending = {r["data"]["event"]: r for r in journal.rows if r["kind"] == "forecast"}
     executions = {r["data"]["event"]: r["data"]["filled"] for r in journal.rows
                   if r["kind"] == "execution"}
@@ -287,6 +290,11 @@ def cycle(journal):
             settle(journal, row, executions.get(key, False))
         except (OSError, KeyError, TypeError, ValueError) as exc:
             print("settlement unavailable", key, type(exc).__name__, flush=True)
+    def publish(d):
+        row = journal.append("forecast", d)
+        print(d["event"], len(d["quotes"]), "forecasts", journal.tip, flush=True)
+        execute(journal, row)
+
     for series, (_, zone, _) in SITES.items():
         local = datetime.now(ZoneInfo("America/" + zone))
         if local.hour < 10:
@@ -302,20 +310,25 @@ def cycle(journal):
             print("forecast unavailable", key, str(exc)[:120], flush=True)
             continue
         if d:
-            row = journal.append("forecast", d)
-            print(key, len(d["quotes"]), "forecasts", journal.tip, flush=True)
-            execute(journal, row)
+            publish(d)
+    if all_feeds:
+        if __package__:
+            from . import feeds
+        else:
+            import feeds
+        feeds.collect(journal, publish)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("journal", type=Path)
     parser.add_argument("--loop", action="store_true", help="Check every 30 minutes while awake")
+    parser.add_argument("--all-feeds", action="store_true", help="Include non-weather sources")
     args = parser.parse_args()
     args.journal.parent.mkdir(parents=True, exist_ok=True)
     while True:
         with Journal(args.journal) as tape:
-            cycle(tape)
+            cycle(tape, args.all_feeds)
             print("journal", len(tape.rows), tape.tip, flush=True)
         if not args.loop:
             break
