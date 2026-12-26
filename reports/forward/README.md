@@ -2,6 +2,8 @@
 
 This experiment starts with tomorrow’s high temperature in seven US cities. The question is whether an outside forecast beats Kalshi’s midpoint on quiet contracts, and whether any improvement survives the spread, fees and limited depth. Forecasts are recorded before the answers are known. No historical backfill is allowed.
 
+The live test now also covers sports, news, politics, economics, entertainment, crypto and earthquakes. See the [sources and category scoring guide](sources.md). The first weather snapshot below remains fixed.
+
 ## First batch
 
 The [December 25 journal](2026-12-25.jsonl) captures 18 forecasts for December 26 across seven city events. All seven one-contract entries passed the delayed depth check. Total simulated cost including fees was $1.7944. All outcomes were pending when this snapshot was saved. It contains no evidence of profitability.
@@ -13,12 +15,12 @@ The last line’s SHA-256 digest, including the newline, is `c7d880165777160ef23
 Run from the repository root on Linux or macOS with Python 3.11 or newer. The [collector](../../research/forward/live.py) uses the standard library and public GET requests. It needs no subscription, GPU, exchange credentials or model API.
 
 ```bash
-python3 research/forward/live.py captures/forward/forecasts.jsonl --loop
+python3 research/forward/live.py captures/forward/forecasts.jsonl --all-feeds --loop
 ```
 
-Omit `--loop` for one pass. Keep the same journal across restarts. Use a single writer. The process checks every 30 minutes while the host is awake and connected. It cannot recreate a missed observation. A durable disk and an always-on host are necessary for continuous coverage. Interrupting it leaves the journal in place.
+Omit `--loop` for one pass, or `--all-feeds` for weather-only discovery. Keep the same journal across restarts. Use a single writer. The process checks every 30 minutes while the host is awake and connected. It cannot recreate a missed observation. A durable disk and an always-on host are necessary for continuous coverage. Interrupting it leaves the journal in place.
 
-## What counts
+## Weather rules and shared execution checks
 
 1. **Sample.** Starting at 10 a.m. local time, take the first qualifying batch for tomorrow in Chicago, New York, Philadelphia, Miami, Austin, Denver and Los Angeles. Require an active, unresolved binary contract with at most 1,000 contracts traded in the previous 24 hours and a two-sided, uncrossed book. Skip mismatched city, date, strike, rule or fee terms. Each event contributes at most one batch. One-sided contracts are absent from the comparison.
 2. **Forecast.** Read the [NWS hourly forecast](https://www.weather.gov/documentation/services-web-api) for each station’s grid cell. Require every hour of the target local day and a forecast update within the past 12 hours. Center a normal distribution on the highest hourly temperature and fix its standard deviation at 3°F. Integrate the probability of the contract’s integer temperature range. This is an uncalibrated baseline. The Weather Company determines settlement under these rules, so its measured maximum can differ from the NWS forecast target.

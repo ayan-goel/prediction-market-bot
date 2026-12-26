@@ -18,7 +18,7 @@ The [Python research tools](research) build market lists, compare strategies and
 
 ## Follow the live forecast test
 
-The [forward test](reports/forward) logs forecasts before settlement, together with the price and available size at the time. Its first batch covers 18 quiet Kalshi weather contracts in seven cities. Each simulated entry requires a second book check after a delay. The collector uses public data and runs independently of the C++ market maker.
+The [forward test](reports/forward) logs forecasts before settlement, together with the price and available size at the time. It covers quiet contracts in [weather, sports, economics, news, politics, entertainment, crypto and earthquakes](reports/forward/sources.md). Each simulated entry requires a second book check after a delay. The collector uses public data and runs independently of the C++ market maker.
 
 ## Try an offline backtest
 
