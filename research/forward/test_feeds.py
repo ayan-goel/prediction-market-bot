@@ -1,4 +1,3 @@
-from datetime import date
 import pytest
 
 from forward import feeds as f
@@ -74,3 +73,46 @@ def test_one_record_per_event_on_restart_and_category_summary(tmp_path, monkeypa
         assert totals["sports"]["market_brier"] == .5625
         assert totals["sports"]["scored"] == 1
         assert totals["weather"]["scored"] == 0
+
+
+def test_public_input_precedes_quote_and_execution(monkeypatch):
+    series, key = "KXPAYROLLS", "KXPAYROLLS-26DEC"
+    market = dict(event_ticker=key, ticker=key+"-T100000", floor_strike=100000,
+                  strike_type="greater", status="active", market_type="binary", result="",
+                  volume_24h_fp="35", open_time="2026-11-19T15:00:00Z",
+                  close_time="2027-01-08T13:29:00Z", yes_bid_dollars=".10", yes_ask_dollars=".12",
+                  rules_primary="If the increase in total non-farm payroll employment is above 100,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.")
+    event = dict(event_ticker=key,series_ticker=series)
+    rows = [dict(year="2026", period=f"M{i:02}", value=str(100000+i*100)) for i in range(11,0,-1)]
+    def api(url):
+        if url.endswith("/events/"+key):
+            return dict(event=event,markets=[market]), NOW
+        if url.endswith("/series/"+series):
+            return dict(series=dict(ticker=series, fee_type="quadratic_with_maker_fees",fee_multiplier=1)), NOW
+        assert url.endswith("CES0000000001")
+        return dict(status="REQUEST_SUCCEEDED", Results={"series":[dict(seriesID="CES0000000001", data=rows)]}), NOW+1
+
+    monkeypatch.setattr(f.live, "get", api)
+    monkeypatch.setattr(f.live.time, "time", lambda: NOW+3)
+    monkeypatch.setattr(f.live, "depth", lambda _: dict(received=NOW+2, bid=.11, ask=.14,
+                                                        bid_size=5, ask_size=8))
+    d = f.prepare(series,key,f.Sources())
+    assert d["category"] == "economics" and max(d["sources"].values()) < d["quotes"][0]["received"]
+    assert d["order"]["price"] == .14
+    assert d["order"]["side"] == "yes"
+
+
+def test_news_overlaps_change_forecast_without_changing_the_market():
+    m = dict(event_ticker="KXNYTHEAD-26DEC", floor_strike=2, strike_type="greater_or_equal",
+             rules_primary="If the number of New York Times front page banner headlines is at least 2 in Dec 2026, then the market resolves to Yes.")
+    assert f.headlines(m, "KXNYTHEAD", dict(share=.6), NOW, .3) > .3
+    assert f.headlines(m, "KXNYTHEAD", dict(share=.1), NOW, .3) < .3
+
+
+def test_entertainment_excludes_unmatched_title_and_date():
+    m = dict(event_ticker="KXTOPSONG-27JAN09", yes_sub_title="Fiction",
+             rules_primary="If Fiction is #1 on the Billboard Hot 100  chart for the Week of Jan 9, 2027, then the market resolves to Yes.")
+    model = dict(ranks={"fiction":1},normalizer=5)
+    assert f.chart(m, model) == .2
+    assert f.chart(m | dict(event_ticker="KXTOPSONG-27JAN02"), model) is None
+    assert f.chart(m, model | dict(ranks={})) is None
