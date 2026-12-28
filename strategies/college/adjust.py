@@ -36,7 +36,9 @@ def run(root,out):
             if g["day"] < f"{year+1}-01-15":
                 continue
             odds = json.loads((root/f"close-{g['id']}.json").read_bytes())
-            opening,close = closing(odds,"open"),closing(odds)
+            # The ESPN archive switched pregame providers between seasons.
+            provider = "58" if year == 2024 else "100"
+            opening,close = closing(odds,"open",provider),closing(odds,"close",provider)
             if opening and close:
                 yield dict(day=g["day"],id=g["id"],opening=opening,close=close,
                            fitted=predict(g["x"],weights),y=int(g["margin"]>0))

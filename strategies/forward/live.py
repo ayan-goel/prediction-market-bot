@@ -282,7 +282,7 @@ def settle(journal, row, filled):
     journal.append("score", dict(score(d, outcomes, filled), settlements=evidence, received=received))
 
 
-def cycle(journal, all_feeds=False, pause_weak=False):
+def cycle(journal, all_feeds=False, pause_weak=False, studies=False):
     deadline.check()
     pending = {r["data"]["event"]: r for r in journal.rows if r["kind"] == "forecast"}
     executions = {r["data"]["event"]: r["data"]["filled"] for r in journal.rows
@@ -325,6 +325,16 @@ def cycle(journal, all_feeds=False, pause_weak=False):
         else:
             import feeds
         feeds.collect(journal, publish, pause_weak)
+    if studies:
+        from college import watch
+        from slow import paper
+        from forward.feeds import ERRORS
+        for fn, args in ((paper.run, (journal,)), (watch.run, (journal,publish))):
+            deadline.check()
+            try:
+                fn(*args)
+            except ERRORS as exc:
+                print(fn.__module__, "unavailable", type(exc).__name__, str(exc)[:120], flush=True)
 
 
 if __name__ == "__main__":
@@ -333,6 +343,7 @@ if __name__ == "__main__":
     parser.add_argument("--loop", action="store_true", help="Check every 30 minutes while awake")
     parser.add_argument("--all-feeds", action="store_true", help="Include non-weather sources")
     parser.add_argument("--pause-weak", action="store_true", help="Settle existing weather and crypto only")
+    parser.add_argument("--studies", action="store_true", help="Include passive quotes and college models")
     args = parser.parse_args()
     deadline.arm()
     args.journal.parent.mkdir(parents=True, exist_ok=True)
@@ -345,7 +356,7 @@ if __name__ == "__main__":
     while True:
         deadline.check()
         with Journal(args.journal) as tape:
-            cycle(tape, args.all_feeds, args.pause_weak)
+            cycle(tape, args.all_feeds, args.pause_weak, args.studies)
             print("journal", len(tape.rows), tape.tip, flush=True)
         if not args.loop:
             break
