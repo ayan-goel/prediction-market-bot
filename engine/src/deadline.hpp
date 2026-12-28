@@ -6,7 +6,7 @@
 
 namespace pm {
 inline constexpr long long stop_epoch =
-#include "../research/forward/stop_epoch.txt"
+#include "../../strategies/forward/stop_epoch.txt"
 ;
 
 // Wall-clock checks cover laptop resume. A real-time alarm also interrupts
