@@ -1,3 +1,4 @@
+#include "deadline.hpp"
 #include "archive.hpp"
 #include "outcomes.hpp"
 #include "sign.hpp"
@@ -197,6 +198,7 @@ struct Capture {
         auto deadline = origin + std::chrono::seconds(duration);
         auto check = Clock::now();
         while (!stopping && !failed && Clock::now() < deadline) {
+            pm::check_deadline();
             if (Clock::now() >= check) {
                 {
                     std::lock_guard guard(lock);
@@ -242,6 +244,7 @@ struct Capture {
 };
 } // namespace
 int main(int argc, char **argv) try {
+    pm::arm_deadline();
     Controls controls;
     if (argc >= 6 && std::string_view(argv[argc - 2]) == "--policy") {
         controls.policy = policy(argv[argc - 1]);

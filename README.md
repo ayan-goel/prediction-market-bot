@@ -4,6 +4,8 @@ A C++ and Python engine for testing strategies on Kalshi and Polymarket. Record 
 
 **Paper only.** The recorder uses a read-only Kalshi key for market data. Positions, fills and cash balances exist in the simulator. The engine has no exchange order client.
 
+**Hard stop.** All project work and live collection stop at 11:59 p.m. Eastern on January 24, 2027 (04:59 UTC on January 25). [stop_epoch.txt](research/forward/stop_epoch.txt) is the single Unix timestamp for Python and C++. Do not extend it without explicit clearance. Any authorized change requires rebuilding native recorders and redeploying all service copies. The archive is retained.
+
 ## What you can test
 
 | Question | Where to start |

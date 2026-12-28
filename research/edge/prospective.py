@@ -116,6 +116,8 @@ def collect(path, first, intervals):
 
 
 if __name__ == "__main__":
+    from forward.deadline import arm
+    arm()
     p = argparse.ArgumentParser()
     p.add_argument("path", type=Path)
     p.add_argument("first", type=int)

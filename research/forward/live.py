@@ -15,6 +15,11 @@ import time
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from . import deadline
+else:
+    import deadline
+
 API = "https://external-api.kalshi.com/trade-api/v2"
 MODEL = "nws-hourly-high-v1"
 # NWS grid cells returned by /points at the stations in weather/forecasts.py.
@@ -59,6 +64,7 @@ class Journal:
         return self
 
     def append(self, kind, payload):
+        deadline.check()
         row = dict(kind=kind, recorded=time.time(), previous=self.tip, data=payload)
         line = encode(row) + "\n"
         self.file.write(line)
@@ -175,6 +181,7 @@ def payout(ticker, m, recorded, now):
 
 
 def get(url, *, live_book=False):
+    deadline.check()
     # Public data only. Throttle serial Kalshi calls across discovery, settlement
     # and depth checks so a burst of quiet strikes does not starve later events.
     if url.startswith(API + "/"):
@@ -275,7 +282,8 @@ def settle(journal, row, filled):
     journal.append("score", dict(score(d, outcomes, filled), settlements=evidence, received=received))
 
 
-def cycle(journal, all_feeds=False):
+def cycle(journal, all_feeds=False, pause_weak=False):
+    deadline.check()
     pending = {r["data"]["event"]: r for r in journal.rows if r["kind"] == "forecast"}
     executions = {r["data"]["event"]: r["data"]["filled"] for r in journal.rows
                   if r["kind"] == "execution"}
@@ -295,7 +303,7 @@ def cycle(journal, all_feeds=False):
         print(d["event"], len(d["quotes"]), "forecasts", journal.tip, flush=True)
         execute(journal, row)
 
-    for series, (_, zone, _) in SITES.items():
+    for series, (_, zone, _) in (() if pause_weak else SITES.items()):
         local = datetime.now(ZoneInfo("America/" + zone))
         if local.hour < 10:
             continue
@@ -316,7 +324,7 @@ def cycle(journal, all_feeds=False):
             from . import feeds
         else:
             import feeds
-        feeds.collect(journal, publish)
+        feeds.collect(journal, publish, pause_weak)
 
 
 if __name__ == "__main__":
@@ -324,11 +332,20 @@ if __name__ == "__main__":
     parser.add_argument("journal", type=Path)
     parser.add_argument("--loop", action="store_true", help="Check every 30 minutes while awake")
     parser.add_argument("--all-feeds", action="store_true", help="Include non-weather sources")
+    parser.add_argument("--pause-weak", action="store_true", help="Settle existing weather and crypto only")
     args = parser.parse_args()
+    deadline.arm()
     args.journal.parent.mkdir(parents=True, exist_ok=True)
+    # Keep a singleton lock during the half-hour sleep as well as active I/O.
+    singleton = args.journal.with_suffix(".lock").open("a")
+    try:
+        fcntl.flock(singleton, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(0)
     while True:
+        deadline.check()
         with Journal(args.journal) as tape:
-            cycle(tape, args.all_feeds)
+            cycle(tape, args.all_feeds, args.pause_weak)
             print("journal", len(tape.rows), tape.tip, flush=True)
         if not args.loop:
             break

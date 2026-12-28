@@ -66,6 +66,8 @@ def run(
 
 
 if __name__ == "__main__":
+    from forward.deadline import arm
+    arm()
     parser = argparse.ArgumentParser()
     parser.add_argument("binary", type=Path)
     parser.add_argument("manifest", type=Path)

@@ -167,6 +167,8 @@ def refresh(path, recent=False):
 
 
 if __name__ == "__main__":
+    from forward.deadline import arm
+    arm()
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
     parser.add_argument("--recent", action="store_true")

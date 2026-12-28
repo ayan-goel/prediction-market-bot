@@ -1,3 +1,4 @@
+#include "deadline.hpp"
 #include "feeds.hpp"
 #include <curl/curl.h>
 #include <future>
@@ -92,6 +93,7 @@ class Client {
         auto ping = Clock::now(), last = ping;
         std::string msg;
         while (Clock::now() < stop) {
+            pm::check_deadline();
             if (Clock::now() - last > 25s)
                 throw TransportError("idle WebSocket");
             if (Clock::now() - ping >= 9s) {
@@ -137,6 +139,7 @@ size_t polymarket(Tape &out, const Labels &markets, Deadline stop) {
         ids.push_back(id);
     size_t books = 0;
     while (Clock::now() < stop) {
+        pm::check_deadline();
         try {
             Client{}.subscribe(out, ids, stop, books);
         } catch (const TransportError &e) {
@@ -154,6 +157,7 @@ size_t sample(Tape &out, const std::vector<std::string> &ids, Deadline stop, Tim
     for (auto &id : ids)
         windows.try_emplace(id, start);
     while (Clock::now() < stop) {
+        pm::check_deadline();
         for (auto &id : ids) {
             if (Clock::now() >= stop)
                 break;
@@ -225,6 +229,7 @@ int run(int argc, char **argv) {
 }
 } // namespace
 int main(int argc, char **argv) {
+    pm::arm_deadline();
     if (curl_global_init(CURL_GLOBAL_DEFAULT) != CURLE_OK)
         return 1;
     int rc = 1;

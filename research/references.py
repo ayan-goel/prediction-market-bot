@@ -231,6 +231,8 @@ def collect(manifest, output, until, days=1):
 
 
 if __name__ == "__main__":
+    from forward.deadline import arm
+    arm()
     parser = argparse.ArgumentParser()
     parser.add_argument("manifest", type=Path)
     parser.add_argument("output", type=Path)

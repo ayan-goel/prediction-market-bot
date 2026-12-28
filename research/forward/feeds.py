@@ -306,11 +306,13 @@ def prepare(series, key, sources):
                 quotes=quotes, order=live.choose(quotes, time.time()))
 
 
-def collect(journal, publish):
+def collect(journal, publish, pause_weak=False):
     seen = {r["data"]["event"] for r in journal.rows if r["kind"] == "forecast"}
     last = {r["data"]["series"]: r["recorded"] for r in journal.rows if r["kind"] == "bls_check"}
     sources = Sources()
     for series in CATEGORIES:
+        if pause_weak and series in COINS:
+            continue
         # The unauthenticated BLS quota is shared. Persist attempted checks so
         # restarts cannot turn an unavailable release into a request storm.
         if series in s.BLS and time.time() - last.get(series, 0) < 21600:
