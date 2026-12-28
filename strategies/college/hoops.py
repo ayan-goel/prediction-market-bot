@@ -74,12 +74,12 @@ def probability(r, g):
     return 1/(1+math.exp(-margin/7))
 
 
-def closing(doc):
+def closing(doc, field="close"):
     # ESPN also returns an in-play provider. Only the pregame close is a benchmark.
     for item in doc["items"]:
         if item["provider"]["id"] == "100":
             try:
-                return odds(*(item[s+"TeamOdds"]["close"]["moneyLine"]["american"]
+                return odds(*(item[s+"TeamOdds"][field]["moneyLine"]["american"]
                               for s in ("home","away")))
             except (KeyError, ValueError, TypeError):
                 return None

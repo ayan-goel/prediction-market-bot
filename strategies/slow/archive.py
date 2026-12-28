@@ -31,7 +31,7 @@ def fixtures(rows):
                    tickers=[key+"-"+s for s in (home,"TIE",away)])
 
 
-def download(root, college=None):
+def download(root, college=None, extended=False):
     root.mkdir(exist_ok=True, parents=True)
     http = requests.Session()
 
@@ -81,8 +81,8 @@ def download(root, college=None):
     for g in games:
         t, key = g["start"]-(86400 if college else 21600), g["key"]
         fetch(key,f"/series/{series}/events/{key}/candlesticks",
-              start_ts=t-600,end_ts=t+3960 if college else g["start"]-60,period_interval=1)
-        if college:
+              start_ts=t-600,end_ts=t+3960 if college and not extended else g["start"]-60,period_interval=1)
+        if college and not extended:
             fetch(key+"-close",f"/series/{series}/events/{key}/candlesticks",
                   start_ts=g["start"]-420,end_ts=g["start"]-60,period_interval=1)
         for ticker in g["tickers"]:
@@ -90,7 +90,7 @@ def download(root, college=None):
             cursor = ""
             for page in range(20):
                 data = fetch(f"{ticker}-{page}","/markets/trades",ticker=ticker,limit=1000,
-                             min_ts=t-3601,max_ts=t+3601,cursor=cursor)
+                             min_ts=t-3601,max_ts=(g["start"]-3500 if extended else t+3601),cursor=cursor)
                 cursor = data.get("cursor")
                 if not cursor:
                     break

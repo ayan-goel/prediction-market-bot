@@ -1,4 +1,4 @@
-from slow.hoops import odds, ratings, probability
+from college.hoops import odds, ratings, probability
 
 
 def test_line_de_vig_and_no_leakage():

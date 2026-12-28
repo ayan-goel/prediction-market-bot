@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from statistics import mean
 import sys
+from longshots.passive import side
 
 
 def timestamp(s):
@@ -61,7 +62,7 @@ def tape(read,ticker,t):
     raise ValueError("missing terminal page")
 
 
-def replay(root):
+def replay(root,hours=None):
     def read(name):
         return json.loads((root/(name+".json")).read_bytes())
 
@@ -77,7 +78,7 @@ def replay(root):
               for e in read(f"events{i}")["events"]}
     for g in games:
         college = "model" in g
-        key,t = g["key"],g["start"]-(86400 if college else 21600)
+        key,t = g["key"],g["start"]-(hours*3600 if hours else (86400 if college else 21600))
         event = events[key]
         ms = {m["ticker"]:m for m in event["markets"]}
         if (not event["mutually_exclusive"] or event.get("fee_type_override")
@@ -100,7 +101,7 @@ def replay(root):
             trades = tape(read,ticker,t)
             before = [v for dt,_,_,v in trades if -3600 < dt <= 0]
             late_bars = candles
-            if college:
+            if college and not hours:
                 last = read(key+"-close")
                 late_bars = last["market_candlesticks"][last["market_tickers"].index(ticker)]
             late = prices(late_bars,g["start"]-60)
@@ -114,7 +115,7 @@ def replay(root):
                 cents = round(limit*100)
                 if abs(cents/100-limit)>1e-8:
                     raise ValueError("subcent market")
-                row[label+"_longshot"] = (ask<=.10 if label=="ask" else bid>=.90)
+                row[label+"_longshot"] = side(bid,ask)==label
                 for ahead in (0,10,100):
                     age = execute(trades,cents,taker,Decimal(ahead))
                     row[f"{label}_{ahead}"] = age
@@ -150,7 +151,8 @@ def describe(rows):
 
 
 if __name__ == "__main__":
-    rows = list(replay(Path(sys.argv[1])))
+    windows = [int(h) for h in sys.argv[3:]] or [None]
+    rows = [row for h in windows for row in replay(Path(sys.argv[1]),h)]
     with Path(sys.argv[2]).open("w") as f:
         w = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         w.writeheader()

@@ -7,13 +7,13 @@ import sys
 import requests
 
 from baseball.archive import get_json
-from slow.hoops import slate, games, CORE
+from college.hoops import slate, games, CORE
 
 
 def download(root):
     session = requests.Session()
     for year in (2024,2025):
-        for i in range(75):
+        for i in range(85):
             day = date(year,11,1)+timedelta(days=i)
             doc = get_json(session,root,str(day),slate(day))
             if day.month != 1 and not (day.month == 12 and 15 <= day.day <= 23):
