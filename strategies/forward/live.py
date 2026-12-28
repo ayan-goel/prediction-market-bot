@@ -328,8 +328,9 @@ def cycle(journal, all_feeds=False, pause_weak=False, studies=False):
     if studies:
         from college import watch
         from slow import paper
+        from rewards import watch as rewards
         from forward.feeds import ERRORS
-        for fn, args in ((paper.run, (journal,)), (watch.run, (journal,publish))):
+        for fn, args in ((paper.run, (journal,)), (watch.run, (journal,publish)), (rewards.run, (journal,))):
             deadline.check()
             try:
                 fn(*args)

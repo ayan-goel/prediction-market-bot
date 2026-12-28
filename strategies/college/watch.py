@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import time
 
+from college import availability
 from college.hoops import NY, ESPN, slate, ratings
 from college.fit import team_form, features, predict, enriched
 from fair import sports
@@ -28,7 +29,9 @@ def rotation(doc, team, now):
                if a.get("stats") and a["stats"][idx].isdigit()}
     starters = [a["athlete"]["id"] for a in box["athletes"] if a.get("starter")]
     plays = [p for p in doc.get("plays",[]) if p.get("wallclock") and live.stamp(p["wallclock"])<=now]
-    return dict(starters=starters,minutes=minutes,play_count=len(plays),
+    names = {a["athlete"]["displayName"]:minutes[a["athlete"]["id"]]
+             for a in box["athletes"] if a["athlete"]["id"] in minutes}
+    return dict(starters=starters,minutes=minutes,player_minutes=names,play_count=len(plays),
                 last_play=max((p["wallclock"] for p in plays),default=None))
 
 
@@ -60,7 +63,7 @@ def history(journal, today):
     return list({g["id"]:g for g in past}.values())
 
 
-def context(journal,g):
+def context(g):
     url = ESPN+"/summary?event="
     doc, at = live.get(url+g["id"])
     c = doc["header"]["competitions"][0]
@@ -88,13 +91,24 @@ def run(journal, publish):
     now = time.time()
     day = datetime.fromtimestamp(now,NY).date()
     past = history(journal,day)
+    try:
+        availability_by_team,availability_at = availability.snapshot()
+    except ERRORS:
+        availability_by_team,availability_at = {},None
+    previous = {r["data"]["event"]:r["data"].get("context") for r in journal.rows
+                if r["kind"]=="forecast" and r["data"].get("category")=="college"}
     weights = json.loads(Path(__file__).with_name("weights.json").read_text())
     seen = {r["data"]["event"] for r in journal.rows if r["kind"]=="forecast"}
     markets = live.get(live.API+"/markets?series_ticker=KXNCAAMBGAME&status=open&limit=1000")[0]
     listed = {m["ticker"]:m for m in markets["markets"]}
+    for row in journal.rows:
+        if row["kind"]=="college_line" and row["data"].get("context"):
+            previous[row["data"]["event"]] = row["data"]["context"]
     for offset in (0,1):
         target = day+timedelta(days=offset)
         doc, observed = live.get(slate(target))
+        names = {t["id"]:availability.slug(t["team"]["displayName"]) for event in doc["events"]
+                 for t in event["competitions"][0]["competitors"]}
         games = [g for g in enriched(doc) if g["small"] and g["ticker"] in listed and
                  g["margin"] is None and now+600 < g["start"] < min(now+36*3600,deadline.STOP-14400)]
         if not games:
@@ -119,7 +133,21 @@ def run(journal, publish):
                     continue
                 if first:
                     terms(m)
-                extra = context(journal,g) if first or g["start"]-time.time()<3600 else None
+                old = previous.get(key)
+                refresh = first or g["start"]-time.time()<3600 or not old or any(
+                    "player_minutes" not in (v["box"] or {}) for v in old["previous"].values())
+                extra = context(g) if refresh else None
+                if extra:
+                    previous[key] = extra
+                statuses = {}
+                load = {}
+                for side in ("home","away"):
+                    team = g[side]
+                    status = availability_by_team.get(names[team])
+                    box = ((extra or old)["previous"].get(team,{}).get("box") or {})
+                    if status is not None and "player_minutes" in box:
+                        statuses[side] = status
+                        load[side] = availability.burden(status,box["player_minutes"])
                 q = live.depth(ticker)
                 if not q or q["received"]>=g["start"]-300:
                     continue
@@ -129,7 +157,14 @@ def run(journal, publish):
                 p = predict(x,weights)
                 q.update(ticker=ticker,probability=p,rule=m["rules_primary"],volume=m["volume_24h_fp"],
                          close=live.stamp(m["close_time"]))
+                # Save a separate sensitivity estimate. Do not retroactively change
+                # the frozen primary prediction or trade on an untested correction.
+                adjusted = None
+                if len(load)==2:
+                    change = max(-.04,min(.04,.02*(load["away"]-load["home"])))
+                    adjusted = min(.999,max(.001,p+change))
                 data = dict(event=key,start=g["start"],game=g["id"],features=x,context=extra,
+                            availability_at=availability_at,statuses=statuses,availability_p=adjusted,
                             slate_received=observed,books=n,consensus=ref,book_received=received,quotes=[q])
                 if first:
                     publish(dict(data,category="college",model="adjusted-box-v2",
