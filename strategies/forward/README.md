@@ -4,7 +4,7 @@
 
 | Model | Status on December 28 |
 | --- | --- |
-| [NBA](nba) | Collecting injuries and projections |
+| [NBA](nba) | Live baseline under observation. Injury corrections lost to the midpoint on 578 held-out games. |
 | [CPI and payrolls](economics) | Waiting for official releases |
 | [Headlines and politics](headlines) | Awaiting outcomes |
 | [Billboard ranks](charts) | Awaiting outcomes |
