@@ -29,3 +29,23 @@ uv run --frozen python -m slow.replay ../captures/maker ../reports/slow/quotes.c
 uv run --frozen python -m slow.replay ../captures/ncaa ../reports/slow/college.csv
 uv run --frozen python -m slow.replay ../captures/extended ../reports/slow/extended.csv 12 6 3 2
 ```
+
+## Quote lifetime check, December 28
+
+A follow-up [replay](strict.py) applies shorter quote policies to **the same 35 slow windows** in the college follow-up. This diagnoses the original result. The policies were chosen after inspecting the four fills, so they do not constitute an independent test.
+
+| Cancel both quotes when… | Fills with 10 ahead | Net | Fills with 100 ahead | Net |
+| --- | ---: | ---: | ---: | ---: |
+| One hour has elapsed | 4 | +$0.5152 | 2 | −$0.0476 |
+| Five minutes have elapsed | 0 | $0 | 0 | $0 |
+| Either best price changes at an observed minute close | 1 | −$0.3339 | 1 | −$0.3339 |
+| Either price changes or a minute is missing | 0 | $0 | 0 | $0 |
+| As above, requiring an exact decision close and a second unchanged close before joining | 0 | $0 | 0 | $0 |
+
+All three winning fills followed an observed change on the **opposite** side of the book. Their own resting prices could still have been valid if left alone. The check therefore distinguishes strategies with different cancellation behavior. It cannot determine whether a real order would have filled. The first qualifying trade came 307.9 seconds after the decision. A five-minute lifetime is too short to capture even that trade in this sample.
+
+The forward journal keeps the original one-hour strategy fixed. No credit for rewards is included. [Per-side ledger](survival.csv) · [Policy tests](test_strict.py)
+
+```bash
+(cd research && uv run --frozen python -m slow.strict ../captures/extended ../reports/slow/extended.csv ../strategies/slow/survival.csv)
+```

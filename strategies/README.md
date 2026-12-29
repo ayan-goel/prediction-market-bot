@@ -4,7 +4,7 @@ The [engine](../engine) supplies capture and replay. This directory contains the
 
 | Strategy | Status on December 28, 2026 | Evidence |
 | --- | --- | --- |
-| [Thin books](slow) | Forward paper test | Four modeled fills in a follow-up replay. A larger assumed queue reverses the sign. |
+| [Thin books](slow) | Forward paper test | Four modeled fills in a follow-up replay. A larger queue or canceling both sides on price changes reverses the sign. |
 | [Short longshots](longshots) | Passive test only | No through-price fill in eight slow-market opportunities. Earlier aggressive entries lost money. |
 | [Liquidity rewards](rewards) | Monitoring only | No projected payout at ten units per side across 46 two-sided books. |
 | [College basketball](college) | Forward comparison | The fitted probabilities lagged the close on 531 games. New forecasts require sportsbook agreement to enter. |

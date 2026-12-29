@@ -15,7 +15,7 @@ A C++ and Python engine for testing strategies on Kalshi and Polymarket. Record 
 | [Research reports](reports) | Historical evidence, including the [125-rule catalog](strategies/edge/rules) and [quiet-book replay](strategies/slow) |
 | [Build and run](docs/setup.md) | Dependencies, tests and replay commands |
 
-**Current finding.** No reliable after-fee edge yet. Four passive fills in a follow-up college replay made $0.52. Assuming 100 contracts ahead instead of ten reduced that to two fills and a $0.05 loss. [College ratings](strategies/college) still trailed closing prices. [Small liquidity quotes](strategies/rewards) did not project a payout in the sampled books.
+**Current finding.** No reliable after-fee edge yet. Four passive fills in a follow-up college replay made $0.52. Assuming 100 contracts ahead instead of ten reduced that to two fills and a $0.05 loss. [Canceling on price changes](strategies/slow#quote-lifetime-check-december-28) left one losing fill. [College ratings](strategies/college) still trailed closing prices. [Small liquidity quotes](strategies/rewards) did not project a payout in the sampled books.
 
 ## What you can test
 
