@@ -1,0 +1,3 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+kalshi_fade_favorite_90_all	history	1	train	NA	777	777	0	3885	8.7592	-46.5992	-46.5992	0.02445302	58.0536	1.8563	2.00788589	-25.10326995	-8470.95348505	777	-85.4492	NA	NA	Indicative prices only. No depth evidence.
+kalshi_fade_favorite_90_all	history	1	holdout	NA	367	367	0	1835	4.4877	-37.7727	-37.7727	0.01907357	40.6525	2.0901	2.21653311	-18.0721975	-6220.09003595	367	-56.1227	NA	NA	Indicative prices only. No depth evidence.

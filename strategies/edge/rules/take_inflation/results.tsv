@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+take_inflation	paper	1	train	70	60	55	5	300.0	8.6551	-13.3499	-21.9051	0.0	13.3499	8.5552	1.8099908	-1.56044277	-2692.12059166	1	-24.9051	0.0	1.0	Closed trades did not cover costs on holdout.
+take_inflation	paper	1	holdout	79	32	29	3	160.0	3.0366	-5.8133	-10.8366	0.0	5.8133	8.5552	0.59814417	-0.67950486	-3547.3964668	1	-12.4366	0.0	1.0	Closed trades did not cover costs on holdout.
+take_inflation	paper	forward	prospective	167	37	34	3	185.0	3.1895	-5.4162	-10.4395	0.0	5.4162	8.5552	0.80876796	-0.63308865	-2444.35126709	1	-12.2895	0.0	1.0	Separate confirmation, no reselection.

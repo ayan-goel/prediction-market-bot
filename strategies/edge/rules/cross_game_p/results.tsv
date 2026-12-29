@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+cross_game_p	conditional	1	train	171	24	24	0	240.0	2.64691	0.77809	0.77809	1.0	0.0	109.25685	12.64214856	0.00712166	22.46476133	24	-1.62191	-1.62813	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_game_p	conditional	1	holdout	5	1	1	0	10.0	0.14948	0.00052	0.00052	1.0	0.0	4.99948	0.53068587	0.00010401	0.35765037	1	-0.09948	0.0	1.0	Conditional on all legs filling and common settlement. One extra cent per contract erases the holdout profit.
+cross_game_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+kalshi_book	paper	1	train	621726	338115	325346	12769	1690575.0	39699.51960001	-82021.9762	-117039.4551	0.0074659	82024.9028	36483.4634	7613.15911712	-2.24819599	-3932.4045186	1877	-133945.20510001	-133946.92350001	1.0	Closed trades did not cover costs on holdout.
+kalshi_book	paper	1	holdout	71581	45108	44246	862	225540.0	4894.0304	-11351.1058	-13731.3784	0.04068164	11351.1058	3271.7837	272.66511376	-3.46939371	-15195.02645514	353	-15986.7784	-15987.8906	1.0	Closed trades did not cover costs on holdout.
+kalshi_book	paper	forward	prospective	42909	30759	29836	923	153795.0	3688.3072	-5509.174	-8035.3622	0.00653573	5509.174	2854.7246	331.78032036	-1.9298443	-6060.7829536	319	-9573.3122	-9574.1059	1.0	Separate confirmation, no reselection.

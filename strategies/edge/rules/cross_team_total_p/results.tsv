@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+cross_team_total_p	conditional	1	train	33	10	10	0	100.0	1.22982	0.42018	0.42018	1.0	0.0	49.57982	4.86471189	0.00847482	31.52616299	4	-0.57982	-0.49374	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_team_total_p	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+cross_team_total_p	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

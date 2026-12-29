@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+take_sports	paper	1	train	42	42	41	1	210.0	5.6765	-7.7644	-10.1265	0.0	7.7644	12.63618	0.48712717	-0.61445785	-5817.79500722	7	-12.2265	-11.9032	1.0	Closed trades did not cover costs on holdout.
+take_sports	paper	1	holdout	46	44	42	2	220.0	2.25542	-4.40822	-6.95542	0.0	4.40822	7.88748	0.17763904	-0.55888826	-9057.69515975	8	-9.15542	-8.95432	1.0	Closed trades did not cover costs on holdout.
+take_sports	paper	forward	prospective	129	98	98	0	490.0	3.69388	-8.59388	-8.59388	0.0	8.59388	7.6023	0.13958736	-1.13043158	-22471.70642837	7	-13.49388	-13.32388	1.0	Separate confirmation, no reselection.

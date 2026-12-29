@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+lottery	paper	1	train	29777	13353	1947	11406	66765.0	259.90805	-217.38954	-4580.63805	0.06420134	280.60171	4367.52355	963.15937211	-0.0497741	-82.38219385	2195	-5248.28805	-5265.78515	1.0	Closed trades did not cover costs on holdout.
+lottery	paper	1	holdout	2032	1705	802	903	8525.0	35.27905	-65.11077	-375.13655	0.06608479	110.47	453.26363	35.85448361	-0.14364879	-662.83010252	368	-460.38655	-489.37295	1.0	Closed trades did not cover costs on holdout.
+lottery	paper	forward	prospective	1557	838	124	714	4190.0	12.37526	-29.44465	-249.80526	0.01612903	29.44465	221.21191	29.02941009	-0.13310608	-370.22100055	361	-291.70526	-296.12376	1.0	Separate confirmation, no reselection.

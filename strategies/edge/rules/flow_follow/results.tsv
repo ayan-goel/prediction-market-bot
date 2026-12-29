@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+flow_follow	paper	1	train	84456	78938	77204	1734	394690.0	8998.59312	-17787.33713	-21776.13962	0.04165587	17800.58637	4791.54801	650.88746355	-3.71223185	-9974.65524532	3673	-25723.03962	-25727.83816	1.0	Closed trades did not cover costs on holdout.
+flow_follow	paper	1	holdout	23733	21371	21123	248	106855.0	2202.47194	-4754.36779	-5344.18544	0.07077593	4754.36779	1200.65653	87.10018529	-3.95980672	-19923.54249941	859	-6412.73544	-6412.83544	1.0	Closed trades did not cover costs on holdout.
+flow_follow	paper	forward	prospective	11344	10961	10772	189	54805.0	1084.38089	-1936.75992	-2288.17589	0.02979948	1936.75992	538.04607	49.90643888	-3.59961726	-14164.85300668	1079	-2836.22589	-2839.42797	1.0	Separate confirmation, no reselection.

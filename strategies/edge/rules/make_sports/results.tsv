@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+make_sports	paper	1	train	2480	22	22	0	107.66	1.956	-2.9946	-2.9946	0.0	2.9946	8.8064	0.16312847	-0.34004815	-6700.41829676	6	-4.0712	-3.8627	1.0	No closed holdout trade. All filled exposure remains open.
+make_sports	paper	1	holdout	5302	1	0	1	5.0	0.0216	0.0	-2.2216	NA	0.0	2.2216	0.08174824	0.0	0.0	1	-2.2716	0.0	1.0	No closed holdout trade. All filled exposure remains open.
+make_sports	paper	forward	prospective	7816	6	6	0	30.0	0.6226	-0.9726	-0.9726	0.0	0.9726	2.3718	0.04244931	-0.4100683	-8362.89299328	4	-1.2726	-1.1229	1.0	Separate confirmation, no reselection.

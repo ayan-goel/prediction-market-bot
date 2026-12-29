@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+flow_afternoon	paper	1	train	44074	41326	40488	838	206630.0	4461.16862	-8902.29799	-10820.42262	0.04161727	8902.29799	2758.06426	472.60105074	-3.22773407	-6875.43703358	2696	-12886.72262	-12890.11613	1.0	No qualifying holdout fill.
+flow_afternoon	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_afternoon	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

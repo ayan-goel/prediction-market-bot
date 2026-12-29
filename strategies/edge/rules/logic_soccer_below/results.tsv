@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+logic_soccer_below	conditional	1	train	7	1	1	0	15.0	0.0494	0.0006	0.0006	1.0	0.0	4.9994	0.56370296	0.00012001	0.38850248	1	-0.1494	0.0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_soccer_below	conditional	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Conditional on all legs filling and common settlement. No qualifying holdout fill.
+logic_soccer_below	conditional	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

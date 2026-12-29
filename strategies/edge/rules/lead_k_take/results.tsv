@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+lead_k_take	paper	1	train	148	99	77	22	495.0	6.5848	-25.33	-109.0348	0.0	25.33	86.2021	14.5678739	-0.29384435	-634.64648762	42	-113.9848	-113.8744	1.0	Closed trades did not cover costs on holdout.
+lead_k_take	paper	1	holdout	67	47	43	4	235.0	3.5011	-9.4672	-18.5011	0.0	9.4672	14.5967	0.57000393	-0.64858495	-6062.28804751	15	-20.8511	-20.5379	1.0	Closed trades did not cover costs on holdout.
+lead_k_take	paper	forward	prospective	31	23	18	5	115.0	2.1988	-3.5982	-17.9988	0.0	3.5982	19.0734	1.51915479	-0.18865016	-864.52217292	7	-19.1488	-18.7739	1.0	Separate confirmation, no reselection.

@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+make_inflation	paper	1	train	759	1	1	0	4.0	0.0874	-0.1674	-0.1674	0.0	0.1674	2.0175	0.00700521	-0.08297398	-8722.22453532	1	-0.2074	0.0	1.0	No qualifying holdout fill.
+make_inflation	paper	1	holdout	248	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+make_inflation	paper	forward	prospective	449	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

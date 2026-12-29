@@ -1,0 +1,3 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+kalshi_sell_longshot_10_earlier	history	1	train	NA	228	228	0	1140	2.5739	-39.0739	-39.0739	0.93421053	41.0361	188.9358	640.27342165	-0.20681046	-22.27481732	78	-50.4739	NA	NA	Indicative prices only. No depth evidence.
+kalshi_sell_longshot_10_earlier	history	1	holdout	NA	90	90	0	450	1.0277	-30.6777	-30.6777	0.9	31.4254	140.8027	237.45904739	-0.21787721	-47.15491207	25	-35.1777	NA	NA	Indicative prices only. No depth evidence.

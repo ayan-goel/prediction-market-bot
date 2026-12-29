@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+favorite	paper	1	train	7159	2926	1141	1785	14630.0	40.14979	12.09277	-8503.34479	0.95793164	48.13144	8591.38046	1797.79253031	0.00140755	2.45515596	1201	-8649.64479	-8654.81969	1.0	Open exposure could erase the closed profit.
+favorite	paper	1	holdout	1204	762	500	262	3810.0	11.89654	5.66192	-1252.24154	0.952	32.6625	2352.277	177.19438813	0.002407	11.66290209	188	-1290.34154	-1300.29514	1.0	Open exposure could erase the closed profit.
+favorite	paper	forward	prospective	574	303	121	182	1515.0	2.99445	-6.38366	-887.08945	0.94214876	14.12384	942.88293	121.43921983	-0.00677036	-19.1868484	205	-902.23945	-904.82615	1.0	Separate confirmation, no reselection.

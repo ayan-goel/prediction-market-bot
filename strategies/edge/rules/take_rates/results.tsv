@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+take_rates	paper	1	train	1	1	0	1	5.0	0.0517	0.0	-4.1517	NA	0.0	4.1517	0.98552272	0.0	0.0	1	-4.2017	0.0	1.0	No qualifying holdout fill.
+take_rates	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+take_rates	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

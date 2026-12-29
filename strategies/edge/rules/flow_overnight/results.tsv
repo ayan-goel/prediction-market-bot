@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+flow_overnight	paper	1	train	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_overnight	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+flow_overnight	paper	forward	prospective	9553	9246	9079	167	46230.0	899.90304	-1627.03113	-1958.44304	0.0288578	1627.03113	508.93381	41.33884882	-3.19694054	-14365.81761314	1020	-2420.74304	-2423.94512	1.0	Separate confirmation, no reselection.

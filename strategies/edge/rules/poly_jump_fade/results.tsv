@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+poly_jump_fade	paper	1	train	63295	62128	59835	2293	310640.0	2629.4873	-108257.72523	-115198.5973	0.01851759	108257.77275	7407.515	1141.10268425	-14.61458063	-34627.97016814	6323	-118304.9973	-118309.89166	1.0	Closed trades did not cover costs on holdout.
+poly_jump_fade	paper	1	holdout	2165	2124	2056	68	10620.0	126.43848	-2301.48564	-2489.40348	0.01361868	2301.48564	298.98705	16.57241672	-7.69760978	-50689.18268311	262	-2595.60348	-2595.69742	1.0	Closed trades did not cover costs on holdout.
+poly_jump_fade	paper	forward	prospective	3418	3312	3229	83	16560.0	178.65995	-3415.59106	-3701.94995	0.04862186	3415.59106	408.961	30.12473066	-8.35187478	-41384.29488343	403	-3867.54995	-3872.05237	1.0	Separate confirmation, no reselection.

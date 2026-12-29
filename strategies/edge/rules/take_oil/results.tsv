@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+take_oil	paper	1	train	88	88	86	2	440.0	8.4243	-21.6868	-23.2743	0.0	21.6868	5.1667	0.55930109	-4.19741808	-14152.80983504	1	-27.6743	0.0	1.0	No qualifying holdout fill.
+take_oil	paper	1	holdout	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	No qualifying holdout fill.
+take_oil	paper	forward	prospective	0	0	0	0	0.0	0.0	0.0	0.0	NA	0.0	0.0	0.0	NA	NA	0	0	0	1.0	Separate confirmation, no reselection.

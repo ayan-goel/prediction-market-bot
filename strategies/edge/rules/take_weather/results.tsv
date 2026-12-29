@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+take_weather	paper	1	train	84	57	52	5	285.0	1.8275	-4.2989	-10.2775	0.0	4.2989	6.0319	1.40775373	-0.71269418	-1114.61149905	1	-13.1275	0.0	1.0	Closed trades did not cover costs on holdout.
+take_weather	paper	1	holdout	53	45	43	2	225.0	1.623	-3.9551	-9.673	0.0	3.9551	6.2509	0.56419393	-0.63272489	-2558.71506998	1	-11.923	0.0	1.0	Closed trades did not cover costs on holdout.
+take_weather	paper	forward	prospective	168	55	54	1	275.0	2.8234	-5.806	-7.1734	0.0	5.806	5.8278	0.22795715	-0.99625931	-9296.43995829	1	-9.9234	0.0	1.0	Separate confirmation, no reselection.

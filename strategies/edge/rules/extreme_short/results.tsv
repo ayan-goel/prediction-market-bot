@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+extreme_short	paper	1	train	19088	8098	1436	6662	40490.0	43.44788	-102.42697	-32872.80988	0.96518106	106.38838	32794.81084	7443.27400858	-0.00312327	-5.02276874	1654	-33277.70988	-33279.12638	1.0	Closed trades did not cover costs on holdout.
+extreme_short	paper	1	holdout	1905	1275	676	599	6375.0	9.23852	-30.23398	-2973.42702	0.96745562	51.82468	4380.6964	345.10032013	-0.00690164	-31.97737602	270	-3037.17702	-3040.54332	1.0	Closed trades did not cover costs on holdout.
+extreme_short	paper	forward	prospective	855	548	99	449	2740.0	2.76714	10.37814	-2200.42714	1.0	0.0	2274.91981	305.70812472	0.00456198	12.39097294	252	-2227.82714	-2228.63534	1.0	Separate confirmation, no reselection.

@@ -1,0 +1,4 @@
+strategy	kind	round	period	attempts	trades	closed	unresolved	units	fees	net	floor	hit	drawdown	peak	dollar_days	roc	annual	clusters	stress	leave_one_out	adjusted_p	verdict
+absorption	paper	1	train	50107	47327	46877	450	236635.0	5623.73794	-9400.63961	-10635.01594	0.01478337	9400.68611	1753.40546	247.29899236	-5.36136098	-13874.83800469	2058	-13001.36594	-13006.20056	1.0	Closed trades did not cover costs on holdout.
+absorption	paper	1	holdout	12169	11405	11305	100	57025.0	1147.13704	-2055.56197	-2303.51354	0.02812915	2055.56197	539.50812	38.81208652	-3.81006679	-19331.09467299	646	-2873.76354	-2875.85214	1.0	Closed trades did not cover costs on holdout.
+absorption	paper	forward	prospective	7857	7625	7553	72	38125.0	805.24313	-1255.21581	-1473.11313	0.00900305	1255.21581	344.85429	36.77189244	-3.63984398	-12459.3470785	772	-1854.36313	-1856.81209	1.0	Separate confirmation, no reselection.
