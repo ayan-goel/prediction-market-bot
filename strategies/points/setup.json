@@ -1,0 +1,14 @@
+{
+  "closed": 173,
+  "contracts": 3145,
+  "games": 55,
+  "games_with_trigger": 54,
+  "matched_games": 55,
+  "missing": 161,
+  "no_ask": 395,
+  "rule_matches": 3145,
+  "supported": 0,
+  "supported_games": 0,
+  "triggers": 729,
+  "unresolved": 0
+}

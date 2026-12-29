@@ -9,3 +9,7 @@ Frozen December 28 before retrieving test prices. A scorer may reach a secondary
 - Hold to verified exchange settlement, allowing corrections to cause losses. Report unresolved or nonbinary results separately. A historical price and trade cannot prove that a real order would have been filled. Consider a prospective depth test only if at least 20 distinct holdout games satisfy the stronger proxy, net dollars remain positive after an additional cent per purchase and the 95% game-resampled lower bound for net dollars exceeds zero.
 
 This is a retrospective data-quality and economics test. Archived play times may differ from first public receipt and later scoring corrections can affect the archive. Any apparent edge would need live receipt times and visible size before it could be taken seriously.
+
+### Setup-period data check
+
+On November data, stopping on the first reversed timestamp among all plays truncated 52 of 55 games because the feed also carries non-scoring annotations. An additional three games had a scoreboard mismatch. This initial pass yielded 24 triggers. Before any December prices were fetched, the replay was restricted to the scoring updates specified above. Both score changes and clock order must agree across those updates. Only another scoring play can confirm a threshold. A reversed scoring timestamp or a discrepancy in either team's running score still stops subsequent signals. The original latency, threshold, price and trade criteria are unchanged.
