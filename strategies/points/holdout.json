@@ -1,0 +1,15 @@
+{
+  "closed": 558,
+  "contracts": 10006,
+  "games": 175,
+  "games_with_trigger": 174,
+  "matched_games": 175,
+  "missing": 507,
+  "no_ask": 1317,
+  "rule_matches": 10006,
+  "supported": 0,
+  "supported_games": 0,
+  "too_expensive": 3,
+  "triggers": 2385,
+  "unresolved": 0
+}

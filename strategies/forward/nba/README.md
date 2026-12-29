@@ -2,6 +2,8 @@
 
 **No improvement over the market.** After adding injury reports, recent rotations, rest and price movement, both models had higher forecast error than the 6 p.m. Kalshi midpoint in each held-out period. No change to live probabilities or sizing is warranted.
 
+**Research decision.** Stop fitting more variants of major-league pregame winner models from the same public data. The richer inputs did not improve the existing price on either holdout, before any trading cost. Reopen this direction only with independent evidence that a usable source publishes information before the market absorbs it. The [in-game stale offer study](../../points) separately tests a concrete timing hypothesis.
+
 ## Evening backtest
 
 Brier score is the mean squared error of a home win probability. Lower is better. Both corrections start with the 6 p.m. midpoint. They were fitted on 669 games from November 2025 through February 2026, then frozen. All times are Eastern.
