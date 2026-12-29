@@ -34,6 +34,26 @@ def review(d, trades):
             for k,taker in (("bid","no"),("ask","yes"))}
 
 
+def survival(d, at, fills, candles):
+    # These shadow policies only shorten the fixed order's lifetime. Queue
+    # position never improves and a canceled quote is never reposted.
+    first = (int(at)//60+1)*60
+    changes = gaps = 3600
+    bars = {c["end_period_ts"]:c for c in candles}
+    for ts in range(first, int(at)+1+3600, 60):
+        bar = bars.get(ts)
+        if not bar:
+            gaps = min(gaps, ts-at)
+            continue
+        mark = prices([bar],ts)
+        if not mark or mark[:2] != (d["bid"],d["ask"]):
+            changes = ts-at
+            break
+    stops = {"five_minute":300, "change":changes, "cancel":min(changes,gaps)}
+    return {name:{side:age if age and age<limit else None for side,age in fills.items()}
+            for name,limit in stops.items()}
+
+
 def cash(d, fills, outcome, rate):
     net = D(0)
     for k,sign in (("bid",1),("ask",-1)):
@@ -90,17 +110,19 @@ def finish(journal, row, old):
         trades = prints(ticker,at,"later")
         fills = review(d,trades)
         moves = {}
+        bars = []
         if any(fills.values()):
             series = ticker.split("-")[0]
             url = f"{live.API}/series/{series}/markets/{ticker}/candlesticks"
             candles = live.get(f"{url}?start_ts={int(at)}&end_ts={int(at)+3960}&period_interval=1")[0]
+            bars = candles["candlesticks"]
             for k,age in fills.items():
                 if age is not None:
                     q = prices(candles["candlesticks"],at+age+300,120)
                     if q:
                         moves[k] = (1 if k=="bid" else -1)*(q[0]+q[1]-d["bid"]-d["ask"])/2
         # Preserve all qualifying-window prints for a later independent replay.
-        old = dict(ticker=ticker,fills=fills,moves=moves,
+        old = dict(ticker=ticker,fills=fills,moves=moves,policies=survival(d,at,fills,bars),
                    prints=[[t,s,str(p),str(v)] for t,s,p,v in trades])
         journal.append("maker_check",old)
     if not any(old["fills"].values()):

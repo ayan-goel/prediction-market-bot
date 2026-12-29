@@ -49,3 +49,5 @@ The forward journal keeps the original one-hour strategy fixed. No credit for re
 ```bash
 (cd research && uv run --frozen python -m slow.strict ../captures/extended ../reports/slow/extended.csv ../strategies/slow/survival.csv)
 ```
+
+New forward checks also score three separate shadow policies on the same original trade evidence. The journal stores `five_minute`, `change` and `cancel` under `maker_check.policies`. Each uses the actual partial first minute. Trades at or after the simulated cancellation boundary are excluded. The shorter policies can keep a losing side while canceling a winning side. The report recomputes both fees and settlement cash for each policy, excludes older uninstrumented rows and never adds the overlapping results together.

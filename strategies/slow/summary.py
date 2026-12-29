@@ -20,7 +20,19 @@ def totals(rows):
     settled = index("maker_settle")
     fills = [(t,side) for t,d in checked.items() for side,age in d["fills"].items() if age is not None]
     marks = [v for d in checked.values() for v in d["moves"].values()]
-    return dict(pairs=len(opened),unchecked=len(opened)-len(checked),filled_sides=len(fills),
+    # Earlier journal rows have no shadow-policy evidence. Keep them out
+    # of the paired denominators rather than scoring them as missed trades.
+    from slow.paper import cash
+    policies={}
+    for name in sorted({k for d in checked.values() for k in d.get("policies",{})}):
+        group={t:d["policies"][name] for t,d in checked.items() if name in d.get("policies",{})}
+        trades={t:f for t,f in group.items() if any(f.values())}
+        realized=[cash(opened[t],f,settled[t]["outcome"],opened[t]["rate"])
+                  for t,f in trades.items() if t in settled]
+        policies[name]=dict(checked=len(group),filled_sides=sum(bool(v) for f in trades.values()
+                            for v in f.values()),settled_pairs=len(realized),
+                            net=round(sum(realized),4) if realized else None)
+    return dict(shorter_policies=policies,pairs=len(opened),unchecked=len(opened)-len(checked),filled_sides=len(fills),
                 longshot_fills=sum(opened[t]["longshot"]==s for t,s in fills),
                 settled_pairs=len(settled),marked_sides=len(marks),
                 mean_signed_move=mean(marks) if marks else None,
