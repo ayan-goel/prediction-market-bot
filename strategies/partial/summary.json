@@ -1,0 +1,132 @@
+{
+  "setup": {
+    "KXAAAGASD": {
+      "selected": 7,
+      "retained": 7,
+      "retained_net": 1.1864,
+      "supported": 6,
+      "supported_net": 1.2185,
+      "wins": 2,
+      "stressed_net": 1.1585,
+      "dates": 6,
+      "quotes": 12,
+      "model_brier": 0.2451717199082806,
+      "market_brier": 0.12005416666666667
+    },
+    "KXAAAGASW": {
+      "selected": 0,
+      "retained": 0,
+      "retained_net": null,
+      "supported": 0,
+      "supported_net": null,
+      "wins": 0,
+      "stressed_net": null,
+      "dates": 0,
+      "quotes": 0
+    },
+    "KXTSAW": {
+      "selected": 1,
+      "retained": 0,
+      "retained_net": null,
+      "supported": 0,
+      "supported_net": null,
+      "wins": 0,
+      "stressed_net": null,
+      "dates": 0,
+      "quotes": 1,
+      "model_brier": 0.7416600931201371,
+      "market_brier": 0.013224999999999997
+    },
+    "KXRT": {
+      "selected": 2,
+      "retained": 2,
+      "retained_net": -0.2864,
+      "supported": 0,
+      "supported_net": null,
+      "wins": 0,
+      "stressed_net": null,
+      "dates": 0,
+      "quotes": 2,
+      "model_brier": 0.20273566617913794,
+      "market_brier": 0.011425
+    },
+    "pair": {
+      "selected": 0,
+      "retained": 0,
+      "retained_net": null,
+      "supported": 0,
+      "supported_net": null,
+      "wins": 0,
+      "stressed_net": null,
+      "dates": 0,
+      "quotes": 0
+    }
+  },
+  "holdout": {
+    "KXAAAGASD": {
+      "selected": 27,
+      "retained": 23,
+      "retained_net": -0.6752,
+      "supported": 18,
+      "supported_net": -0.6691,
+      "wins": 1,
+      "stressed_net": -0.8491,
+      "dates": 18,
+      "interval": [
+        -2.4854999999999996,
+        1.8294024999999998
+      ],
+      "quotes": 59,
+      "model_brier": 0.3225821927054199,
+      "market_brier": 0.07562711864406779
+    },
+    "KXAAAGASW": {
+      "selected": 3,
+      "retained": 2,
+      "retained_net": -0.1804,
+      "supported": 1,
+      "supported_net": -0.159,
+      "wins": 0,
+      "stressed_net": -0.169,
+      "dates": 1,
+      "quotes": 3,
+      "model_brier": 0.07991344724923753,
+      "market_brier": 0.0072916666666666685
+    },
+    "KXTSAW": {
+      "selected": 0,
+      "retained": 0,
+      "retained_net": null,
+      "supported": 0,
+      "supported_net": null,
+      "wins": 0,
+      "stressed_net": null,
+      "dates": 0,
+      "quotes": 0
+    },
+    "KXRT": {
+      "selected": 3,
+      "retained": 3,
+      "retained_net": -0.2022,
+      "supported": 2,
+      "supported_net": -0.1595,
+      "wins": 0,
+      "stressed_net": -0.1795,
+      "dates": 1,
+      "quotes": 3,
+      "model_brier": 0.20273566617913794,
+      "market_brier": 0.0046500000000000005
+    },
+    "pair": {
+      "selected": 0,
+      "retained": 0,
+      "retained_net": null,
+      "supported": 0,
+      "supported_net": null,
+      "wins": 0,
+      "stressed_net": null,
+      "dates": 0,
+      "quotes": 0
+    }
+  }
+}

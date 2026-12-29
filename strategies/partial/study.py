@@ -5,7 +5,6 @@ from collections import defaultdict
 from datetime import date,datetime,timedelta
 from decimal import Decimal as D
 from pathlib import Path
-import re
 import sys
 
 from partial.sources import (Archive, DAILY, WEEKLY, RT, TSA, NY, SERIES,
