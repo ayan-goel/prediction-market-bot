@@ -4,6 +4,6 @@
 
 [Rule and historical evaluation](../../../../reports/strategy-sweep/ideas/logic_total.md) · [Results](results.tsv) · [Data and assumptions](../../../../reports/strategy-sweep/reproduce.md)
 
-[Implementation](../../logic.py) · [Tests](../../test_logic.py) · [Shared execution model](../../execution.py)
+[Implementation](../../logic.py) · [Tests](../../../../engine/python/test_logic.py) · [Shared execution model](../../execution.py)
 
 The results file contains the 3 recorded rows for `logic_total`. Compare periods separately. Variants can use the same positions.

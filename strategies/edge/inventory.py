@@ -42,6 +42,7 @@ def publish():
             writer.writerows(rows)
         kind = rows[0]["kind"]
         src = module(key,kind)
+        test = "../../../../engine/python/test_logic.py" if src=="logic" else f"../../test_{src}.py"
         lines = path.read_text().splitlines()
         title = lines[0].removeprefix("# ")
         verdict = lines[2].strip("*")
@@ -53,7 +54,7 @@ def publish():
 
 [Rule and historical evaluation]({archive}/ideas/{key}.md) · [Results](results.tsv) · [Data and assumptions]({archive}/reproduce.md)
 
-[Implementation](../../{src}.py) · [Tests](../../test_{src}.py) · [Shared execution model](../../execution.py)
+[Implementation](../../{src}.py) · [Tests]({test}) · [Shared execution model](../../execution.py)
 
 The results file contains the {len(rows)} recorded rows for `{key}`. Compare periods separately. Variants can use the same positions.
 """)
