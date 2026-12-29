@@ -116,6 +116,16 @@ def point(rows,at):
         return (float(b)+float(a))/2,r["end_period_ts"]
 
 
+def add_player(players,name,minutes,starter,points):
+    # The archive includes unnamed zero-minute roster placeholders. An
+    # unidentified active player would invalidate the availability estimate.
+    if not name:
+        if minutes or starter or points:
+            raise ValueError("unidentified active player")
+        return
+    players[norm(name)] = (minutes or 0, int(bool(starter)), points or 0)
+
+
 def boxes(root):
     import duckdb
     rows = duckdb.sql(f"""select game_id,season,game_date_time,team_abbreviation,home_away,
@@ -126,7 +136,7 @@ def boxes(root):
     for gid,season,start,code,side,name,score,player,minutes,starter,points in rows:
         g = fixtures.setdefault(gid,dict(start=start.astimezone(NY),season=season))
         club = g.setdefault(side,dict(code=code,name=name,score=score,players={}))
-        club["players"][norm(player)] = (minutes or 0, int(bool(starter)), points or 0)
+        add_player(club["players"],player,minutes,starter,points)
     return fixtures
 
 
@@ -205,16 +215,23 @@ def observations(root, pdfs):
                                                           players=team["players"]))
 
 
+def daily_report(path):
+    day = date.fromisoformat(path.stem)
+    data = read_pdf(path,day)
+    fallback = path.parent.parent/"earlier"/path.name
+    if not data and fallback.exists():
+        data = read_pdf(fallback,day)
+    return day,data
+
+
 def build(root,out):
-    pdfs={}
-    for path in sorted((root/"injuries").glob("*.pdf")):
-        day=date.fromisoformat(path.stem)
-        data=read_pdf(path,day)
-        fallback = root/"earlier"/path.name
-        if not data and fallback.exists():
-            data=read_pdf(fallback,day)
-        if data:
-            pdfs[day]=data
+    from concurrent.futures import ProcessPoolExecutor
+
+    # Dates are independent. Iterate in calendar order so worker timing
+    # cannot change the ordering of observations.
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        files = sorted((root/"injuries").glob("*.pdf"))
+        pdfs = {day:doc for day,doc in pool.map(daily_report,files) if doc}
     rows=list(observations(root,pdfs))
     print(len(pdfs),"dated reports",len(rows),"usable games")
     with out.open("w") as f:

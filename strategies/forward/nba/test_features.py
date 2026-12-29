@@ -40,3 +40,12 @@ def test_rotation_and_rest_omit_same_day_and_future_players():
     a=prior(earlier,target,{"alpha":1},"NY")
     assert a[1]==2 and a[-3:]==[30,1,15]
     assert prior(earlier+[dict(game,day=target,players={})],target,{"alpha":1},"NY")==a
+
+
+def test_unnamed_roster_placeholders_are_skipped_only_when_unused():
+    from forward.nba.features import add_player
+    players = {}
+    add_player(players,None,None,False,0)
+    assert not players
+    with pytest.raises(ValueError):
+        add_player(players,None,25,True,4)
