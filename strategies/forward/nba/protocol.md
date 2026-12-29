@@ -1,0 +1,9 @@
+# Evening injury report experiment
+
+Frozen December 28 before scoring. All estimates are retrospective. No inference about actual historic fills or bulletin download latency follows from the timestamps.
+
+- Restrict to regular NBA games with scheduled tip at or after 7 p.m. Eastern. Use only unambiguous matches with a full game-day NBA report issued by 5:40 p.m. and whose PDF creation predates the 6 p.m. decision by at least 15 minutes. Exclude unsubmitted team reports. Use prior games only for lineups. No target box information other than teams and schedule can enter predictors.
+- Use prior rotation minutes, starts, scoring, rest and travel proxies. Compare changes in availability with the players who typically carry minutes. Treat “Out” as unavailable, “Doubtful” as 80%, “Questionable” as 50% and “Probable” as 10% unavailable. No injury reason text enters models or output.
+- Train a standalone score-margin model on earlier seasons. Fit two small ridge logistic corrections to 6 p.m. Kalshi midpoint log odds on November 2025 through February 2026. The first uses injury and team features only. The second adds the change in midpoint from 4 p.m. to 6 p.m. Use ten-minute maximum quote age and require two-sided markets.
+- Hold out March 1–April 12, 2026 and November 1–December 27, 2026 without refitting. Compare squared errors on matched games to the unchanged midpoint, Kalshi’s final pre-tip midpoint and the public sportsbook close. For the independent check, compare margin errors with the timestamped multi-book closing spread. Archive line changes are diagnostic. Closing prices never enter fitting.
+- Keep current production forecasts unchanged unless a model improves both the decision midpoint and closing benchmarks, with the paired game-day resampled 95% interval for the decision comparison excluding zero and no reversal in the second block. No tuning on these blocks.
